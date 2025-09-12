@@ -48,6 +48,7 @@
         </dependency>
 
         <dependency>
+            <!-- зависимость для нормального наследования шаблонов -->
             <groupId>nz.net.ultraq.thymeleaf</groupId>
             <artifactId>thymeleaf-layout-dialect</artifactId>
         </dependency>
