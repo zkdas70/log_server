@@ -26,6 +26,13 @@ public class SecurityConfig {
                         .failureUrl("/login")     // если ошибка логина
                         .permitAll()
                 )
+                .logout(logout -> logout
+                        .logoutUrl("/logout")            // URL для выхода
+                        .logoutSuccessUrl("/login?logout") // куда редирект после выхода
+                        .invalidateHttpSession(true)     // уничтожаем сессию
+                        .deleteCookies("JSESSIONID")     // удаляем cookie сессии
+                        .permitAll()                     // доступен всем
+                )
                 .sessionManagement(session -> session
                         .sessionFixation().migrateSession()
                 );

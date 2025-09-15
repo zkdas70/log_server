@@ -2,6 +2,8 @@ package com.zkdas.log_server.config;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,6 +12,8 @@ import javax.sql.DataSource;
 
 @Configuration
 public class DatabaseConfig {
+
+    private static final Logger logger = LoggerFactory.getLogger(DatabaseConfig.class);
 
     @Bean
     public DataSource data_source(
@@ -25,6 +29,10 @@ public class DatabaseConfig {
         config.setIdleTimeout(30000);
         config.setMaxLifetime(1800000);
 
-        return new HikariDataSource(config);
+        HikariDataSource data_source = new HikariDataSource(config);
+
+        logger.info("создан пул для работы с базой данных");
+
+        return data_source;
     }
 }
