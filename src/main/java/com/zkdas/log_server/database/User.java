@@ -11,39 +11,32 @@ import java.sql.SQLException;
 import java.util.Collection;
 import java.util.List;
 
-enum UserRoles {
-    USER,
-    ADMIN,
-    GUEST
-}
-
-public class User implements UserDetails {
+public class User extends Entity implements UserDetails {
     private int _id;
     private String _nick;
     private String _first_name;
     private String _last_name;
     private String _patronymic;
     private String _password_hash;
-    private String _salt;
 
 
     public User(ResultSet rs) throws SQLException {
+        super(rs);
         this._id = rs.getInt("id");
         this._nick = rs.getString("nickname");
         this._first_name = rs.getString("first_name");
         this._last_name = rs.getString("last_name");
         this._patronymic = rs.getString("patronymic");
         this._password_hash = rs.getString("password_hash");
-        this._salt = rs.getString("salt");
     }
 
     public User() {
-
+        super();
     }
 
     public void update(DataSource data_source) throws SQLException {
         String sql = "UPDATE users SET nickname = ?, first_name = ?, last_name = ?, patronymic = ?, " +
-                "password_hash = ?, salt = ? WHERE id = ?";
+                "password_hash = ? WHERE id = ?";
 
         try (Connection conn = data_source.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -56,8 +49,8 @@ public class User implements UserDetails {
     }
 
     public int insert(DataSource data_source) throws SQLException {
-        String sql = "INSERT INTO users (nickname, first_name, last_name, patronymic, password_hash, salt) " +
-                "VALUES (?, ?, ?, ?, ?, ?) RETURNING id";
+        String sql = "INSERT INTO users (nickname, first_name, last_name, patronymic, password_hash) " +
+                "VALUES (?, ?, ?, ?, ?) RETURNING id";
 
         try (Connection conn = data_source.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -90,7 +83,6 @@ public class User implements UserDetails {
         ps.setString(3, this.get_last_name());
         ps.setString(4, this.get_patronymic());
         ps.setString(5, this.get_password_hash());
-        ps.setString(6, this.get_salt());
     }
 
 
@@ -145,15 +137,6 @@ public class User implements UserDetails {
 
     public void set_patronymic(String patronymic) {
         this._patronymic = patronymic;
-
-    }
-
-    public String get_salt() {
-        return _salt;
-    }
-
-    public void set_salt(String salt) {
-        this._salt = salt;
 
     }
 

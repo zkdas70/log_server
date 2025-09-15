@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Регистрация</title>
+</head>
+<body>
+<h2>Регистрация</h2>
+
+<form th:action="@{/register}" th:object="${registrationForm}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+    <label>Логин:</label>
+    <input type="text" th:field="*{username}" />
+    <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></span>
+    <span th:if="${usernameError}" th:text="${usernameError}"></span>
+    <br>
+
+    <label>Пароль:</label>
+    <input type="password" th:field="*{password}" />
+    <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+    <br>
+
+    <label>Повторите пароль:</label>
+    <input type="password" th:field="*{confirmPassword}" />
+    <span th:if="${passwordError}" th:text="${passwordError}"></span>
+    <br>
+
+    <button type="submit">Зарегистрироваться</button>
+</form>
+
+<a th:href="@{/login}">Войти</a>
+</body>
+</html>
