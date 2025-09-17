@@ -9,6 +9,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+import static org.springframework.security.config.Customizer.withDefaults;
+
 @Configuration
 public class SecurityConfig {
 
@@ -16,23 +18,28 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "register", "/about", "/css/**", "/js/**").permitAll()
+                        .requestMatchers("/", "/login", "/register", "/favicon.ico", "/about",
+                                "/css/**", "/js/**", "/images/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/login")                 // наша страница
                         .loginProcessingUrl("/login")        // POST-обработка (Spring Security сам сделает)
                         .defaultSuccessUrl("/", true)
-                        .failureUrl("/login")     // если ошибка логина
+                        .failureHandler((request, response, exception) ->
+                                response.sendRedirect("/login?error=true"))     // если ошибка логина
                         .permitAll()
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")            // URL для выхода
-                        .logoutSuccessUrl("/login?logout") // куда редирект после выхода
+                        .logoutSuccessHandler((request, response, authentication) ->
+                                response.sendRedirect("/login?logout=true")) // куда редирект после выхода
                         .invalidateHttpSession(true)     // уничтожаем сессию
-                        .deleteCookies("JSESSIONID")     // удаляем cookie сессии
+                        .deleteCookies("JSESSIONID", "XSRF-TOKEN")     // удаляем cookie сессии
                         .permitAll()                     // доступен всем
                 )
+                // Принудительный HTTPS + HSTS
+                .redirectToHttps(withDefaults())
                 .sessionManagement(session -> session
                         .sessionFixation().migrateSession()
                 );
