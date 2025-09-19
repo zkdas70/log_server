@@ -22,7 +22,13 @@ import org.springframework.web.bind.annotation.PostMapping;
  */
 @Controller
 public class RegistrationController {
+    /**
+     * Репозиторий для работы с пользователями
+     */
     private final UserRepository _USER_REPOSITORY;
+    /**
+     * Компонент для хеширования паролей
+     */
     private final PasswordEncoder _PASSWORD_ENCODER;
 
     /**
