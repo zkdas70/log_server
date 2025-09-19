@@ -1,4 +1,4 @@
-package com.zkdas.log_server.web.controllers;
+package com.zkdas.log_server.web.controllers.auth;
 
 import com.zkdas.log_server.form.LoginForm;
 import org.springframework.stereotype.Controller;
