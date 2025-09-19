@@ -1,8 +1,5 @@
 package com.zkdas.log_server.repository;
 
-import com.zaxxer.hikari.HikariDataSource;
-import com.zkdas.log_server.database.Token;
-import com.zkdas.log_server.database.User;
 import org.springframework.security.web.authentication.rememberme.PersistentRememberMeToken;
 import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
 import org.springframework.stereotype.Repository;
@@ -12,9 +9,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.ZoneId;
 import java.util.Date;
-import java.util.Optional;
 
 /**
  * Реализация {@link PersistentTokenRepository} для хранения

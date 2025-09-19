@@ -14,25 +14,52 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+/**
+ * Контроллер для обработки регистрации пользователей.
+ * <p>
+ * Предоставляет методы для отображения формы регистрации и
+ * обработки отправки данных формы.
+ */
 @Controller
 public class RegistrationController {
+    private final UserRepository _USER_REPOSITORY;
+    private final PasswordEncoder _PASSWORD_ENCODER;
 
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
-
+    /**
+     * Конструктор контроллера регистрации.
+     *
+     * @param userRepository репозиторий для работы с пользователями
+     * @param passwordEncoder компонент для хеширования паролей
+     */
     public RegistrationController(UserRepository userRepository, PasswordEncoder passwordEncoder) {
-        this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
+        this._USER_REPOSITORY = userRepository;
+        this._PASSWORD_ENCODER = passwordEncoder;
     }
 
+    /**
+     * Отображает форму регистрации пользователю.
+     */
     @GetMapping("/register")
-    public String showRegistrationForm(Model model) {
+    public String registration_form(Model model) {
         model.addAttribute("registrationForm", new RegistrationForm());
         return "register";
     }
 
+    /**
+     * Обрабатывает POST-запрос на регистрацию нового пользователя.
+     * <p>
+     * Проверяет корректность введенных данных, совпадение паролей и уникальность логина.
+     * При успешной регистрации создает нового пользователя, сохраняет его в репозитории
+     * и автоматически выполняет вход в систему.
+     *
+     * @param form объект формы регистрации, заполненный пользователем
+     * @param result результат валидации формы
+     * @param model модель для передачи данных в представление
+     * @param request HTTP-запрос, необходимый для выполнения автоматического логина
+     * @throws RuntimeException если не удалось выполнить автоматический вход
+     */
     @PostMapping("/register")
-    public String registerUser(@Valid @ModelAttribute RegistrationForm form,
+    public String register_user(@Valid @ModelAttribute RegistrationForm form,
                                BindingResult result,
                                Model model,
                                HttpServletRequest request) {
@@ -45,17 +72,17 @@ public class RegistrationController {
             return "register";
         }
 
-        if (userRepository.find_by_username(form.getUsername()).isPresent()) {
+        if (this._USER_REPOSITORY.find_by_username(form.getUsername()).isPresent()) {
             model.addAttribute("usernameError", "Такой логин уже занят");
             return "register";
         }
 
-        // создаём пользователя
-        User newUser = new User();
-        newUser.set_nick(form.getUsername());
-        newUser.set_password_hash(passwordEncoder.encode(form.getPassword()));
+        // создание пользователя
+        User new_user = new User();
+        new_user.set_nick(form.getUsername());
+        new_user.set_password_hash(this._PASSWORD_ENCODER.encode(form.getPassword()));
 
-        userRepository.save(newUser);
+        this._USER_REPOSITORY.save(new_user);
 
 
         try {
