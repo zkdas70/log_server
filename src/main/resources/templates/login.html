@@ -20,6 +20,12 @@
     <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
     <br>
 
+
+    <label>Запомнить меня</label>
+    <input type="checkbox" name="remember-me"/>
+
+    <br>
+
     <button type="submit">Войти</button>
 </form>
 

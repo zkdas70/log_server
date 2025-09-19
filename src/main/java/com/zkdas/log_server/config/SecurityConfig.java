@@ -1,10 +1,13 @@
 package com.zkdas.log_server.config;
 
+import com.zkdas.log_server.repository.TokenRepository;
+import com.zkdas.log_server.service.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -13,6 +16,14 @@ import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
 public class SecurityConfig {
+    private final TokenRepository tokenRepository;
+    private final UserDetailsService userDetailsService;
+
+    public SecurityConfig(TokenRepository tokenRepository, CustomUserDetailsService userDetailsService) {
+        this.tokenRepository = tokenRepository;
+        this.userDetailsService = userDetailsService;
+    }
+
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -30,12 +41,18 @@ public class SecurityConfig {
                                 response.sendRedirect("/login?error=true"))     // если ошибка логина
                         .permitAll()
                 )
+                .rememberMe(rememberMe -> rememberMe
+                        .tokenRepository(tokenRepository)
+                        .tokenValiditySeconds(60 * 60 * 24 * 365) // 1 год
+                        .userDetailsService(userDetailsService)
+                        .rememberMeParameter("remember-me") // имя чекбокса в форме
+                )
                 .logout(logout -> logout
                         .logoutUrl("/logout")            // URL для выхода
                         .logoutSuccessHandler((request, response, authentication) ->
                                 response.sendRedirect("/login?logout=true")) // куда редирект после выхода
                         .invalidateHttpSession(true)     // уничтожаем сессию
-                        .deleteCookies("JSESSIONID", "XSRF-TOKEN")     // удаляем cookie сессии
+                        .deleteCookies("JSESSIONID", "XSRF-TOKEN", "remember-me")     // удаляем cookie сессии
                         .permitAll()                     // доступен всем
                 )
                 // Принудительный HTTPS + HSTS
