@@ -1,7 +1,10 @@
 package com.zkdas.log_server.database;
 
 import javax.sql.DataSource;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class ProgramsToPermissions {
     private int _program_id;
@@ -12,7 +15,8 @@ public class ProgramsToPermissions {
         this._permission_id = rs.getInt("permission_id");
     }
 
-    public ProgramsToPermissions() {}
+    public ProgramsToPermissions() {
+    }
 
     public void insert(DataSource ds) throws SQLException {
         String sql = "INSERT INTO programs_to_permissions (program_id, permission_id) VALUES (?, ?)";
@@ -36,9 +40,19 @@ public class ProgramsToPermissions {
     }
 
     // --- getters / setters ---
-    public int get_program_id() { return _program_id; }
-    public void set_program_id(int program_id) { this._program_id = program_id; }
+    public int get_program_id() {
+        return _program_id;
+    }
 
-    public int get_permission_id() { return _permission_id; }
-    public void set_permission_id(int permission_id) { this._permission_id = permission_id; }
+    public void set_program_id(int program_id) {
+        this._program_id = program_id;
+    }
+
+    public int get_permission_id() {
+        return _permission_id;
+    }
+
+    public void set_permission_id(int permission_id) {
+        this._permission_id = permission_id;
+    }
 }

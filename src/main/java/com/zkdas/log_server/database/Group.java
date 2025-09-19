@@ -14,7 +14,8 @@ public class Group {
         this._created_at = rs.getTimestamp("created_at");
     }
 
-    public Group() {}
+    public Group() {
+    }
 
     public int insert(DataSource ds) throws SQLException {
         String sql = "INSERT INTO groups (name) VALUES (?) RETURNING id, created_at";
@@ -54,10 +55,19 @@ public class Group {
     }
 
     // --- getters / setters ---
-    public int get_id() { return _id; }
+    public int get_id() {
+        return _id;
+    }
 
-    public String get_name() { return _name; }
-    public void set_name(String name) { this._name = name; }
+    public String get_name() {
+        return _name;
+    }
 
-    public Timestamp get_created_at() { return _created_at; }
+    public void set_name(String name) {
+        this._name = name;
+    }
+
+    public Timestamp get_created_at() {
+        return _created_at;
+    }
 }

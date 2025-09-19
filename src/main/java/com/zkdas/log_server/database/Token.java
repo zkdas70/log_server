@@ -2,9 +2,8 @@ package com.zkdas.log_server.database;
 
 import javax.sql.DataSource;
 import java.sql.*;
-import java.time.LocalDateTime;
 
-public class Token extends Entity{
+public class Token extends Entity {
     private int _id;
     private int _user_id;
     private String _token;
@@ -73,7 +72,6 @@ public class Token extends Entity{
     }
 
 
-
     // --- getters / setters ---
 
     public int get_id() {
@@ -96,12 +94,12 @@ public class Token extends Entity{
         this._token = token;
     }
 
-    public String get_series(){
-        return  this._series;
+    public String get_series() {
+        return this._series;
     }
 
-    public void set_series(String series){
-        this._series = series ;
+    public void set_series(String series) {
+        this._series = series;
     }
 
     public void set_date(Date date) {

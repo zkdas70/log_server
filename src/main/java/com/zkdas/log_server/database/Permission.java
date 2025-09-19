@@ -16,7 +16,8 @@ public class Permission {
         this._type = rs.getString("type");
     }
 
-    public Permission() {}
+    public Permission() {
+    }
 
     public int insert(DataSource ds) throws SQLException {
         String sql = "INSERT INTO permissions (name, type) VALUES (?, ?) RETURNING id, created_at";
@@ -58,13 +59,27 @@ public class Permission {
     }
 
     // --- getters / setters ---
-    public int get_id() { return _id; }
+    public int get_id() {
+        return _id;
+    }
 
-    public String get_name() { return _name; }
-    public void set_name(String name) { this._name = name; }
+    public String get_name() {
+        return _name;
+    }
 
-    public Timestamp get_created_at() { return _created_at; }
+    public void set_name(String name) {
+        this._name = name;
+    }
 
-    public String get_type() { return _type; }
-    public void set_type(String type) { this._type = type; }
+    public Timestamp get_created_at() {
+        return _created_at;
+    }
+
+    public String get_type() {
+        return _type;
+    }
+
+    public void set_type(String type) {
+        this._type = type;
+    }
 }

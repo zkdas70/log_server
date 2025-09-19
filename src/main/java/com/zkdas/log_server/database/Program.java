@@ -1,7 +1,10 @@
 package com.zkdas.log_server.database;
 
 import javax.sql.DataSource;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class Program {
     private int _id;
@@ -20,7 +23,8 @@ public class Program {
         this._salt = rs.getString("salt");
     }
 
-    public Program() {}
+    public Program() {
+    }
 
     public int insert(DataSource ds) throws SQLException {
         String sql = "INSERT INTO programs (name, responsible_id, author_id, hash_token, salt) " +
@@ -67,21 +71,51 @@ public class Program {
     }
 
     // --- getters / setters ---
-    public int get_id() { return _id; }
-    public void set_id(int id) { this._id = id; }
+    public int get_id() {
+        return _id;
+    }
 
-    public String get_name() { return _name; }
-    public void set_name(String name) { this._name = name; }
+    public void set_id(int id) {
+        this._id = id;
+    }
 
-    public int get_responsible_id() { return _responsible_id; }
-    public void set_responsible_id(int responsible_id) { this._responsible_id = responsible_id; }
+    public String get_name() {
+        return _name;
+    }
 
-    public int get_author_id() { return _author_id; }
-    public void set_author_id(int author_id) { this._author_id = author_id; }
+    public void set_name(String name) {
+        this._name = name;
+    }
 
-    public String get_hash_token() { return _hash_token; }
-    public void set_hash_token(String hash_token) { this._hash_token = hash_token; }
+    public int get_responsible_id() {
+        return _responsible_id;
+    }
 
-    public String get_salt() { return _salt; }
-    public void set_salt(String salt) { this._salt = salt; }
+    public void set_responsible_id(int responsible_id) {
+        this._responsible_id = responsible_id;
+    }
+
+    public int get_author_id() {
+        return _author_id;
+    }
+
+    public void set_author_id(int author_id) {
+        this._author_id = author_id;
+    }
+
+    public String get_hash_token() {
+        return _hash_token;
+    }
+
+    public void set_hash_token(String hash_token) {
+        this._hash_token = hash_token;
+    }
+
+    public String get_salt() {
+        return _salt;
+    }
+
+    public void set_salt(String salt) {
+        this._salt = salt;
+    }
 }

@@ -34,7 +34,7 @@ public class RegistrationController {
     /**
      * Конструктор контроллера регистрации.
      *
-     * @param userRepository репозиторий для работы с пользователями
+     * @param userRepository  репозиторий для работы с пользователями
      * @param passwordEncoder компонент для хеширования паролей
      */
     public RegistrationController(UserRepository userRepository, PasswordEncoder passwordEncoder) {
@@ -58,17 +58,17 @@ public class RegistrationController {
      * При успешной регистрации создает нового пользователя, сохраняет его в репозитории
      * и автоматически выполняет вход в систему.
      *
-     * @param form объект формы регистрации, заполненный пользователем
-     * @param result результат валидации формы
-     * @param model модель для передачи данных в представление
+     * @param form    объект формы регистрации, заполненный пользователем
+     * @param result  результат валидации формы
+     * @param model   модель для передачи данных в представление
      * @param request HTTP-запрос, необходимый для выполнения автоматического логина
      * @throws RuntimeException если не удалось выполнить автоматический вход
      */
     @PostMapping("/register")
     public String register_user(@Valid @ModelAttribute RegistrationForm form,
-                               BindingResult result,
-                               Model model,
-                               HttpServletRequest request) {
+                                BindingResult result,
+                                Model model,
+                                HttpServletRequest request) {
         if (result.hasErrors()) {
             return "register";
         }

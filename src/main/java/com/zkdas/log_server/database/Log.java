@@ -28,7 +28,8 @@ public class Log {
         this._method_name = rs.getString("method_name");
     }
 
-    public Log() {}
+    public Log() {
+    }
 
     public long insert(DataSource ds) throws SQLException {
         String sql = "INSERT INTO logs (timestamp, logger_name, level, message, json_params, traceback, filename, line_number, method_name) " +
@@ -88,32 +89,79 @@ public class Log {
     }
 
     // --- getters / setters ---
-    public long get_id() { return _id; }
+    public long get_id() {
+        return _id;
+    }
 
-    public Timestamp get_timestamp() { return _timestamp; }
-    public void set_timestamp(Timestamp timestamp) { this._timestamp = timestamp; }
+    public Timestamp get_timestamp() {
+        return _timestamp;
+    }
 
-    public String get_logger_name() { return _logger_name; }
-    public void set_logger_name(String logger_name) { this._logger_name = logger_name; }
+    public void set_timestamp(Timestamp timestamp) {
+        this._timestamp = timestamp;
+    }
 
-    public String get_level() { return _level; }
-    public void set_level(String level) { this._level = level; }
+    public String get_logger_name() {
+        return _logger_name;
+    }
 
-    public String get_message() { return _message; }
-    public void set_message(String message) { this._message = message; }
+    public void set_logger_name(String logger_name) {
+        this._logger_name = logger_name;
+    }
 
-    public String get_json_params() { return _json_params; }
-    public void set_json_params(String json_params) { this._json_params = json_params; }
+    public String get_level() {
+        return _level;
+    }
 
-    public String get_traceback() { return _traceback; }
-    public void set_traceback(String traceback) { this._traceback = traceback; }
+    public void set_level(String level) {
+        this._level = level;
+    }
 
-    public String get_filename() { return _filename; }
-    public void set_filename(String filename) { this._filename = filename; }
+    public String get_message() {
+        return _message;
+    }
 
-    public Integer get_line_number() { return _line_number; }
-    public void set_line_number(Integer line_number) { this._line_number = line_number; }
+    public void set_message(String message) {
+        this._message = message;
+    }
 
-    public String get_method_name() { return _method_name; }
-    public void set_method_name(String method_name) { this._method_name = method_name; }
+    public String get_json_params() {
+        return _json_params;
+    }
+
+    public void set_json_params(String json_params) {
+        this._json_params = json_params;
+    }
+
+    public String get_traceback() {
+        return _traceback;
+    }
+
+    public void set_traceback(String traceback) {
+        this._traceback = traceback;
+    }
+
+    public String get_filename() {
+        return _filename;
+    }
+
+    public void set_filename(String filename) {
+        this._filename = filename;
+    }
+
+    public Integer get_line_number() {
+        return _line_number;
+    }
+
+    public void set_line_number(Integer line_number) {
+        this._line_number = line_number;
+    }
+
+    public String get_method_name() {
+        return _method_name;
+    }
+
+    public void set_method_name(String method_name) {
+        this._method_name = method_name;
+    }
 }

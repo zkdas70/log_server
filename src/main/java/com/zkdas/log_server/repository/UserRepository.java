@@ -70,7 +70,8 @@ public class UserRepository {
     public void delete_by_id(int user_id) {
         try {
             User.delete_by_id(this._data_source, user_id);
-        } catch (SQLException ignored) {}
+        } catch (SQLException ignored) {
+        }
     }
 
     /**

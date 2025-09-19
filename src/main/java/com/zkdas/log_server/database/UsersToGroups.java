@@ -14,7 +14,8 @@ public class UsersToGroups {
         this._added_at = rs.getTimestamp("added_at");
     }
 
-    public UsersToGroups() {}
+    public UsersToGroups() {
+    }
 
     public void insert(DataSource ds) throws SQLException {
         String sql = "INSERT INTO users_to_groups (user_id, group_id) VALUES (?, ?) RETURNING added_at";
@@ -43,11 +44,23 @@ public class UsersToGroups {
     }
 
     // --- getters / setters ---
-    public int get_user_id() { return _user_id; }
-    public void set_user_id(int user_id) { this._user_id = user_id; }
+    public int get_user_id() {
+        return _user_id;
+    }
 
-    public int get_group_id() { return _group_id; }
-    public void set_group_id(int group_id) { this._group_id = group_id; }
+    public void set_user_id(int user_id) {
+        this._user_id = user_id;
+    }
 
-    public Timestamp get_added_at() { return _added_at; }
+    public int get_group_id() {
+        return _group_id;
+    }
+
+    public void set_group_id(int group_id) {
+        this._group_id = group_id;
+    }
+
+    public Timestamp get_added_at() {
+        return _added_at;
+    }
 }
