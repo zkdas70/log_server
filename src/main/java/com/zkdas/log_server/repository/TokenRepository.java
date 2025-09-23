@@ -102,7 +102,7 @@ public class TokenRepository implements PersistentTokenRepository {
      */
     @Override
     public PersistentRememberMeToken getTokenForSeries(String seriesId) {
-        String sql = "SELECT token, series, last_used_date, username FROM tokens_with_username WHERE series = ?";
+        String sql = "SELECT token, series, last_used_date, username FROM tokens_with_user WHERE series = ?";
 
         try (Connection conn = _data_source.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
