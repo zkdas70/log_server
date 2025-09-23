@@ -20,7 +20,7 @@ public interface LogRepository extends JpaRepository<Log, Long> {
     /**
      * Возвращает список логов, связанных с указанной программой.
      *
-     * @param programId id программы, для которой необходимо найти логи
+     * @param program_id id программы, для которой необходимо найти логи
      * @param offset    смещение относительно конца списка (0 = самая последняя строка)
      * @param limit     количество возвращаемых записей
      * @return список логов в порядке от новых к старым
@@ -28,13 +28,13 @@ public interface LogRepository extends JpaRepository<Log, Long> {
     @Query(value = """
             SELECT logs.* FROM program_logs
                 JOIN logs ON program_logs.log_id = logs.id
-            WHERE program_logs.program_id = :programId
+            WHERE program_logs.program_id = :program_id
             ORDER BY logs.timestamp DESC
             OFFSET :offset
             LIMIT :limit
             """, nativeQuery = true)
     List<Log> find_logs_by_program_id(
-            @Param("programId") int programId,
+            @Param("program_id") int program_id,
             @Param("offset") long offset,
             @Param("limit") long limit
     );

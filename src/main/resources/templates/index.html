@@ -1,8 +1,30 @@
 <!DOCTYPE html>
-<html xmlns:layout="http://www.w3.org/1999/xhtml" layout:decorate="~{layouts/layout}">
+<html xmlns:layout="http://www.w3.org/1999/xhtml" xmlns:sec="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layouts/layout}">
 <div class="col" layout:fragment="content">
-    <h1>главная страничка</h1>
-    <br>
+
+
+    <th:block th:switch="${#authorization.expression('isAuthenticated()')}">
+        <!-- если не авторизован -->
+        <div th:case="false">
+            <h1>Главная страничка</h1>
+            <br>
+
+            <div class="alert alert-warning">
+                Доступ доступен только авторизованным пользователям.
+            </div>
+            <a href="/login" class="btn btn-primary">Войти в систему</a>
+        </div>
+
+        <!-- если авторизован -->
+        <div th:case="true">
+            <h4>
+                Добро пожаловать, <strong sec:authentication="name"></strong>!
+            </h4>
+
+
+        </div>
+    </th:block>
 </div>
 
 </html>

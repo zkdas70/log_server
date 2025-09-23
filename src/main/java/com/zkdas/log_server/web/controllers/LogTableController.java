@@ -1,6 +1,8 @@
 package com.zkdas.log_server.web.controllers;
 
+import com.zkdas.log_server.database.Program;
 import com.zkdas.log_server.repository.LogRepository;
+import com.zkdas.log_server.repository.ProgramRepository;
 import com.zkdas.log_server.web.exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -11,10 +13,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 @Controller
 public class LogTableController {
     private final LogRepository _LOG_REPOSITORY;
+    private final ProgramRepository _PROGRAM_REPOSITORY;
 
     @Autowired
-    public LogTableController(LogRepository logRepository) {
-        this._LOG_REPOSITORY = logRepository;
+    public LogTableController(LogRepository log_repository, ProgramRepository program_repository) {
+        this._LOG_REPOSITORY = log_repository;
+        this._PROGRAM_REPOSITORY = program_repository;
     }
 
 
@@ -24,12 +28,13 @@ public class LogTableController {
                              @PathVariable long start_table,
                              @PathVariable long limit) {
 
-        if (limit > 1_000 || limit < 10){
+        if (limit > 1_000 || limit < 10) {
             throw new ResourceNotFoundException();
         }
 
+        Program program = this._PROGRAM_REPOSITORY.find_program_by_id(program_id).orElseThrow(ResourceNotFoundException::new);
 
-        model.addAttribute("title", String.format("Логи"));
+        model.addAttribute("title", String.format("Логи '%s'", program.getName()));
 
         model.addAttribute("logs", this._LOG_REPOSITORY.find_logs_by_program_id(program_id, start_table, limit));
 

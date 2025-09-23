@@ -12,6 +12,7 @@
             <th scope="col">Сообщение</th>
             <th scope="col">Файл</th>
             <th scope="col">Метод</th>
+            <th scope="col">строчка</th>
         </tr>
         </thead>
         <tbody>
@@ -20,6 +21,7 @@
             <td th:text="${log.timestamp}"></td>
             <td>
             <span th:switch="${log.level}">
+                <span th:case="'CRITICAL'" class="badge bg-dark" th:text="${log.level}"></span>
                 <span th:case="'ERROR'" class="badge bg-danger" th:text="${log.level}"></span>
                 <span th:case="'WARN'" class="badge bg-warning text-dark" th:text="${log.level}"></span>
                 <span th:case="'INFO'" class="badge bg-info text-dark" th:text="${log.level}"></span>
@@ -27,7 +29,7 @@
                 <span th:case="'TRACE'" class="badge bg-light text-dark border" th:text="${log.level}"></span>
                 <!-- если уровень неизвестен -->
                 <span th:case="*"
-                      class="badge bg-dark"
+                      class="badge bg-success"
                       th:text="${log.level}"></span>
             </span>
             </td>
@@ -35,6 +37,7 @@
             <td th:text="${log.message}"></td>
             <td th:text="${log.filename}"></td>
             <td th:text="${log.methodName}"></td>
+            <td th:text="${log.lineNumber}"></td>
         </tr>
         </tbody>
     </table>
