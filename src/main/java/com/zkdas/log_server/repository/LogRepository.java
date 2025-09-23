@@ -1,0 +1,41 @@
+package com.zkdas.log_server.repository;
+
+import com.zkdas.log_server.database.Log;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+/**
+ * Репозиторий для работы с логами программ.
+ * <p>
+ * Используется {@link JpaRepository} для базовых операций и кастомный метод
+ * {@link #find_logs_by_program_id(int, long, long)} для получения логов по id программы.
+ */
+@Repository
+public interface LogRepository extends JpaRepository<Log, Long> {
+
+    /**
+     * Возвращает список логов, связанных с указанной программой.
+     *
+     * @param programId id программы, для которой необходимо найти логи
+     * @param offset    смещение относительно конца списка (0 = самая последняя строка)
+     * @param limit     количество возвращаемых записей
+     * @return список логов в порядке от новых к старым
+     */
+    @Query(value = """
+            SELECT logs.* FROM program_logs
+                JOIN logs ON program_logs.log_id = logs.id
+            WHERE program_logs.program_id = :programId
+            ORDER BY logs.timestamp DESC
+            OFFSET :offset
+            LIMIT :limit
+            """, nativeQuery = true)
+    List<Log> find_logs_by_program_id(
+            @Param("programId") int programId,
+            @Param("offset") long offset,
+            @Param("limit") long limit
+    );
+}
