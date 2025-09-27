@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "programs")
-public class Program {
+public class SafeProgram {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
@@ -18,9 +18,11 @@ public class Program {
     @Column(name = "name", nullable = false)
     private String name;
 
-    @NotNull
-    @Column(name = "hash_token", nullable = false)
-    private String hashToken;
+
+
+//    @NotNull
+//    @Column(name = "hash_token", nullable = false)
+//    private String hashToken;
 
     public Integer getId() {
         return id;
@@ -38,12 +40,12 @@ public class Program {
         this.name = name;
     }
 
-    public String getHashToken() {
-        return hashToken;
-    }
-
-    public void setHashToken(String hashToken) {
-        this.hashToken = hashToken;
-    }
+//    public String getHashToken() {
+//        return hashToken;
+//    }
+//
+//    public void setHashToken(String hashToken) {
+//        this.hashToken = hashToken;
+//    }
 
 }

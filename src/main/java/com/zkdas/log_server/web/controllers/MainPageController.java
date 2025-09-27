@@ -12,16 +12,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 public class MainPageController {
     @GetMapping("/")
     public String index(Model model, @AuthenticationPrincipal User user) {
-        String username;
-
-        if (user != null) {
-            username = user.getUsername();
-        } else {
-            username = "аноним";
-        }
-
-        model.addAttribute("title", "привет " + username);
-
         return "index";
     }
 

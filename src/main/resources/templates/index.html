@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:layout="http://www.w3.org/1999/xhtml" xmlns:sec="http://www.w3.org/1999/xhtml"
       layout:decorate="~{layouts/layout}">
+
+
 <div class="col" layout:fragment="content">
 
-
     <th:block th:switch="${#authorization.expression('isAuthenticated()')}">
-        <!-- если не авторизован -->
-        <div th:case="false">
+
+        <div th:case="false"> <!-- если не авторизован -->
             <h1>Главная страничка</h1>
             <br>
 
@@ -16,15 +17,49 @@
             <a href="/login" class="btn btn-primary">Войти в систему</a>
         </div>
 
-        <!-- если авторизован -->
-        <div th:case="true">
+
+        <div th:case="true"> <!-- если авторизован -->
             <h4>
                 Добро пожаловать, <strong sec:authentication="name"></strong>!
             </h4>
+            <br>
+            <h2>Список программ</h2>
 
 
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Название программы</th>
+                    <th scope="col">Ответственный</th>
+                    <th scope="col">Автор</th>
+                    <th scope="col"></th>
+                </tr>
+                </thead>
+                <tbody id="programs-container">
+                <!-- строки таблицы будут вставляться сюда -->
+                </tbody>
+            </table>
+
+            <!-- Шаблон строки таблицы -->
+            <template id="program-row-template">
+                <tr>
+                    <th scope="row" class="program-id"></th>
+                    <td class="program-name"></td>
+                    <td class="program-responsible"></td>
+                    <td class="program-author"></td>
+                    <td class="text-end">
+                        <a class="text-secondary text-decoration-none program-logs-link">Посмотреть логи</a>
+                    </td>
+                </tr>
+            </template>
         </div>
+
+
     </th:block>
+
+    <script type="module" src="js/request_client.js"></script>
+    <script type="module" src="js/programs.js "></script>
 </div>
 
 </html>
