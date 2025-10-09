@@ -75,6 +75,11 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+                // Настройка csrf токенов
+                .csrf(csrf -> csrf
+                        // не требовать наличие токена от не важных запросов (не меняющих базу)
+                        .ignoringRequestMatchers("/api/view/**")
+                )
                 // Настройка авторизации HTTP-запросов
                 .authorizeHttpRequests(auth -> auth
                         // Разрешение доступа ко всем указанным публичным URL без аутентификации

@@ -23,13 +23,12 @@ function render_programs(programs) {
 }
 
 
-
 // 1. Создание экземпляра клиента
-const client = new RequestClient('/api/programs/');
+const client = new RequestClient('/api/view/programs/');
 
 
 // 2. Отправка запроса и обработка данных
-client.get('get_programs', {limit: 100,offset: 0})
+client.post('get_programs', {'limit': 100, 'offset': 0})
     .then(data => {
         render_programs(data);
     })
