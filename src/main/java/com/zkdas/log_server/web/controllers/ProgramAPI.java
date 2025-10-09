@@ -4,11 +4,21 @@ import com.zkdas.log_server.database.ProgramsView;
 import com.zkdas.log_server.database.User;
 import com.zkdas.log_server.dto.LimitOffsetDTO;
 import com.zkdas.log_server.repository.ProgramRepository;
+import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ * REST-контроллер для получения списка программ, доступных пользователю.
+ * <p>
+ * Использует аутентификацию через Spring Security ({@link AuthenticationPrincipal})
+ * и принимает параметры постраничной выборки через {@link LimitOffsetDTO}.
+ */
 @RestController
 @RequestMapping("/api/view/programs")
 public class ProgramAPI {
@@ -18,11 +28,22 @@ public class ProgramAPI {
         this._PROGRAM_REPOSITORY = program_repository;
     }
 
+    /**
+     * Возвращает список программ, доступных текущему пользователю.
+     * <p>
+     * Параметры {@code limit} и {@code offset} передаются в теле запроса и валидируются.
+     * При некорректных значениях будет автоматически возвращён ответ HTTP 400.
+     *
+     * @param user         текущий аутентифицированный пользователь
+     * @param limit_offset DTO с параметрами постраничного вывода
+     * @return список программ, доступных пользователю
+     */
     @PostMapping("/get_programs")
     public List<ProgramsView> get_programs(
             @AuthenticationPrincipal User user,
-            @RequestBody LimitOffsetDTO limit_offset
+            @Valid @RequestBody LimitOffsetDTO limit_offset
     ) {
-        return this._PROGRAM_REPOSITORY.find_all_available_user_programs(user.get_id(), limit_offset.get_limit(), limit_offset.get_offset());
+        return this._PROGRAM_REPOSITORY.find_all_available_user_programs(user.get_id(),
+                limit_offset.get_limit(), limit_offset.get_offset());
     }
 }
