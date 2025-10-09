@@ -55,7 +55,7 @@ public class TokenRepository implements PersistentTokenRepository {
         String sql = "INSERT INTO tokens (user_id, token, series, last_used_date)" +
                 "SELECT id, ?, ?, ? FROM users WHERE nickname = ?";
 
-        try (Connection conn = _data_source.getConnection();
+        try (Connection conn = this._data_source.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(4, token.getUsername());
@@ -81,7 +81,7 @@ public class TokenRepository implements PersistentTokenRepository {
     public void updateToken(String series, String tokenValue, Date lastUsed) {
         String sql = "UPDATE tokens SET token=?, last_used_date=? WHERE series =?";
 
-        try (Connection conn = _data_source.getConnection();
+        try (Connection conn = this._data_source.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(3, series);
@@ -104,7 +104,7 @@ public class TokenRepository implements PersistentTokenRepository {
     public PersistentRememberMeToken getTokenForSeries(String seriesId) {
         String sql = "SELECT token, series, last_used_date, username FROM tokens_with_user WHERE series = ?";
 
-        try (Connection conn = _data_source.getConnection();
+        try (Connection conn = this._data_source.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, seriesId);
@@ -138,7 +138,7 @@ public class TokenRepository implements PersistentTokenRepository {
     public void removeUserTokens(String username) {
         String sql = "DELETE FROM tokens WHERE tokens.user_id IN (SELECT id FROM users WHERE nickname = ?)";
 
-        try (Connection conn = _data_source.getConnection();
+        try (Connection conn = this._data_source.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);
             ps.executeUpdate();

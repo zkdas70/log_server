@@ -28,7 +28,7 @@ public class UserRepository {
     public Optional<User> find_by_username(String username) {
         String sql = "SELECT id, nickname, first_name, last_name, patronymic, password_hash FROM users WHERE nickname = ?";
 
-        try (Connection conn = _data_source.getConnection();
+        try (Connection conn = this._data_source.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, username);
@@ -49,7 +49,7 @@ public class UserRepository {
     public Optional<User> find_by_id(int id) {
         String sql = "SELECT id, nickname, first_name, last_name, patronymic, password_hash FROM users WHERE id = ?";
 
-        try (Connection conn = _data_source.getConnection();
+        try (Connection conn = this._data_source.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);

@@ -27,7 +27,7 @@ public class LoginForm {
 
     // геттеры и сеттеры
     public String getUsername() {
-        return username;
+        return this.username;
     }
 
     public void setUsername(String username) {
@@ -35,7 +35,7 @@ public class LoginForm {
     }
 
     public String getPassword() {
-        return password;
+        return this.password;
     }
 
     public void setPassword(String password) {

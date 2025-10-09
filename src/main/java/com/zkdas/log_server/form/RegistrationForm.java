@@ -37,7 +37,7 @@ public class RegistrationForm {
 
     // геттеры и сеттеры
     public String getUsername() {
-        return username;
+        return this.username;
     }
 
     public void setUsername(String username) {
@@ -45,7 +45,7 @@ public class RegistrationForm {
     }
 
     public String getPassword() {
-        return password;
+        return this.password;
     }
 
     public void setPassword(String password) {
@@ -53,7 +53,7 @@ public class RegistrationForm {
     }
 
     public String getConfirmPassword() {
-        return confirmPassword;
+        return this.confirmPassword;
     }
 
     public void setConfirmPassword(String confirmPassword) {
