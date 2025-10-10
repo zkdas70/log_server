@@ -1,90 +1,91 @@
 package com.zkdas.log_server.database;
 
+import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import javax.sql.DataSource;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.Collection;
 import java.util.List;
 
-public class User extends Entity implements UserDetails {
-    private int _id;
-    private String _nick;
-    private String _first_name;
-    private String _last_name;
-    private String _patronymic;
-    private String _password_hash;
+@Entity
+@Table(name = "users")
+public class User implements UserDetails {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Long id;
 
+    @Size(max = 100)
+    @NotNull
+    @Column(name = "nickname", nullable = false, length = 100)
+    private String nickname;
 
-    public User(ResultSet rs) throws SQLException {
-        super(rs);
-        this._id = rs.getInt("id");
-        this._nick = rs.getString("nickname");
-        this._first_name = rs.getString("first_name");
-        this._last_name = rs.getString("last_name");
-        this._patronymic = rs.getString("patronymic");
-        this._password_hash = rs.getString("password_hash");
+    @Size(max = 100)
+    @Column(name = "first_name", length = 100)
+    private String first_name;
+
+    @Size(max = 100)
+    @Column(name = "last_name", length = 100)
+    private String last_name;
+
+    @Size(max = 100)
+    @Column(name = "patronymic", length = 100)
+    private String patronymic;
+
+    @NotNull
+    @Column(name = "password_hash", nullable = false, length = Integer.MAX_VALUE)
+    private String password_hash;
+
+    public Long get_id() {
+        return this.id;
     }
 
-    public User() {
-        super();
+    public void set_id(Long id) {
+        this.id = id;
     }
 
-    public void update(DataSource data_source) throws SQLException {
-        String sql = "UPDATE users SET nickname = ?, first_name = ?, last_name = ?, patronymic = ?, " +
-                "password_hash = ? WHERE id = ?";
-
-        try (Connection conn = data_source.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            _set_attrs(ps);
-
-            ps.setInt(7, this.get_id());
-
-        }
+    public String get_nickname() {
+        return this.nickname;
     }
 
-    public int insert(DataSource data_source) throws SQLException {
-        String sql = "INSERT INTO users (nickname, first_name, last_name, patronymic, password_hash) " +
-                "VALUES (?, ?, ?, ?, ?) RETURNING id";
-
-        try (Connection conn = data_source.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            _set_attrs(ps);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getInt("id");
-                }
-            }
-        }
-        throw new SQLException("Не удалось вставить пользователя");
+    public void set_nickname(String nickname) {
+        this.nickname = nickname;
     }
 
-    public static void delete_by_id(DataSource data_source, int id) throws SQLException {
-        String sql = "DELETE FROM users WHERE id = ?";
-
-        try (Connection conn = data_source.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, id);
-            ps.executeUpdate();
-        }
+    public String get_first_name() {
+        return this.first_name;
     }
 
-
-    private void _set_attrs(PreparedStatement ps) throws SQLException {
-        ps.setString(1, this.get_nick());
-        ps.setString(2, this.get_first_name());
-        ps.setString(3, this.get_last_name());
-        ps.setString(4, this.get_patronymic());
-        ps.setString(5, this.get_password_hash());
+    public void set_first_name(String first_name) {
+        this.first_name = first_name;
     }
 
+    public String get_last_name() {
+        return this.last_name;
+    }
+
+    public void set_last_name(String last_name) {
+        this.last_name = last_name;
+    }
+
+    public String get_patronymic() {
+        return this.patronymic;
+    }
+
+    public void set_patronymic(String patronymic) {
+        this.patronymic = patronymic;
+    }
+
+    public String get_password_hash() {
+        return this.password_hash;
+    }
+
+    public void set_password_hash(String password_hash) {
+        this.password_hash = password_hash;
+    }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -93,58 +94,11 @@ public class User extends Entity implements UserDetails {
 
     @Override
     public String getPassword() {
-        return this._password_hash;
+        return this.password_hash;
     }
 
     @Override
     public String getUsername() {
-        return this._nick;
-    }
-
-    public int get_id() {
-        return _id;
-    }
-
-    public String get_last_name() {
-        return _last_name;
-    }
-
-    public void set_last_name(String lastName) {
-        this._last_name = lastName;
-    }
-
-    public String get_nick() {
-        return _nick;
-    }
-
-    public void set_nick(String nick) {
-        this._nick = nick;
-
-    }
-
-    public String get_password_hash() {
-        return _password_hash;
-    }
-
-    public void set_password_hash(String passwordHash) {
-        this._password_hash = passwordHash;
-
-    }
-
-    public String get_patronymic() {
-        return _patronymic;
-    }
-
-    public void set_patronymic(String patronymic) {
-        this._patronymic = patronymic;
-
-    }
-
-    public String get_first_name() {
-        return _first_name;
-    }
-
-    public void set_first_name(String firstName) {
-        this._first_name = firstName;
+        return this.nickname;
     }
 }

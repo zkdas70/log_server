@@ -85,7 +85,7 @@ public class RegistrationController {
 
         // создание пользователя
         User new_user = new User();
-        new_user.set_nick(form.getUsername());
+        new_user.set_nickname(form.getUsername());
         new_user.set_password_hash(this._PASSWORD_ENCODER.encode(form.getPassword()));
 
         this._USER_REPOSITORY.save(new_user);

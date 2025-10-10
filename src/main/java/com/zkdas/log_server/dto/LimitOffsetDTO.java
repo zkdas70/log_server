@@ -24,10 +24,11 @@ public class LimitOffsetDTO {
     /**
      * Максимальное количество возвращаемых записей.
      * <br>
-     * Значение должно быть в диапазоне от 10 до 50.
+     * Значение должно быть в диапазоне от 10 до 1_000.
      */
     @Min(10)
-    @Max(500)
+    @Max(1_000)
+    @JsonProperty("limit")
     private int _limit;
     /**
      * Смещение относительно начала выборки.
@@ -35,6 +36,7 @@ public class LimitOffsetDTO {
      * Не может быть отрицательным.
      */
     @Min(0)
+    @JsonProperty("offset")
     private int _offset;
 
     /**
