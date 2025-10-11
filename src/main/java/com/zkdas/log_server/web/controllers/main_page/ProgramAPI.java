@@ -1,7 +1,7 @@
-package com.zkdas.log_server.web.controllers;
+package com.zkdas.log_server.web.controllers.main_page;
 
 import com.zkdas.log_server.database.ProgramsView;
-import com.zkdas.log_server.database.User;
+import com.zkdas.log_server.database.user.CustomUserDetails;
 import com.zkdas.log_server.dto.LimitOffsetDTO;
 import com.zkdas.log_server.repository.ProgramRepository;
 import jakarta.validation.Valid;
@@ -40,10 +40,10 @@ public class ProgramAPI {
      */
     @PostMapping("/get_programs")
     public List<ProgramsView> get_programs(
-            @AuthenticationPrincipal User user,
+            @AuthenticationPrincipal CustomUserDetails user,
             @Valid @RequestBody LimitOffsetDTO limit_offset
     ) {
-        return this._PROGRAM_REPOSITORY.find_all_available_user_programs(user.get_id(),
+        return this._PROGRAM_REPOSITORY.find_all_available_user_programs(user.user_entity().id(),
                 limit_offset.get_limit(), limit_offset.get_offset());
     }
 }

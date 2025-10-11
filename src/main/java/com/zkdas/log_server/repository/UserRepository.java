@@ -1,21 +1,15 @@
 package com.zkdas.log_server.repository;
 
-import com.zkdas.log_server.database.Log;
-import com.zkdas.log_server.database.User;
+import com.zkdas.log_server.database.user.UnSafeUser;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import javax.sql.DataSource;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.Optional;
 
 @Repository
-public interface UserRepository extends JpaRepository<User, Long> {
+public interface UserRepository extends JpaRepository<UnSafeUser, Long> {
 
     /**
      * Находит пользователя в базе данных по username
@@ -27,13 +21,13 @@ public interface UserRepository extends JpaRepository<User, Long> {
             value = "SELECT * FROM users WHERE nickname = :username",
             nativeQuery = true
     )
-    Optional<User> find_by_username(@Param("username") String username);
+    Optional<UnSafeUser> find_by_username(@Param("username") String username);
 
     @Query(
             value = "SELECT * FROM users WHERE id = :id",
             nativeQuery = true
     )
-    Optional<User> find_by_id(@Param("id") int id);
+    Optional<UnSafeUser> find_by_id(@Param("id") int id);
 
 //    /**
 //     * Вставляет сущность пользователя в базу данных (создает новую запись)

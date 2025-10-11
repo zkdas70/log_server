@@ -93,6 +93,7 @@ public class SecurityConfig {
                                 "/js/**", // все JS-файлы
                                 "/images/**" // все изображения
                         ).permitAll()
+                        .requestMatchers("/admin/**").hasAuthority("ROLE_ADMIN")
                         // Все остальные запросы требуют аутентификации
                         .anyRequest().authenticated()
                 )

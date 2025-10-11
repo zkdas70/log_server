@@ -1,6 +1,6 @@
 package com.zkdas.log_server.web.controllers.auth;
 
-import com.zkdas.log_server.database.User;
+import com.zkdas.log_server.database.user.UnSafeUser;
 import com.zkdas.log_server.form.RegistrationForm;
 import com.zkdas.log_server.repository.UserRepository;
 import jakarta.servlet.ServletException;
@@ -84,9 +84,9 @@ public class RegistrationController {
         }
 
         // создание пользователя
-        User new_user = new User();
-        new_user.set_nickname(form.getUsername());
-        new_user.set_password_hash(this._PASSWORD_ENCODER.encode(form.getPassword()));
+        UnSafeUser new_user = new UnSafeUser();
+        new_user.nickname(form.getUsername());
+        new_user.password_hash(this._PASSWORD_ENCODER.encode(form.getPassword()));
 
         this._USER_REPOSITORY.save(new_user);
 

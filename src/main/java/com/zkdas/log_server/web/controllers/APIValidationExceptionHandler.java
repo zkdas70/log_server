@@ -13,7 +13,7 @@ import java.util.Map;
  * Возвращает JSON с полями и описанием ошибок.
  */
 @RestControllerAdvice
-public class ValidationExceptionHandler {
+public class APIValidationExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<?> handle_validation_errors(MethodArgumentNotValidException ex) {

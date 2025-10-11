@@ -1,0 +1,45 @@
+package com.zkdas.log_server.database;
+
+import com.zkdas.log_server.database.user.SafeUser;
+import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.validation.constraints.NotNull;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+
+import java.time.OffsetDateTime;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "admins")
+public class Admin {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Integer id;
+
+    @NotNull
+    @ColumnDefault("false")
+    @Column(name = "is_root", nullable = false)
+    private Boolean isRoot = false;
+
+    @NotNull
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "user_id", nullable = false)
+    private SafeUser user;
+
+
+    @NotNull
+    @Column(name = "user_id", nullable = false, insertable = false, updatable = false)
+    private Long user_id;
+
+    @ColumnDefault("CURRENT_TIMESTAMP")
+    @Column(name = "assigned_date")
+    private OffsetDateTime assignedDate;
+
+}

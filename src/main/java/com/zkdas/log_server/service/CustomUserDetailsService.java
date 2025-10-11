@@ -1,6 +1,8 @@
 package com.zkdas.log_server.service;
 
-import com.zkdas.log_server.database.User;
+import com.zkdas.log_server.database.user.CustomUserDetails;
+import com.zkdas.log_server.database.user.UnSafeUser;
+import com.zkdas.log_server.repository.AdminRepository;
 import com.zkdas.log_server.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -15,13 +17,15 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
+    private final AdminRepository _ADMIN_REPOSITORY;
     /**
      * Репозиторий для работы с пользователями
      */
     private final UserRepository _USER_REPOSITORY;
 
-    public CustomUserDetailsService(UserRepository user_repository) {
+    public CustomUserDetailsService(UserRepository user_repository, AdminRepository admin_repository) {
         this._USER_REPOSITORY = user_repository;
+        this._ADMIN_REPOSITORY = admin_repository;
     }
 
     /**
@@ -33,7 +37,15 @@ public class CustomUserDetailsService implements UserDetailsService {
      */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return this._USER_REPOSITORY.find_by_username(username)
+        UnSafeUser user = this._USER_REPOSITORY.find_by_username(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
+
+        CustomUserDetails user_details = new CustomUserDetails(user);
+
+        if (this._ADMIN_REPOSITORY.is_admin(user.id())){
+            user_details.add_role("ADMIN");
+        }
+
+        return user_details;
     }
 }
