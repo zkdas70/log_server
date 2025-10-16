@@ -1,4 +1,4 @@
-package com.zkdas.log_server.database.user;
+package com.zkdas.log_server.database.entity.user;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;

@@ -1,6 +1,6 @@
-package com.zkdas.log_server.repository;
+package com.zkdas.log_server.database.repository;
 
-import com.zkdas.log_server.database.Log;
+import com.zkdas.log_server.database.entity.Log;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

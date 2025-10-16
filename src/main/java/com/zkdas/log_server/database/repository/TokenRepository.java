@@ -1,4 +1,4 @@
-package com.zkdas.log_server.repository;
+package com.zkdas.log_server.database.repository;
 
 import org.springframework.security.web.authentication.rememberme.PersistentRememberMeToken;
 import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;

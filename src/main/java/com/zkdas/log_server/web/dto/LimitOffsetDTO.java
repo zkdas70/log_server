@@ -1,4 +1,4 @@
-package com.zkdas.log_server.dto;
+package com.zkdas.log_server.web.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Max;

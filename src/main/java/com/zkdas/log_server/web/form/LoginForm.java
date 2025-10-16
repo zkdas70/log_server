@@ -1,4 +1,4 @@
-package com.zkdas.log_server.form;
+package com.zkdas.log_server.web.form;
 
 import jakarta.validation.constraints.NotEmpty;
 

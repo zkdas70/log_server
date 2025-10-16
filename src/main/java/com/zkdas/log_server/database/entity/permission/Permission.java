@@ -1,4 +1,4 @@
-package com.zkdas.log_server.database.permission;
+package com.zkdas.log_server.database.entity.permission;
 
 import jakarta.persistence.*;
 import jakarta.persistence.Entity;

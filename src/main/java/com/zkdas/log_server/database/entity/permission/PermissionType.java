@@ -1,4 +1,4 @@
-package com.zkdas.log_server.database.permission;
+package com.zkdas.log_server.database.entity.permission;
 
 /**
  * Определение Java-перечисления, соответствующего PostgreSQL-типу 'permission_type'.

@@ -1,9 +1,9 @@
 package com.zkdas.log_server.web.controllers.main_page;
 
-import com.zkdas.log_server.database.ProgramsView;
-import com.zkdas.log_server.database.user.CustomUserDetails;
-import com.zkdas.log_server.dto.LimitOffsetDTO;
-import com.zkdas.log_server.repository.ProgramRepository;
+import com.zkdas.log_server.database.entity.ProgramsView;
+import com.zkdas.log_server.database.entity.user.CustomUserDetails;
+import com.zkdas.log_server.web.dto.LimitOffsetDTO;
+import com.zkdas.log_server.database.repository.ProgramRepository;
 import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;

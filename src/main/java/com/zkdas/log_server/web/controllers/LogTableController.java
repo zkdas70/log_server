@@ -1,8 +1,8 @@
 package com.zkdas.log_server.web.controllers;
 
-import com.zkdas.log_server.database.SafeProgram;
-import com.zkdas.log_server.repository.LogRepository;
-import com.zkdas.log_server.repository.ProgramRepository;
+import com.zkdas.log_server.database.entity.SafeProgram;
+import com.zkdas.log_server.database.repository.LogRepository;
+import com.zkdas.log_server.database.repository.ProgramRepository;
 import com.zkdas.log_server.web.exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;

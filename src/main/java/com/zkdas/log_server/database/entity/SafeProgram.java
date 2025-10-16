@@ -1,4 +1,4 @@
-package com.zkdas.log_server.database;
+package com.zkdas.log_server.database.entity;
 
 import jakarta.persistence.*;
 import jakarta.persistence.Entity;

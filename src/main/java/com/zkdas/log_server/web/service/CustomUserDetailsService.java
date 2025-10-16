@@ -1,9 +1,9 @@
-package com.zkdas.log_server.service;
+package com.zkdas.log_server.web.service;
 
-import com.zkdas.log_server.database.user.CustomUserDetails;
-import com.zkdas.log_server.database.user.UnSafeUser;
-import com.zkdas.log_server.repository.AdminRepository;
-import com.zkdas.log_server.repository.UserRepository;
+import com.zkdas.log_server.database.entity.user.CustomUserDetails;
+import com.zkdas.log_server.database.entity.user.UnSafeUser;
+import com.zkdas.log_server.database.repository.AdminRepository;
+import com.zkdas.log_server.database.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

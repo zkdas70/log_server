@@ -1,6 +1,6 @@
-package com.zkdas.log_server.database;
+package com.zkdas.log_server.database.entity;
 
-import com.zkdas.log_server.database.user.SafeUser;
+import com.zkdas.log_server.database.entity.user.SafeUser;
 import jakarta.persistence.*;
 import jakarta.persistence.Entity;
 import jakarta.validation.constraints.NotNull;

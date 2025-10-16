@@ -20,7 +20,7 @@ import javax.sql.DataSource;
  */
 @Configuration
 @EnableTransactionManagement // включается поддержка транзакций Spring
-@EnableJpaRepositories(basePackages = "com.zkdas.log_server.repository")
+@EnableJpaRepositories(basePackages = "com.zkdas.log_server.database.repository")
 // указывается пакет, где находятся интерфейсы Repository
 public class JpaConfig {
 

@@ -1,7 +1,7 @@
 package com.zkdas.log_server.config;
 
-import com.zkdas.log_server.repository.TokenRepository;
-import com.zkdas.log_server.service.CustomUserDetailsService;
+import com.zkdas.log_server.database.repository.TokenRepository;
+import com.zkdas.log_server.web.service.CustomUserDetailsService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

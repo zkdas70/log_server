@@ -1,8 +1,8 @@
 package com.zkdas.log_server.web.controllers.auth;
 
-import com.zkdas.log_server.database.user.UnSafeUser;
-import com.zkdas.log_server.form.RegistrationForm;
-import com.zkdas.log_server.repository.UserRepository;
+import com.zkdas.log_server.database.entity.user.UnSafeUser;
+import com.zkdas.log_server.web.form.RegistrationForm;
+import com.zkdas.log_server.database.repository.UserRepository;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
