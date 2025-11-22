@@ -2,13 +2,18 @@ package com.zkdas.log_server.web.form;
 
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Модель формы регистрации для передачи данных с веб-страницы на сервер.
  * <p>
  * Используется для валидации данных при создании нового пользователя.
  */
+@Setter
+@Getter
 public class RegistrationForm {
+    // геттеры и сеттеры
     /**
      * Логин пользователя.
      * <p>
@@ -35,28 +40,4 @@ public class RegistrationForm {
     @NotEmpty(message = "Повторите пароль")
     private String confirmPassword;
 
-    // геттеры и сеттеры
-    public String getUsername() {
-        return this.username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getPassword() {
-        return this.password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getConfirmPassword() {
-        return this.confirmPassword;
-    }
-
-    public void setConfirmPassword(String confirmPassword) {
-        this.confirmPassword = confirmPassword;
-    }
 }

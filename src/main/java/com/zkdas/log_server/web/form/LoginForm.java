@@ -1,6 +1,8 @@
 package com.zkdas.log_server.web.form;
 
 import jakarta.validation.constraints.NotEmpty;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Модель формы логина для передачи данных с веб-страницы на сервер.
@@ -15,6 +17,7 @@ public class LoginForm {
      * Обязательное поле. Валидируется аннотацией {@link NotEmpty}.
      */
     @NotEmpty(message = "Введите логин")
+    @Getter @Setter
     private String username;
 
     /**
@@ -23,22 +26,6 @@ public class LoginForm {
      * Обязательное поле. Валидируется аннотацией {@link NotEmpty}.
      */
     @NotEmpty(message = "Введите пароль")
+    @Getter @Setter
     private String password;
-
-    // геттеры и сеттеры
-    public String getUsername() {
-        return this.username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getPassword() {
-        return this.password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
 }

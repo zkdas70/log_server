@@ -1,6 +1,6 @@
 package com.zkdas.log_server.database.entity;
 
-import com.zkdas.log_server.database.entity.user.SafeUser;
+import com.zkdas.log_server.database.entity.user.UnSafeUser;
 import jakarta.persistence.*;
 import jakarta.persistence.Entity;
 import jakarta.validation.constraints.NotNull;
@@ -31,7 +31,7 @@ public class Admin {
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "user_id", nullable = false)
-    private SafeUser user;
+    private UnSafeUser user;
 
 
     @NotNull
