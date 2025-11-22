@@ -30,7 +30,7 @@
                 <!-- Повтор пароля -->
                 <div class="mb-3">
                     <label class="form-label">Повторите пароль</label>
-                    <input type="password" th:field="*{confirmPassword}" class="form-control"
+                    <input type="password" th:field="*{confirm_password}" class="form-control"
                            placeholder="Повторите пароль"/>
                     <div class="text-danger small" th:if="${passwordError}" th:text="${passwordError}"></div>
                 </div>

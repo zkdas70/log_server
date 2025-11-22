@@ -38,6 +38,6 @@ public class RegistrationForm {
      * Обязательное поле. Используется для проверки совпадения с основным паролем.
      */
     @NotEmpty(message = "Повторите пароль")
-    private String confirmPassword;
+    private String confirm_password;
 
 }

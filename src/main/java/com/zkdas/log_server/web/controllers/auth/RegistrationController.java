@@ -73,26 +73,26 @@ public class RegistrationController {
             return "register";
         }
 
-        if (!form.getPassword().equals(form.getConfirmPassword())) {
+        if (!form.password().equals(form.confirm_password())) {
             model.addAttribute("passwordError", "Пароли не совпадают");
             return "register";
         }
 
-        if (this._USER_REPOSITORY.find_by_username(form.getUsername()).isPresent()) {
+        if (this._USER_REPOSITORY.find_by_username(form.username()).isPresent()) {
             model.addAttribute("usernameError", "Такой логин уже занят");
             return "register";
         }
 
         // создание пользователя
         UnSafeUser new_user = new UnSafeUser();
-        new_user.nickname(form.getUsername());
-        new_user.password_hash(this._PASSWORD_ENCODER.encode(form.getPassword()));
+        new_user.nickname(form.username());
+        new_user.password_hash(this._PASSWORD_ENCODER.encode(form.password()));
 
         this._USER_REPOSITORY.save(new_user);
 
 
         try {
-            request.login(form.getUsername(), form.getPassword());
+            request.login(form.username(), form.password());
         } catch (ServletException e) {
             throw new RuntimeException(e);
         }
