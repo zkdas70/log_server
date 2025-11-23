@@ -1,13 +1,12 @@
 package com.zkdas.log_server.database.repository;
 
 import com.zkdas.log_server.database.entity.Program;
-import com.zkdas.log_server.database.entity.permission.Group;
+import com.zkdas.log_server.database.entity.Group;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
 
-import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;

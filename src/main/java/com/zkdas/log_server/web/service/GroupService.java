@@ -1,12 +1,11 @@
 package com.zkdas.log_server.web.service;
 
 import com.zkdas.log_server.database.entity.Program;
-import com.zkdas.log_server.database.entity.permission.Group;
+import com.zkdas.log_server.database.entity.Group;
 import com.zkdas.log_server.database.entity.permission.PermissionType;
 import com.zkdas.log_server.database.entity.user.UnSafeUser;
 import com.zkdas.log_server.database.repository.GroupRepository;
 import com.zkdas.log_server.database.repository.PTGRepository;
-import org.apache.catalina.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,29 +29,11 @@ public class GroupService {
         this._PTG_REPOSITORY = ptgRepository;
     }
 
-    /**
-     * Создаёт группу с указанным уровнем прав для конкретной программы.
-     * <p>
-     * Алгоритм работы:
-     * <ul>
-     *     <li>формируется объект {@link Group} с текущей датой и временем создания;</li>
-     *     <li>устанавливается тип прав {@link PermissionType};</li>
-     *     <li>формируется имя группы в формате {@code <имя программы>_<тип прав>} (в нижнем регистре);</li>
-     *     <li>сохраняется группа в базе данных через {@link GroupRepository};</li>
-     *     <li>создаётся связь между программой и группой через {@link PTGRepository}.</li>
-     * </ul>
-     * <p>
-     * После выполнения метод возвращает созданный объект {@link Group}.
-     *
-     * @param program_entity  сущность программы, для которой создаётся группа
-     * @param permission_type тип прав доступа группы
-     * @return созданная группа
-     */
-    public Group create_group(Program program_entity, PermissionType permission_type) {
+
+    public Group create_group(Program program_entity) {
         var group_entity = new Group();
         group_entity.created_at(OffsetDateTime.now());
-        group_entity.permission_type(permission_type);
-        group_entity.name(String.format("%s_%s", program_entity.name(), permission_type.toString().toLowerCase()));
+        group_entity.name(String.format("%s_group", program_entity.name()));
 
         this._GROUP_REPOSITORY.save(group_entity);
         this._PTG_REPOSITORY.save(program_entity, group_entity);

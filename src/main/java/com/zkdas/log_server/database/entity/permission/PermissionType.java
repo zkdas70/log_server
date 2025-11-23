@@ -6,5 +6,13 @@ package com.zkdas.log_server.database.entity.permission;
 public enum PermissionType {
     READ,
     WRITE,
-    ADMIN
+    ADMIN;
+
+    public String convert_to_db_column(){
+        return this.name().toLowerCase();
+    }
+
+    static PermissionType convert_from_db_column(String column){
+        return PermissionType.valueOf(column.toUpperCase());
+    }
 }

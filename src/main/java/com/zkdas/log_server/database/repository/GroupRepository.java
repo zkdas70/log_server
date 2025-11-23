@@ -1,8 +1,7 @@
 package com.zkdas.log_server.database.repository;
 
-import com.zkdas.log_server.database.entity.permission.Group;
+import com.zkdas.log_server.database.entity.Group;
 import com.zkdas.log_server.database.entity.user.UnSafeUser;
-import org.apache.catalina.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;

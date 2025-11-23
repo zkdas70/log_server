@@ -47,12 +47,9 @@ public class ProgramService {
         // TODO добавить валидацию от HSS
         this._PROGRAM_REPOSITORY.save(program_entity);
 
-        var admin = this._GROUP_SERVICE.create_group(program_entity, PermissionType.ADMIN);
+        var admin = this._GROUP_SERVICE.create_group(program_entity);
 
-        this._GROUP_SERVICE.create_group(program_entity, PermissionType.WRITE);
-        this._GROUP_SERVICE.create_group(program_entity, PermissionType.READ);
-
-        this._UTG_REPOSITORY.save(program_entity.author(), admin);
+        this._UTG_REPOSITORY.save(program_entity.author(), admin,  PermissionType.ADMIN);
     }
 
 }
