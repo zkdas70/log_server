@@ -18,10 +18,9 @@ public class CustomUserDetails implements UserDetails {
         this._user_entity = user_entity;
     }
 
-    public CustomUserDetails add_role(@NonNull String role) {
+    public void add_role(@NonNull String role) {
         this._roles.add(new SimpleGrantedAuthority(String.format("ROLE_%s", role)));
 
-        return this;
     }
 
     public UnSafeUser user_entity() {

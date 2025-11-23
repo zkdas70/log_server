@@ -3,11 +3,15 @@ package com.zkdas.log_server.web.service;
 import com.zkdas.log_server.database.entity.Program;
 import com.zkdas.log_server.database.entity.permission.Group;
 import com.zkdas.log_server.database.entity.permission.PermissionType;
+import com.zkdas.log_server.database.entity.user.UnSafeUser;
 import com.zkdas.log_server.database.repository.GroupRepository;
 import com.zkdas.log_server.database.repository.PTGRepository;
+import org.apache.catalina.User;
 import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.NoSuchElementException;
 
 /**
  * Сервис для управления группами доступа программ.
@@ -39,7 +43,7 @@ public class GroupService {
      * <p>
      * После выполнения метод возвращает созданный объект {@link Group}.
      *
-     * @param program_entity сущность программы, для которой создаётся группа
+     * @param program_entity  сущность программы, для которой создаётся группа
      * @param permission_type тип прав доступа группы
      * @return созданная группа
      */
@@ -53,5 +57,21 @@ public class GroupService {
         this._PTG_REPOSITORY.save(program_entity, group_entity);
 
         return group_entity;
+    }
+
+    public void remove_user_from_group(Long group_id, Long user_id) {
+
+    }
+
+    public List<Group> get_user_groups(long user_id, int limit, long offset) {
+        return this._GROUP_REPOSITORY.find_user_groups(user_id, limit, offset);
+    }
+
+    public List<UnSafeUser> get_all_group_users(long group_id, int limit, long offset) {
+        return this._GROUP_REPOSITORY.find_group_users(group_id, limit, offset);
+    }
+
+    public Group get_by_id(Long group_id) throws NoSuchElementException {
+        return this._GROUP_REPOSITORY.get_by_id(group_id).orElseThrow();
     }
 }

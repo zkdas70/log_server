@@ -1,11 +1,14 @@
 package com.zkdas.log_server.database.repository;
 
 import com.zkdas.log_server.database.entity.permission.Group;
+import com.zkdas.log_server.database.entity.user.UnSafeUser;
+import org.apache.catalina.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Репозиторий для работы с группами доступа.
@@ -42,5 +45,23 @@ public interface GroupRepository extends JpaRepository<Group, Long> {
             OFFSET
                 :offset;
             """, nativeQuery = true)
-    List<Group> find_user_groups(@Param("user_id") long user_id, @Param("limit") int limit, @Param("offset") int offset);
+    List<Group> find_user_groups(@Param("user_id") long user_id, @Param("limit") int limit, @Param("offset") long offset);
+
+    @Query(value = """
+            SELECT u.* FROM users u
+            INNER JOIN
+                users_to_groups utg ON u.id = utg.user_id
+            WHERE
+                utg.group_id = :group_id
+            ORDER BY
+                u.id
+            LIMIT
+                :limit
+            OFFSET
+                :offset;
+            """, nativeQuery = true)
+    List<UnSafeUser> find_group_users(@Param("group_id") long group_id, @Param("limit") int limit, @Param("offset") long offset);
+
+    @Query(value = "SELECT * FROM groups WHERE id = :group_id", nativeQuery = true)
+    Optional<Group> get_by_id(@Param("group_id") long group_id);
 }

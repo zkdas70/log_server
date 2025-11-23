@@ -10,6 +10,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import static com.zkdas.log_server.web.service.LimitOffsetValidator.validate_limit;
+
 @Controller
 public class LogTableController {
     private final LogRepository _LOG_REPOSITORY;
@@ -26,11 +28,9 @@ public class LogTableController {
     public String logs_table(Model model,
                              @PathVariable int program_id,
                              @PathVariable long start_table,
-                             @PathVariable long limit) {
+                             @PathVariable int limit) {
 
-        if (limit > 1_000 || limit < 10) {
-            throw new ResourceNotFoundException();
-        }
+        validate_limit(limit);
 
         Program program = this._PROGRAM_REPOSITORY.find_program_by_id(program_id).orElseThrow(ResourceNotFoundException::new);
 
