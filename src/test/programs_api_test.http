@@ -1,0 +1,70 @@
+### Полная загрузка
+POST http://localhost:8080/send-log-to/1
+Content-Type: application/json
+
+{
+  "logs": [
+    {
+      "timestamp": "2024-01-10T12:30:45Z",
+      "logger_name": "app_logger",
+      "level": "INFO",
+      "message": "operation completed",
+      "json_params": {
+        "user_id": 123,
+        "action": "create",
+        "duration_ms": 250
+      },
+      "traceback": "Traceback info...",
+      "filename": "service.py",
+      "line_number": "42",
+      "method_name": "process_request"
+    },
+    {
+      "timestamp": "2024-01-10T12:31:00Z",
+      "logger_name": "scheduler",
+      "level": "DEBUG",
+      "message": "job executed",
+      "json_params": {
+        "job_id": "cleaner",
+        "status": "ok"
+      },
+      "traceback": null,
+      "filename": "tasks.py",
+      "line_number": "88",
+      "method_name": "run_job"
+    }
+  ]
+}
+
+### Минимальная валидная загрузка
+POST http://localhost:8080/send-log-to/1
+Content-Type: application/json
+
+{
+  "logs": [
+    {
+      "timestamp": "2024-01-01T00:00:00Z",
+      "logger_name": "simple_logger",
+      "level": "INFO",
+      "message": "minimal message"
+    }
+  ]
+}
+
+### Невалидная загрузка
+POST http://localhost:8080/send-log-to/1
+Content-Type: application/json
+
+{
+  "logs": [
+    {
+      "timestamp": null,
+      "logger_name": "",
+      "level": "",
+      "message": "   "
+    },
+    {
+      "json_params": { "unexpected": true }
+    }
+  ]
+}
