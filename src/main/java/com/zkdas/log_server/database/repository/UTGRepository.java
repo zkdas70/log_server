@@ -12,6 +12,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
+/**
+ * Репозиторий для формирования связей между пользователями и группами.
+ * <p>
+ * Использует {@link EntityManager} для работы с JPA и напрямую JDBC для вставки данных
+ * в таблицу {@code users_to_groups}. Обеспечивает атомарность операций внутри транзакции Spring.
+ */
 @Repository
 public class UTGRepository {
 
@@ -28,10 +34,20 @@ public class UTGRepository {
     }
 
     /**
-     * Выполняется сохранение связи пользователя и группы, присоединяясь к
-     * существующей JPA-транзакции.
-     * При нарушении целостности данных происходит выброс RuntimeException
-     * для инициирования отката всей транзакции.
+     * Сохраняет связь между пользователем и группой в таблицу {@code users_to_groups}.
+     * <p>
+     * Выполняется вставка через JDBC внутри текущей JPA-транзакции.
+     * <ul>
+     *     <li>Получается текущий {@link Connection} из сессии Hibernate.</li>
+     *     <li>Подготавливается SQL-запрос вставки.</li>
+     *     <li>Параметры {@code user_id} и {@code group_id} устанавливаются через {@link PreparedStatement}.</li>
+     *     <li>Если возникает {@link SQLException}, он оборачивается в {@link RuntimeException},
+     *     что позволяет Spring откатить транзакцию.</li>
+     * </ul>
+     *
+     * @param unsafe_user сущность пользователя
+     * @param group       сущность группы
+     * @throws RuntimeException при ошибке базы данных
      */
     @Transactional // Гарантирует присоединение к существующей транзакции или создание новой
     public void save(UnSafeUser unsafe_user, Group group) {

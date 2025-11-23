@@ -12,6 +12,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
+/**
+ * Репозиторий для формирования связей между программами и группами.
+ * <p>
+ * Использует {@link EntityManager} для работы с JPA и напрямую JDBC для вставки данных
+ * в таблицу {@code programs_to_groups}. Обеспечивает атомарность операций внутри транзакции Spring.
+ */
 @Repository
 public class PTGRepository {
     // Внедрение EntityManager, который управляется Spring/JPA.
@@ -19,9 +25,20 @@ public class PTGRepository {
     private EntityManager _entity_manager;
 
     /**
-     * Метод гарантированно выполняется в рамках активной транзакции.
-     * Если транзакция уже открыта (например, в сервисном слое),
-     * этот метод присоединится к ней.
+     * Сохраняет связь между программой и группой в таблицу {@code programs_to_groups}.
+     * <p>
+     * Выполняется вставка через JDBC внутри текущей JPA-транзакции.
+     * <ul>
+     *     <li>Получается текущий {@link Connection} из сессии Hibernate.</li>
+     *     <li>Подготавливается SQL-запрос вставки.</li>
+     *     <li>Параметры {@code program_id} и {@code group_id} устанавливаются через {@link PreparedStatement}.</li>
+     *     <li>Если возникает {@link SQLException}, он оборачивается в {@link RuntimeException},
+     *     что позволяет Spring откатить транзакцию.</li>
+     * </ul>
+     *
+     * @param program сущность программы
+     * @param group   сущность группы
+     * @throws RuntimeException при ошибке базы данных
      */
     @Transactional // Аннотация теперь использует контекст JPA/Hibernate
     public void save(Program program, Group group) {

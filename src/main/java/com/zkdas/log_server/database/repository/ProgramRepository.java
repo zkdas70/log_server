@@ -64,6 +64,23 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
 //                )
 //            ORDER BY id LIMIT :limit OFFSET :offset;
 //            """, nativeQuery = true)
+    /**
+     * Возвращает список программ, доступных пользователю через его группы.
+     * <p>
+     * Алгоритм работы:
+     * <ul>
+     *     <li>Соединяются программы с их группами ({@code programs_to_groups}).</li>
+     *     <li>Соединяются группы с пользователями ({@code users_to_groups}).</li>
+     *     <li>Фильтруются программы, доступные конкретному пользователю.</li>
+     * </ul>
+     * Результаты сортируются по возрастанию {@code id}.
+     * Параметры {@code limit} и {@code offset} обеспечивают постраничную выборку.
+     *
+     * @param user_id идентификатор пользователя
+     * @param limit   максимальное количество возвращаемых записей
+     * @param offset  смещение относительно начала списка
+     * @return список доступных пользователю программ
+     */
     @Query(value = """       
             SELECT
                 pv.*
@@ -87,6 +104,18 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
             """, nativeQuery = true)
     List<ProgramsView> find_all_available_user_programs(@Param("user_id") long user_id, @Param("limit") int limit, @Param("offset") int offset);
 
+    /**
+     * Возвращает список программ по частичному совпадению имени.
+     * <p>
+     * Фильтрация выполняется без учёта регистра.
+     * Результаты сортируются по возрастанию {@code id}.
+     * Постраничная выборка осуществляется через параметры {@code limit} и {@code offset}.
+     *
+     * @param name_part часть имени программы для поиска
+     * @param limit     максимальное количество возвращаемых записей
+     * @param offset    смещение относительно начала списка
+     * @return список программ, имя которых содержит {@code name_part}
+     */
     @Query(value = """       
             SELECT * FROM programs_view
             WHERE

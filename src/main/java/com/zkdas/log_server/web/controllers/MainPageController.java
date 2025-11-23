@@ -1,4 +1,4 @@
-package com.zkdas.log_server.web.controllers.main_page;
+package com.zkdas.log_server.web.controllers;
 
 import com.zkdas.log_server.database.entity.user.CustomUserDetails;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

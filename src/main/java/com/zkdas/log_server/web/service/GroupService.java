@@ -9,6 +9,12 @@ import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
 
+/**
+ * Сервис для управления группами доступа программ.
+ * <p>
+ * Отвечает за создание групп с различными уровнями прав
+ * и формирование связей между программами и группами.
+ */
 @Service
 public class GroupService {
     private final GroupRepository _GROUP_REPOSITORY;
@@ -19,6 +25,24 @@ public class GroupService {
         this._PTG_REPOSITORY = ptgRepository;
     }
 
+    /**
+     * Создаёт группу с указанным уровнем прав для конкретной программы.
+     * <p>
+     * Алгоритм работы:
+     * <ul>
+     *     <li>формируется объект {@link Group} с текущей датой и временем создания;</li>
+     *     <li>устанавливается тип прав {@link PermissionType};</li>
+     *     <li>формируется имя группы в формате {@code <имя программы>_<тип прав>} (в нижнем регистре);</li>
+     *     <li>сохраняется группа в базе данных через {@link GroupRepository};</li>
+     *     <li>создаётся связь между программой и группой через {@link PTGRepository}.</li>
+     * </ul>
+     * <p>
+     * После выполнения метод возвращает созданный объект {@link Group}.
+     *
+     * @param program_entity сущность программы, для которой создаётся группа
+     * @param permission_type тип прав доступа группы
+     * @return созданная группа
+     */
     public Group create_group(Program program_entity, PermissionType permission_type) {
         var group_entity = new Group();
         group_entity.created_at(OffsetDateTime.now());
