@@ -34,7 +34,7 @@ public class LogTableController {
 
         SafeProgram program = this._PROGRAM_REPOSITORY.find_program_by_id(program_id).orElseThrow(ResourceNotFoundException::new);
 
-        model.addAttribute("title", String.format("Логи '%s'", program.getName()));
+        model.addAttribute("title", String.format("Логи '%s'", program.name()));
 
         model.addAttribute("logs", this._LOG_REPOSITORY.find_logs_by_program_id(program_id, start_table, limit));
 

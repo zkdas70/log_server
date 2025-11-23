@@ -48,7 +48,7 @@ public interface ProgramRepository extends JpaRepository<SafeProgram, Integer> {
      */
     @Query(value = """
             SELECT * FROM programs_view
-            WHERE id = :user_id
+            WHERE author_id = :user_id
             ORDER BY id LIMIT :limit OFFSET :offset;
             """, nativeQuery = true)
     List<ProgramsView> find_all_user_programs(@Param("user_id") long user_id, @Param("limit") int limit, @Param("offset") int offset);
@@ -89,6 +89,4 @@ public interface ProgramRepository extends JpaRepository<SafeProgram, Integer> {
                 :offset;
             """, nativeQuery = true)
     List<ProgramsView> find_all_available_user_programs(@Param("user_id") long user_id, @Param("limit") int limit, @Param("offset") int offset);
-
-
 }

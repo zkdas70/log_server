@@ -29,4 +29,8 @@ public class Group {
     @Column(name = "created_at")
     private OffsetDateTime createdAt;
 
+    @NotNull
+    @ColumnDefault("false")
+    @Column(name = "is_user_group")
+    private boolean is_user_group;
 }

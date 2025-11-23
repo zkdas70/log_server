@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.w3.org/1999/xhtml" layout:decorate="~{layouts/layout}" lang="ru">
+<div class="col" layout:fragment="content">
+
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+        <div class="card shadow-lg p-4 rounded-4" style="max-width: 450px; width: 100%;">
+            <h3 class="text-center mb-4">Регистрация</h3>
+
+            <form th:action="@{/programs/create}" th:object="${program_form}" method="post">
+                <!-- CSRF токен -->
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <!-- Имя программы -->
+                <div class="mb-3">
+                    <label class="form-label">Имя программы</label>
+                    <input type="text" th:field="*{program_name}" class="form-control" placeholder="Введите имя программы"/>
+                    <div class="text-danger small" th:if="${#fields.hasErrors('program_name')}"
+                         th:errors="*{program_name}"></div>
+                    <div class="text-danger small" th:if="${program_name_error}" th:text="${program_name_error}"></div>
+                </div>
+
+                <!-- Кнопки -->
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success rounded-pill">Создать</button>
+                    <a th:href="@{/}" class="btn btn-outline-primary rounded-pill">Отмена</a>
+                    <!--                    <a th:href="@{/}" class="btn btn-outline-secondary rounded-pill">На главную</a>-->
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
