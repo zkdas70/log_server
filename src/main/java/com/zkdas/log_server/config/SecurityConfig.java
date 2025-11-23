@@ -91,7 +91,8 @@ public class SecurityConfig {
                                 "/about", // информация о сайте
                                 "/css/**",// все CSS-файлы
                                 "/js/**", // все JS-файлы
-                                "/images/**" // все изображения
+                                "/images/**", // все изображения
+                                "/log-api/**"
                         ).permitAll()
                         .requestMatchers("/admin/**").hasAuthority("ROLE_ADMIN")
                         // Все остальные запросы требуют аутентификации

@@ -86,4 +86,17 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
                 :offset;
             """, nativeQuery = true)
     List<ProgramsView> find_all_available_user_programs(@Param("user_id") long user_id, @Param("limit") int limit, @Param("offset") int offset);
+
+    @Query(value = """       
+            SELECT * FROM programs_view
+            WHERE
+                  LOWER(program_name) LIKE LOWER(:name_part)
+            ORDER BY
+                id
+            LIMIT
+                :limit
+            OFFSET
+                :offset;
+            """, nativeQuery = true)
+    List<ProgramsView> find_by_name_mask(@Param("name_part") String name_part, @Param("limit") int limit, @Param("offset") int offset);
 }
