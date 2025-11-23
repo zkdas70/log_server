@@ -69,15 +69,12 @@ public interface ProgramRepository extends JpaRepository<SafeProgram, Integer> {
                 pv.*
             FROM
                 programs_view pv
-            -- соединение программ с их разрешениями
+            -- соединение программ с их группами
             INNER JOIN
-                programs_to_permissions ptp ON pv.id = ptp.program_id
-            -- соединение разрешений с группами
-            INNER JOIN
-                groups_to_permissions gtp ON ptp.permission_id = gtp.permission_id
+                programs_to_groups ptg ON ptg.program_id = pv.id
             -- соединение групп с пользователями
             INNER JOIN
-                users_to_groups utg ON gtp.group_id = utg.group_id
+                users_to_groups utg ON ptg.group_id = utg.group_id
             -- фильтрация по конкретному пользователю
             WHERE
                 utg.user_id = :user_id

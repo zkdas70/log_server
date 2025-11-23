@@ -4,13 +4,17 @@ import jakarta.persistence.*;
 import jakarta.persistence.Entity;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 
 import java.time.OffsetDateTime;
 
+@Getter
+@Setter
 @Entity
-@Table(name = "permissions")
-public class Permission {
+@Table(name = "groups")
+public class Group {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
@@ -23,44 +27,20 @@ public class Permission {
 
     @ColumnDefault("now()")
     @Column(name = "created_at")
-    private OffsetDateTime createdAt;
+    private OffsetDateTime created_at;
 
     // Использование AttributeConverter для корректного сопоставления Java ENUM
     // с нативным PostgreSQL ENUM 'permission_type'.
     @Convert(converter = PermissionTypeConverter.class)
-    @Column(name = "type", nullable = false)
-    private PermissionType type;
+    @Column(name = "permission_type", nullable = false)
+    private PermissionType permission_type;
 
-    public Integer getId() {
-        return id;
+    public Group() {
     }
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
 
-    public String getName() {
-        return name;
+    public Group(String name, PermissionType permission_type) {
+        this.permission_type(PermissionType.READ);
+        this.name(String.format("%s_%s", name, permission_type.name().toLowerCase()));
     }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public OffsetDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(OffsetDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public PermissionType getType() {
-        return type;
-    }
-
-    public void setType(PermissionType type) {
-        this.type = type;
-    }
-
 }
