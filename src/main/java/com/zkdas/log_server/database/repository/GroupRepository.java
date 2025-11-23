@@ -4,6 +4,7 @@ import com.zkdas.log_server.database.entity.permission.Group;
 import com.zkdas.log_server.database.entity.user.UnSafeUser;
 import org.apache.catalina.User;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -64,4 +65,10 @@ public interface GroupRepository extends JpaRepository<Group, Long> {
 
     @Query(value = "SELECT * FROM groups WHERE id = :group_id", nativeQuery = true)
     Optional<Group> get_by_id(@Param("group_id") long group_id);
+
+    @Modifying
+    @Query(value = """
+            DELETE FROM users_to_groups WHERE group_id = :group_id AND user_id = :user_id
+            """, nativeQuery = true)
+    void remove_user_from_group(@Param("group_id") long group_id, @Param("user_id") long user_id);
 }

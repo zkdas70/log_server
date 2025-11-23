@@ -2,27 +2,27 @@
 <!DOCTYPE html>
 <html xmlns:layout="http://www.w3.org/1999/xhtml" layout:decorate="~{layouts/layout}" lang="ru">
 <div class="col" layout:fragment="content">
-        <h1 th:text="${group.name()}">Название группы</h1>
+    <h1 class="mb-4" th:text="${group.name()}">Название группы</h1>
 
-        <table>
-            <thead>
-            <tr>
-                <th>ник</th>
-                <th>Имя пользователя</th>
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>Ник</th>
+            <th>Имя</th>
+            <th>Фамилия</th>
+            <th>Отчество</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="member : ${members}">
+            <td th:text="${member.nickname()}">Имя</td>
+            <td th:text="${member.first_name()}">-</td>
+            <td th:text="${member.last_name()}">-</td>
+            <td th:text="${member.patronymic()}">-</td>
+        </tr>
+        </tbody>
+    </table>
 
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="member : ${members}">
-                <td th:text="${member.nickname()}">Имя</td>
-                <td th:text="${member.first_name()}">-</td>
-                <td th:text="${member.last_name()}">-</td>
-                <td th:text="${member.patronymic()}">-</td>
-            </tr>
-            </tbody>
-        </table>
-
-        <a href="/user-groups">Назад к моим группам</a>
+    <a href="/user-groups" class="btn btn-secondary mt-3">Назад к моим группам</a>
 </div>
-</html>
 </html>

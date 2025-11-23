@@ -36,9 +36,10 @@ class GroupController {
     }
 
     @PostMapping("/leave")
-    public String leave_group(@RequestParam("group_id") Long group_id) {
+    public String leave_group(@RequestParam("group_id") Long group_id, @AuthenticationPrincipal CustomUserDetails user) {
+        this._GROUP_SERVICE.remove_user_from_group(group_id, user.user_entity().id());
 
-        return "redirect:/groups";
+        return "redirect:/user-groups";
     }
 
     @GetMapping("/{id}/members")
@@ -49,9 +50,9 @@ class GroupController {
         try {
 
 
-        model.addAttribute("group", this._GROUP_SERVICE.get_by_id(group_id));
-        model.addAttribute("members", this._GROUP_SERVICE.get_all_group_users(group_id, limit, offset));
-        return "group_members";
+            model.addAttribute("group", this._GROUP_SERVICE.get_by_id(group_id));
+            model.addAttribute("members", this._GROUP_SERVICE.get_all_group_users(group_id, limit, offset));
+            return "group_members";
 
         } catch (NoSuchElementException e) {
             throw new ResourceNotFoundException();

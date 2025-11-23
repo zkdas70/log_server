@@ -8,6 +8,7 @@ import com.zkdas.log_server.database.repository.GroupRepository;
 import com.zkdas.log_server.database.repository.PTGRepository;
 import org.apache.catalina.User;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -59,8 +60,9 @@ public class GroupService {
         return group_entity;
     }
 
-    public void remove_user_from_group(Long group_id, Long user_id) {
-
+    @Transactional
+    public void remove_user_from_group(long group_id, long user_id) {
+        this._GROUP_REPOSITORY.remove_user_from_group(group_id, user_id);
     }
 
     public List<Group> get_user_groups(long user_id, int limit, long offset) {
