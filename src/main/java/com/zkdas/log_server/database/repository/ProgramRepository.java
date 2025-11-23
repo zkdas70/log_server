@@ -1,7 +1,7 @@
 package com.zkdas.log_server.database.repository;
 
 import com.zkdas.log_server.database.entity.ProgramsView;
-import com.zkdas.log_server.database.entity.SafeProgram;
+import com.zkdas.log_server.database.entity.Program;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -13,12 +13,12 @@ import java.util.Optional;
 /**
  * Репозиторий для работы с программами.
  * <p>
- * Использует {@link JpaRepository} для стандартных операций CRUD над сущностью {@link SafeProgram}.
+ * Использует {@link JpaRepository} для стандартных операций CRUD над сущностью {@link Program}.
  * Также содержит кастомные методы для выборки данных напрямую из таблицы {@code programs}
  * и представления {@code programs_view}.
  */
 @Repository
-public interface ProgramRepository extends JpaRepository<SafeProgram, Integer> {
+public interface ProgramRepository extends JpaRepository<Program, Integer> {
 
     /**
      * Возвращает программу по её идентификатору.
@@ -30,9 +30,9 @@ public interface ProgramRepository extends JpaRepository<SafeProgram, Integer> {
      * @return {@link Optional} с найденной программой или пустое значение, если программа отсутствует
      */
     @Query(value = """
-            SELECT id, name FROM programs WHERE programs.id = :program_id
+            SELECT * FROM programs WHERE programs.id = :program_id
             """, nativeQuery = true)
-    Optional<SafeProgram> find_program_by_id(@Param("program_id") int program_id);
+    Optional<Program> find_program_by_id(@Param("program_id") int program_id);
 
     /**
      * Возвращает список программ из представления созданных пользователем {@code programs_view}.

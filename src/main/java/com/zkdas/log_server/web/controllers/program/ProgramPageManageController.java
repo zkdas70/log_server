@@ -1,9 +1,13 @@
 package com.zkdas.log_server.web.controllers.program;
 
+import com.zkdas.log_server.database.entity.Program;
+import com.zkdas.log_server.database.entity.user.CustomUserDetails;
 import com.zkdas.log_server.web.form.AddProgramForm;
 import com.zkdas.log_server.web.service.ProgramService;
+import com.zkdas.log_server.web.service.TokenGenerator;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -16,10 +20,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 @RequestMapping("/programs/")
 public class ProgramPageManageController {
+    private final TokenGenerator _TOKEN_GENERATOR;
     private final ProgramService _PROGRAM_SERVICE;
 
-    public ProgramPageManageController(ProgramService program_service) {
+    public ProgramPageManageController(ProgramService program_service, TokenGenerator token_generator) {
         this._PROGRAM_SERVICE = program_service;
+        this._TOKEN_GENERATOR = token_generator;
     }
 
     @GetMapping("/create")
@@ -30,11 +36,17 @@ public class ProgramPageManageController {
 
     @PostMapping("/create")
     public String create_program(@Valid @ModelAttribute("program_form") AddProgramForm form,
+                                 @AuthenticationPrincipal CustomUserDetails user,
                                  BindingResult result,
                                  Model model,
                                  HttpServletRequest request) {
+        var p = new Program();
+        p.name(form.program_name());
+        p.author(user.user_entity());
+        p.responsible(user.user_entity());
+        p.hashToken(this._TOKEN_GENERATOR.generate_token());
 
-
+        this._PROGRAM_SERVICE.create_program(p);
         return "redirect:/";
     }
 }

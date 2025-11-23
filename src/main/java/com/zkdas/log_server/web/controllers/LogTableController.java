@@ -1,6 +1,6 @@
 package com.zkdas.log_server.web.controllers;
 
-import com.zkdas.log_server.database.entity.SafeProgram;
+import com.zkdas.log_server.database.entity.Program;
 import com.zkdas.log_server.database.repository.LogRepository;
 import com.zkdas.log_server.database.repository.ProgramRepository;
 import com.zkdas.log_server.web.exception.ResourceNotFoundException;
@@ -32,7 +32,7 @@ public class LogTableController {
             throw new ResourceNotFoundException();
         }
 
-        SafeProgram program = this._PROGRAM_REPOSITORY.find_program_by_id(program_id).orElseThrow(ResourceNotFoundException::new);
+        Program program = this._PROGRAM_REPOSITORY.find_program_by_id(program_id).orElseThrow(ResourceNotFoundException::new);
 
         model.addAttribute("title", String.format("Логи '%s'", program.name()));
 
