@@ -14,7 +14,7 @@ import java.util.NoSuchElementException;
 import static com.zkdas.log_server.web.service.LimitOffsetValidator.validate_limit;
 
 @Controller
-@RequestMapping("/user-groups")
+@RequestMapping("/groups")
 class GroupController {
     final GroupService _GROUP_SERVICE;
 
@@ -23,7 +23,7 @@ class GroupController {
     }
 
 
-    @GetMapping
+    @GetMapping("/my")
     public String get_user_groups(
             Model model,
             @AuthenticationPrincipal CustomUserDetails user,
@@ -31,7 +31,7 @@ class GroupController {
             @RequestParam(required = false, defaultValue = "0") long offset) {
         validate_limit(limit);
 
-        model.addAttribute("user_groups", this._GROUP_SERVICE.get_user_groups(user.user_entity().id(), limit, offset));
+        model.addAttribute("user_groups",  this._GROUP_SERVICE.get_user_groups(user.user_entity().id(), limit, offset));
         return "user_groups";
     }
 
@@ -39,7 +39,7 @@ class GroupController {
     public String leave_group(@RequestParam("group_id") Long group_id, @AuthenticationPrincipal CustomUserDetails user) {
         this._GROUP_SERVICE.remove_user_from_group(group_id, user.user_entity().id());
 
-        return "redirect:/user-groups";
+        return "redirect:/groups";
     }
 
     @GetMapping("/{id}/members")
