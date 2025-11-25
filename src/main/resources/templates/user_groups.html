@@ -28,6 +28,9 @@
 
                 <!-- Просмотр участников -->
                 <a th:href="@{/groups/{id}/members(id=${group.group_id()})}" class="btn btn-primary btn-sm">Участники</a>
+
+                <!-- Просмотр включенных в группу программ -->
+                <a th:href="@{/groups/{id}/programs(id=${group.group_id()})}" class="btn btn-primary btn-sm">Программы</a>
             </td>
         </tr>
         </tbody>

@@ -4,9 +4,12 @@ import com.zkdas.log_server.database.entity.Group;
 import com.zkdas.log_server.database.entity.permission.PermissionType;
 import com.zkdas.log_server.database.entity.user.UnSafeUser;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
 
 @Repository
 public class UTGRepository {
@@ -33,5 +36,26 @@ public class UTGRepository {
                 .setParameter("group_id", group_id)
                 .setParameter("user_id", user_id)
                 .executeUpdate();
+    }
+
+
+    public PermissionType get_user_group_role(long group_id, long user_id) throws NoResultException {
+        try {
+            // Создается нативный SQL-запрос для извлечения permission_type.
+            String permission_type = (String) this._entity_manager.createNativeQuery("""
+                SELECT permission_type FROM users_to_groups
+                WHERE group_id = :group_id AND user_id = :user_id
+            """)
+                    .setParameter("group_id", group_id)
+                    .setParameter("user_id", user_id)
+                    // Извлекается единственный результат.
+                    .getSingleResult();
+
+            // Если результат найден, он оборачивается в Optional.
+            return PermissionType.convert_from_db_column(permission_type);
+
+        } catch (NoResultException e) {
+            throw  new NoResultException(e.getMessage());
+        }
     }
 }

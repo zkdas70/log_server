@@ -3,15 +3,17 @@ package com.zkdas.log_server.web.controllers;
 import com.zkdas.log_server.database.entity.Program;
 import com.zkdas.log_server.database.repository.LogRepository;
 import com.zkdas.log_server.database.repository.ProgramRepository;
+import com.zkdas.log_server.validators.limit_validator.ValidLimit;
 import com.zkdas.log_server.web.exception.ResourceNotFoundException;
+import jakarta.validation.constraints.Min;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import static com.zkdas.log_server.web.service.LimitOffsetValidator.validate_limit;
-
+@Validated
 @Controller
 public class LogTableController {
     private final LogRepository _LOG_REPOSITORY;
@@ -27,10 +29,8 @@ public class LogTableController {
     @GetMapping("/logs/{program_id}/{start_table}/{limit}")
     public String logs_table(Model model,
                              @PathVariable int program_id,
-                             @PathVariable long start_table,
-                             @PathVariable int limit) {
-
-        validate_limit(limit);
+                             @Min(0) @PathVariable long start_table,
+                             @ValidLimit @PathVariable int limit) {
 
         Program program = this._PROGRAM_REPOSITORY.find_program_by_id(program_id).orElseThrow(ResourceNotFoundException::new);
 

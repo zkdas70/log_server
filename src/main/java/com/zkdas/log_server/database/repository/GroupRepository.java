@@ -1,6 +1,8 @@
 package com.zkdas.log_server.database.repository;
 
 import com.zkdas.log_server.database.entity.Group;
+import com.zkdas.log_server.database.entity.Program;
+import com.zkdas.log_server.database.entity.ProgramsView;
 import com.zkdas.log_server.database.entity.UserGroupsAccess;
 import com.zkdas.log_server.database.entity.user.UnSafeUser;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -69,4 +71,18 @@ public interface GroupRepository extends JpaRepository<Group, Long> {
             DELETE FROM users_to_groups WHERE group_id = :group_id AND user_id = :user_id
             """, nativeQuery = true)
     void remove_user_from_group(@Param("group_id") long group_id, @Param("user_id") long user_id);
+
+    @Query(value = """
+                   SELECT * FROM programs_view pv
+                    LEFT JOIN programs_to_groups ptg ON pv.id = ptg.program_id
+                    WHERE
+                        pv.id = :group_id
+                    ORDER BY
+                        pv.id
+                    LIMIT
+                        :limit
+                    OFFSET
+                        :offset;
+                   """, nativeQuery = true)
+    List<ProgramsView> get_all_group_programs(long group_id, int limit, long offset);
 }

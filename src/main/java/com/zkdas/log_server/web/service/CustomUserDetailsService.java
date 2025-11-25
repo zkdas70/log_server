@@ -1,9 +1,13 @@
 package com.zkdas.log_server.web.service;
 
+import com.zkdas.log_server.database.entity.Group;
+import com.zkdas.log_server.database.entity.permission.PermissionType;
 import com.zkdas.log_server.database.entity.user.CustomUserDetails;
 import com.zkdas.log_server.database.entity.user.UnSafeUser;
 import com.zkdas.log_server.database.repository.AdminRepository;
+import com.zkdas.log_server.database.repository.UTGRepository;
 import com.zkdas.log_server.database.repository.UserRepository;
+import jakarta.persistence.NoResultException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -22,10 +26,12 @@ public class CustomUserDetailsService implements UserDetailsService {
      * Репозиторий для работы с пользователями
      */
     private final UserRepository _USER_REPOSITORY;
+    private final UTGRepository _UTG_REPOSITORY;
 
-    public CustomUserDetailsService(UserRepository user_repository, AdminRepository admin_repository) {
+    public CustomUserDetailsService(UserRepository user_repository, AdminRepository admin_repository, UTGRepository utgRepository) {
         this._USER_REPOSITORY = user_repository;
         this._ADMIN_REPOSITORY = admin_repository;
+        this._UTG_REPOSITORY = utgRepository;
     }
 
     /**
@@ -47,5 +53,9 @@ public class CustomUserDetailsService implements UserDetailsService {
         }
 
         return user_details;
+    }
+
+    public PermissionType get_permission_type(long group_id, long user_id) throws NoResultException {
+        return this._UTG_REPOSITORY.get_user_group_role(group_id, user_id);
     }
 }

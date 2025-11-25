@@ -11,6 +11,8 @@
             <th>Имя</th>
             <th>Фамилия</th>
             <th>Отчество</th>
+
+            <th th:if="${is_group_admin}">управление</th>
         </tr>
         </thead>
         <tbody>
@@ -19,6 +21,14 @@
             <td th:text="${member.first_name()}">-</td>
             <td th:text="${member.last_name()}">-</td>
             <td th:text="${member.patronymic()}">-</td>
+
+            <th th:if="${is_group_admin}">
+                <form th:action="@{/groups/{group_id}/remove_user(group_id=${group.id}, user_id=${member.id})}" method="post" th:object="${group}">
+                    <input type="hidden" th:name="group_id" th:value="${group.id()}" />
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <button type="submit" class="btn btn-danger btn-sm">удалить пользователя</button>
+                </form>
+            </th>
         </tr>
         </tbody>
     </table>

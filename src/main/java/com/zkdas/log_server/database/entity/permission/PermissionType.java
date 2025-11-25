@@ -12,7 +12,7 @@ public enum PermissionType {
         return this.name().toLowerCase();
     }
 
-    static PermissionType convert_from_db_column(String column){
+    public static PermissionType convert_from_db_column(String column){
         return PermissionType.valueOf(column.toUpperCase());
     }
 }

@@ -2,6 +2,7 @@ package com.zkdas.log_server.web.service;
 
 import com.zkdas.log_server.database.entity.Program;
 import com.zkdas.log_server.database.entity.Group;
+import com.zkdas.log_server.database.entity.ProgramsView;
 import com.zkdas.log_server.database.entity.UserGroupsAccess;
 import com.zkdas.log_server.database.entity.permission.PermissionType;
 import com.zkdas.log_server.database.entity.user.UnSafeUser;
@@ -53,6 +54,10 @@ public class GroupService {
 
     public List<UnSafeUser> get_all_group_users(long group_id, int limit, long offset) {
         return this._GROUP_REPOSITORY.find_group_users(group_id, limit, offset);
+    }
+
+    public List<ProgramsView> get_all_group_programs(long group_id, int limit, long offset) {
+        return this._GROUP_REPOSITORY.get_all_group_programs(group_id, limit, offset);
     }
 
     public Group get_by_id(Long group_id) throws NoSuchElementException {

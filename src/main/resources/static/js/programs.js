@@ -5,6 +5,8 @@ function render_programs(programs) {
     const container = document.getElementById("programs-container");
     container.innerHTML = ""; // очистка таблицы
 
+    console.log(programs)
+
     const template = document.getElementById("program-row-template");
 
     programs.forEach(program => {
