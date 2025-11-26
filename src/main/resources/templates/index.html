@@ -26,13 +26,16 @@
 
             <div class="row align-items-end mb-4">
                 <!-- строка поиска -->
-                <div class="col-sm-9 col-lg-10">
-                    <label class="form-label"> Поиск по названию программы <span class="ms-1" data-bs-toggle="tooltip"
-                                                                                 title="Строка поиска помогает вам найти нужную программу по ее имени, при этом вы можете использовать специальные символы, называемые масками. Если вы просто вводите слово без знаков * или ?, поиск автоматически ищет программы, в имени которых есть это слово где угодно (то есть, система ищет как *слово*). Звездочка (*) заменяет любое количество символов (букв, цифр и т.д.), например, Программа* найдет все, что начинается на 'Программа'. Вопросительный знак (?) заменяет ровно один любой символ, например, Агент_00? найдет 'Агент_007' или 'Агент_008', но не 'Агент_0071'.">
-                        <svg class="help-icon ms-1" data-bs-toggle="tooltip">
-                            <use href="#help_symbol"></use>
-                        </svg>
-                    </span> </label>
+                <div class="col-sm-8 col-lg-9">
+                    <label class="form-label">
+                        Поиск по названию программы
+                        <span class="ms-1" data-bs-toggle="tooltip"
+                              title="Строка поиска помогает вам найти нужную программу по ее имени, при этом вы можете использовать специальные символы, называемые маски. Если вы просто вводите слово без знаков * или ?, поиск автоматически ищет программы, в имени которых есть это слово где угодно (то есть, система ищет как *слово*). Звездочка (*) заменяет любое количество символов (букв, цифр и т.д.), например, Программа* найдет все, что начинается на 'Программа'. Вопросительный знак (?) заменяет ровно один любой символ, например, Агент_00? найдет 'Агент_007' или 'Агент_008', но не 'Агент_0071'.">
+                            <svg class="help-icon ms-1" data-bs-toggle="tooltip">
+                                <use href="#help_symbol"></use>
+                            </svg>
+                        </span>
+                    </label>
 
                     <div class="input-group">
                         <input class="form-control" id="search_program_name"
@@ -43,16 +46,22 @@
                 </div>
 
                 <!-- Зарегистрировать новую программу -->
-                <div class="col-sm-3 col-lg-2">
-                    <a class="btn btn-outline-secondary btn-sm w-100" th:href="@{/programs/create}">
-                        Зарегистрировать новую программу
-                    </a>
-                    <span class="ms-1" data-bs-toggle="tooltip"
-                          title="Нажмите, чтобы зарегистрировать новую программу. После регистрации вы получите API-токен, который нужно использовать для отправки логов в нашу систему.">
-                        <svg class="help-icon ms-1" data-bs-toggle="tooltip">
-                            <use href="#help_symbol"></use>
-                        </svg>
-                    </span>
+                <div class="col-sm-4 col-lg-3">
+                    <label class="form-label" style="visibility: hidden;">Placeholder</label>
+
+                    <div class="d-flex align-items-center">
+
+                        <a class="btn btn-outline-secondary btn-sm me-auto" th:href="@{/programs/create}">
+                            Зарегистрировать новую программу
+                        </a>
+
+                        <span class="ms-1" data-bs-toggle="tooltip"
+                              title="Нажмите, чтобы зарегистрировать новую программу. После регистрации вы получите API-токен, который нужно использовать для отправки логов в нашу систему.">
+                            <svg class="help-icon">
+                                <use href="#help_symbol"></use>
+                            </svg>
+                        </span>
+                    </div>
                 </div>
             </div>
 
