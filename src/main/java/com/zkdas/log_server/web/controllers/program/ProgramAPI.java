@@ -50,7 +50,17 @@ public class ProgramAPI {
                                                @Valid @RequestBody LimitOffsetDTO limit_offset,
                                                @PathVariable String program_name) {
 
-        return this._PROGRAM_REPOSITORY.find_by_name_mask_with_available_user(String.format("%%%s%%", program_name),
+        // преобразование стандартных масок в SQL
+        String sql_mask = program_name
+                .replace("*", "%")
+                .replace("?", "_");
+
+        // добавление маски для поиска по подстроке, если пользователь не указал их явно
+        if (!sql_mask.contains("%") && !sql_mask.contains("_")) {
+            sql_mask = String.format("%%%s%%", program_name);
+        }
+
+        return this._PROGRAM_REPOSITORY.find_by_name_mask_with_available_user(sql_mask,
                                                                               user.user_entity().id(),
                                                                               limit_offset.get_limit(),
                                                                               limit_offset.get_offset()).stream().map(

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:layout="http://www.w3.org/1999/xhtml" xmlns:sec="http://www.w3.org/1999/xhtml"
-      layout:decorate="~{layouts/layout}">
+<html layout:decorate="~{layouts/layout}" xmlns:layout="http://www.w3.org/1999/xhtml"
+      xmlns:sec="http://www.w3.org/1999/xhtml">
 
 <div class="col" layout:fragment="content">
 
@@ -13,7 +13,7 @@
             <div class="alert alert-warning">
                 Доступ доступен только авторизованным пользователям.
             </div>
-            <a href="/login" class="btn btn-primary">Войти в систему</a>
+            <a class="btn btn-primary" href="/login">Войти в систему</a>
         </div>
 
         <div th:case="true">
@@ -24,29 +24,56 @@
             <h2>Список программ</h2>
 
             <!-- строка поиска -->
-            <div class="input-group mb-3">
-                <input id="search_program_name" type="text" class="form-control" placeholder="Введите название программы">
-                <button class="btn btn-outline-primary" id="btn_search_programs">Поиск</button>
+            <div class="mb-3">
+                <label class="form-label"> Поиск по названию программы <span class="ms-1" data-bs-toggle="tooltip"
+                                                                             title="Строка поиска помогает вам найти нужную программу по ее имени, при этом вы можете использовать специальные символы, называемые масками. Если вы просто вводите слово без знаков * или ?, поиск автоматически ищет программы, в имени которых есть это слово где угодно (то есть, система ищет как *слово*). Звездочка (*) заменяет любое количество символов (букв, цифр и т.д.), например, Программа* найдет все, что начинается на 'Программа'. Вопросительный знак (?) заменяет ровно один любой символ, например, Агент_00? найдет 'Агент_007' или 'Агент_008', но не 'Агент_0071'.">
+                    <svg class="help-icon ms-1" data-bs-toggle="tooltip">
+                        <use href="#help_symbol"></use>
+                    </svg>
+                </span> </label>
+
+                <div class="input-group">
+                    <input class="form-control" id="search_program_name"
+                           placeholder="Введите название (допустимы маски)"
+                           type="text">
+                    <button class="btn btn-outline-primary" id="btn_search_programs">Поиск</button>
+                </div>
             </div>
 
             <table class="table table-striped table-hover">
                 <thead class="table-dark">
                 <tr>
                     <th scope="col">
-                        ID
-                        <span class="ms-1" data-bs-toggle="tooltip" title="Уникальный идентификатор программы">?</span>
+                        ID <span class="ms-1" data-bs-toggle="tooltip" title="Уникальный идентификатор программы">
+                        <svg class="help-icon ms-1" data-bs-toggle="tooltip">
+                            <use href="#help_symbol"></use>
+                        </svg>
+                    </span>
                     </th>
                     <th scope="col">
-                        Название программы
-                        <span class="ms-1" data-bs-toggle="tooltip" title="Название отслеживаемой программы">?</span>
+                        Название программы <span class="ms-1" data-bs-toggle="tooltip"
+                                                 title="Название отслеживаемой программы">
+                        <svg class="help-icon ms-1" data-bs-toggle="tooltip">
+                            <use href="#help_symbol"></use>
+                        </svg>
+                    </span>
                     </th>
                     <th scope="col">
-                        Ответственный
-                        <span class="ms-1" data-bs-toggle="tooltip" title="Пользователь, ответственный за программу">?</span>
+                        Ответственный <span class="ms-1" data-bs-toggle="tooltip"
+                                            title="Пользователь, ответственный за программу">
+                        <svg class="help-icon ms-1"
+                             data-bs-toggle="tooltip">
+                            <use href="#help_symbol"></use>
+                        </svg>
+                    </span>
                     </th>
                     <th scope="col">
-                        Автор
-                        <span class="ms-1" data-bs-toggle="tooltip" title="Создатель программы">?</span>
+                        Автор <span class="ms-1" data-bs-toggle="tooltip" title="Создатель программы">
+                        <svg
+                                class="help-icon ms-1" data-bs-toggle="tooltip">
+                            <use href="#help_symbol"></use>
+                        </svg>
+                    </span>
                     </th>
                     <th scope="col"></th>
                 </tr>
@@ -54,10 +81,15 @@
                 <tbody id="programs-container"></tbody>
             </table>
 
+            <!-- сообщение при отсутствии программ -->
+            <div class="alert alert-info d-none" id="no_programs_message">
+                К сожалению, программ нет.
+            </div>
+
             <!-- Шаблон строки таблицы -->
             <template id="program-row-template">
                 <tr>
-                    <th scope="row" class="program-id"></th>
+                    <th class="program-id" scope="row"></th>
                     <td class="program-name"></td>
                     <td class="program-responsible"></td>
                     <td class="program-author"></td>
@@ -70,18 +102,9 @@
 
     </th:block>
 
-    <script type="module" src="js/request_client.js"></script>
-    <script type="module" src="js/programs.js"></script>
+    <script src="js/request_client.js" type="module"></script>
+    <script src="js/programs.js" type="module"></script>
 
-    <!-- инициализация bootstrap tooltip -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const tooltip_trigger_list = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-            tooltip_trigger_list.map(function (tooltip_trigger_el) {
-                return new bootstrap.Tooltip(tooltip_trigger_el)
-            })
-        })
-    </script>
 
 </div>
 </html>

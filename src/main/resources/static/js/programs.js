@@ -4,7 +4,17 @@ import RequestClient from './request_client.js';
 function render_programs(programs) {
     // очистка таблицы
     const container = document.getElementById("programs-container");
+    const no_programs_message = document.getElementById("no_programs_message");
+
     container.innerHTML = "";
+
+    // если результат пуст — выводится сообщение
+    if (!programs || programs.length === 0) {
+        no_programs_message.classList.remove("d-none");
+        return;
+    }
+
+    no_programs_message.classList.add("d-none");
 
     const template = document.getElementById("program-row-template");
 
@@ -39,15 +49,10 @@ client.post('get_programs', {'limit': 100, 'offset': 0})
     });
 
 
-// ------------------------
-// поиск по имени программы
-// ------------------------
-
+// поиск программ
 function search_programs() {
-    // получение текста поиска
     const name = document.getElementById('search_program_name').value.trim();
 
-    // отправка запроса на find_programs/{program_name}
     client.post(`find_programs/${name}`, {
         'limit': 100,
         'offset': 0
