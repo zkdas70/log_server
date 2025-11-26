@@ -1,9 +1,8 @@
 package com.zkdas.log_server.database.repository;
 
 import com.zkdas.log_server.database.entity.Group;
-import com.zkdas.log_server.database.entity.Program;
 import com.zkdas.log_server.database.entity.ProgramsView;
-import com.zkdas.log_server.database.entity.UserGroupsAccess;
+import com.zkdas.log_server.database.entity.UserGroupAccessDto;
 import com.zkdas.log_server.database.entity.user.UnSafeUser;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -46,7 +45,7 @@ public interface GroupRepository extends JpaRepository<Group, Long> {
             OFFSET
                 :offset;
             """, nativeQuery = true)
-    List<UserGroupsAccess> find_user_groups(@Param("user_id") long user_id, @Param("limit") int limit, @Param("offset") long offset);
+    List<UserGroupAccessDto> find_user_groups(@Param("user_id") long user_id, @Param("limit") int limit, @Param("offset") long offset);
 
     @Query(value = """
             SELECT u.* FROM users u

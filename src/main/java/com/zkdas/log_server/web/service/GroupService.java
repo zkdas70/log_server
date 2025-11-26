@@ -3,8 +3,7 @@ package com.zkdas.log_server.web.service;
 import com.zkdas.log_server.database.entity.Program;
 import com.zkdas.log_server.database.entity.Group;
 import com.zkdas.log_server.database.entity.ProgramsView;
-import com.zkdas.log_server.database.entity.UserGroupsAccess;
-import com.zkdas.log_server.database.entity.permission.PermissionType;
+import com.zkdas.log_server.database.entity.UserGroupAccessDto;
 import com.zkdas.log_server.database.entity.user.UnSafeUser;
 import com.zkdas.log_server.database.repository.GroupRepository;
 import com.zkdas.log_server.database.repository.PTGRepository;
@@ -48,7 +47,7 @@ public class GroupService {
         this._GROUP_REPOSITORY.remove_user_from_group(group_id, user_id);
     }
 
-    public List<UserGroupsAccess> get_user_groups(long user_id, int limit, long offset) {
+    public List<UserGroupAccessDto> get_user_groups(long user_id, int limit, long offset) {
         return this._GROUP_REPOSITORY.find_user_groups(user_id, limit, offset);
     }
 
