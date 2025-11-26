@@ -38,16 +38,18 @@ function render_programs(programs) {
 // создание клиента
 const client = new RequestClient('/api/view/programs/');
 
-
 // загрузка всех программ
-client.post('get_programs', {'limit': 100, 'offset': 0})
-    .then(data => {
-        render_programs(data);
-    })
-    .catch(error => {
-        console.error('Ошибка при получении программ:', error);
-    });
+function load_all() {
+    client.post('get_programs', {'limit': 100, 'offset': 0})
+        .then(data => {
+            render_programs(data);
+        })
+        .catch(error => {
+            console.error('Ошибка при получении программ:', error);
+        });
+}
 
+load_all();
 
 // поиск программ
 function search_programs() {
@@ -65,6 +67,8 @@ function search_programs() {
         });
 }
 
+document.getElementById('btn_search_cancel')
+    .addEventListener('click', load_all);
 
 // привязка к кнопке
 document.getElementById('btn_search_programs')
