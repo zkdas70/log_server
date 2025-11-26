@@ -1,7 +1,9 @@
 package com.zkdas.log_server.database.repository;
 
 import com.zkdas.log_server.database.entity.user.UnSafeUser;
+import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -27,7 +29,22 @@ public interface UserRepository extends JpaRepository<UnSafeUser, Long> {
             value = "SELECT * FROM users WHERE id = :id",
             nativeQuery = true
     )
-    Optional<UnSafeUser> find_by_id(@Param("id") int id);
+    Optional<UnSafeUser> find_by_id(@Param("id") long id);
+
+    @Transactional
+    @Modifying
+    @Query(
+            value = """
+                    UPDATE users
+                    SET nickname = :nickname, first_name = :first_name,
+                        last_name = :last_name, patronymic = :patronymic
+                    where id = :id;
+                    """,
+            nativeQuery = true
+    )
+    void update(@Param("id") long user_id,
+                @Param("nickname") String nickname, @Param("first_name") String first_name,
+                @Param("last_name") String last_name, @Param("patronymic") String patronymic);
 
 //    /**
 //     * Вставляет сущность пользователя в базу данных (создает новую запись)

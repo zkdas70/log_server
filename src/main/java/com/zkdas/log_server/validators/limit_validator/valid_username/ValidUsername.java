@@ -1,0 +1,15 @@
+package com.zkdas.log_server.validators.limit_validator.valid_username;
+
+import jakarta.validation.Constraint;
+import jakarta.validation.Payload;
+import java.lang.annotation.*;
+
+@Documented
+@Constraint(validatedBy = UsernameValidator.class)
+@Target({ElementType.FIELD})
+@Retention(RetentionPolicy.RUNTIME)
+public @interface ValidUsername {
+    String message() default "Ник должен содержать только английские буквы и цифры";
+    Class<?>[] groups() default {};
+    Class<? extends Payload>[] payload() default {};
+}

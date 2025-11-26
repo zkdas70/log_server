@@ -3,7 +3,7 @@ package com.zkdas.log_server.web.controllers;
 import com.zkdas.log_server.database.entity.Program;
 import com.zkdas.log_server.database.repository.LogRepository;
 import com.zkdas.log_server.database.repository.ProgramRepository;
-import com.zkdas.log_server.validators.limit_validator.ValidLimit;
+import com.zkdas.log_server.validators.limit_validator.limit_validator.ValidLimit;
 import com.zkdas.log_server.web.exception.ResourceNotFoundException;
 import jakarta.validation.constraints.Min;
 import org.springframework.beans.factory.annotation.Autowired;

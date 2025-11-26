@@ -10,7 +10,7 @@ import java.util.Collection;
 import java.util.List;
 
 public class CustomUserDetails implements UserDetails {
-    private final UnSafeUser _user_entity;
+    private volatile UnSafeUser _user_entity;
 
     public List<GrantedAuthority> _roles = new ArrayList<>();
 
@@ -25,6 +25,10 @@ public class CustomUserDetails implements UserDetails {
 
     public UnSafeUser user_entity() {
         return this._user_entity;
+    }
+
+    public void update_entity(UnSafeUser user_entity) {
+        this._user_entity = user_entity;
     }
 
     @Override

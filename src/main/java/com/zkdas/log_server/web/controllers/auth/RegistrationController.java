@@ -69,10 +69,6 @@ public class RegistrationController {
                                 BindingResult result,
                                 Model model,
                                 HttpServletRequest request) {
-        if (result.hasErrors()) {
-            return "register";
-        }
-
         if (!form.password().equals(form.confirm_password())) {
             model.addAttribute("passwordError", "Пароли не совпадают");
             return "register";
@@ -82,6 +78,11 @@ public class RegistrationController {
             model.addAttribute("usernameError", "Такой логин уже занят");
             return "register";
         }
+
+        if (result.hasErrors()) {
+            return "register";
+        }
+
 
         // создание пользователя
         UnSafeUser new_user = new UnSafeUser();

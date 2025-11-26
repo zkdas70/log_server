@@ -22,7 +22,7 @@
                 <th:block th:switch="${#authorization.expression('isAuthenticated()')}">
                     <th:block th:case="true">
                         <li class="nav-item">
-                            <a class="nav-link"><span sec:authentication="name"></span></a>
+                            <a class="nav-link" href="user/edit"><span sec:authentication="name"></span></a>
                         </li>
                         <li class="nav-item d-flex align-items-center">
                             <form th:action="@{/logout}" method="post" class="d-inline m-0">

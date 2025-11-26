@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru" layout:decorate="~{layouts/layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<div class="col" layout:fragment="content">
+
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+        <div class="card shadow-lg p-4 rounded-4" style="max-width: 450px; width: 100%;">
+            <h3 class="text-center mb-4">Обновление данных</h3>
+
+            <form method="post" th:action="@{/user/edit}" th:object="${user_edit_form}">
+                <!-- CSRF токен -->
+                <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+
+                <div class="mb-3">
+                    <label class="form-label">Логин</label> <input class="form-control" placeholder="Введите логин"
+                                                                   th:field="*{username}" type="text"/>
+                    <div class="text-danger small" th:errors="*{username}"
+                         th:if="${#fields.hasErrors('username')}"></div>
+                    <div class="text-danger small" th:if="${username_error}" th:text="${username_error}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Имя</label> <input class="form-control" placeholder="Введите имя"
+                                                                 th:field="*{firstname}" type="text"/>
+                    <div class="text-danger small" th:errors="*{firstname}"
+                         th:if="${#fields.hasErrors('firstname')}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Фамилия</label> <input class="form-control" placeholder="Введите фамилию"
+                                                                     th:field="*{lastname}"
+                                                                     type="text"/>
+                    <div class="text-danger small" th:errors="*{lastname}"
+                         th:if="${#fields.hasErrors('lastname')}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Отчество</label> <input class="form-control"
+                                                                      placeholder="Введите отчество"
+                                                                      th:field="*{patronymic}"
+                                                                      type="text"/>
+                    <div class="text-danger small" th:errors="*{patronymic}"
+                         th:if="${#fields.hasErrors('patronymic')}"></div>
+                </div>
+
+
+                <!-- Кнопки -->
+                <div class="d-grid gap-2">
+                    <button class="btn btn-success rounded-pill" type="submit">Обновить данные</button>
+                    <a class="btn btn-outline-primary rounded-pill" th:href="@{/}">Отмена</a>
+                    <!--                    <a th:href="@{/}" class="btn btn-outline-secondary rounded-pill">На главную</a>-->
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

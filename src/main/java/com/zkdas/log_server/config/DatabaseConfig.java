@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import lombok.extern.slf4j.Slf4j;
 
 import javax.sql.DataSource;
 
@@ -17,11 +18,9 @@ import javax.sql.DataSource;
  * Значения для подключения (url, user, password) берутся из application.yml.
  * Бин DataSource будет использован JPA и Spring Data для работы с базой.
  */
+@Slf4j
 @Configuration
 public class DatabaseConfig {
-    // Логгер для вывода информации в консоль
-    private static final Logger _LOGGER = LoggerFactory.getLogger(DatabaseConfig.class);
-
     /**
      * Создание пула соединений (DataSource).
      * <p>
@@ -54,7 +53,7 @@ public class DatabaseConfig {
         // Создание пула на основе конфигурации
         HikariDataSource data_source = new HikariDataSource(config);
 
-        _LOGGER.info("создан пул для работы с базой данных");
+        log.info("создан пул для работы с базой данных");
 
         return data_source;
     }
