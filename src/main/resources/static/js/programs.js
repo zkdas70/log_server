@@ -2,22 +2,22 @@ import RequestClient from './request_client.js';
 
 
 function render_programs(programs) {
+    // очистка таблицы
     const container = document.getElementById("programs-container");
-    container.innerHTML = ""; // очистка таблицы
-
-    console.log(programs)
+    container.innerHTML = "";
 
     const template = document.getElementById("program-row-template");
 
+    // построение строк таблицы
     programs.forEach(program => {
         const clone = template.content.cloneNode(true);
 
         clone.querySelector(".program-id").textContent = program.id;
-        clone.querySelector(".program-name").textContent = program.programName;
+        clone.querySelector(".program-name").textContent = program.program_name;
         clone.querySelector(".program-responsible").textContent =
-            program.responsibleNickname || 'нет';
+            program.responsible_nickname || 'нет';
         clone.querySelector(".program-author").textContent =
-            program.authorNickname || 'нет';
+            program.author_nickname || 'нет';
         clone.querySelector(".program-logs-link").href = `/logs/${program.id}/0/100`;
 
         container.appendChild(clone);
@@ -25,15 +25,50 @@ function render_programs(programs) {
 }
 
 
-// 1. Создание экземпляра клиента
+// создание клиента
 const client = new RequestClient('/api/view/programs/');
 
 
-// 2. Отправка запроса и обработка данных
+// загрузка всех программ
 client.post('get_programs', {'limit': 100, 'offset': 0})
     .then(data => {
         render_programs(data);
     })
     .catch(error => {
         console.error('Ошибка при получении программ:', error);
+    });
+
+
+// ------------------------
+// поиск по имени программы
+// ------------------------
+
+function search_programs() {
+    // получение текста поиска
+    const name = document.getElementById('search_program_name').value.trim();
+
+    // отправка запроса на find_programs/{program_name}
+    client.post(`find_programs/${name}`, {
+        'limit': 100,
+        'offset': 0
+    })
+        .then(data => {
+            render_programs(data);
+        })
+        .catch(error => {
+            console.error('Ошибка при поиске программ:', error);
+        });
+}
+
+
+// привязка к кнопке
+document.getElementById('btn_search_programs')
+    .addEventListener('click', search_programs);
+
+// поиск по Enter
+document.getElementById('search_program_name')
+    .addEventListener('keyup', event => {
+        if (event.key === 'Enter') {
+            search_programs();
+        }
     });

@@ -1,7 +1,7 @@
 package com.zkdas.log_server.database.repository;
 
-import com.zkdas.log_server.database.entity.ProgramsView;
 import com.zkdas.log_server.database.entity.Program;
+import com.zkdas.log_server.database.entity.ProgramsView;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -64,6 +64,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
 //                )
 //            ORDER BY id LIMIT :limit OFFSET :offset;
 //            """, nativeQuery = true)
+
     /**
      * Возвращает список программ, доступных пользователю через его группы.
      * <p>
@@ -117,15 +118,45 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
      * @return список программ, имя которых содержит {@code name_part}
      */
     @Query(value = """       
-            SELECT * FROM programs_view
+            SELECT
+                pv.*
+            FROM
+                programs_view pv
+            -- соединение программ с их группами
+            INNER JOIN
+                programs_to_groups ptg ON ptg.program_id = pv.id
+            -- соединение групп с пользователями
+            INNER JOIN
+                users_to_groups utg ON ptg.group_id = utg.group_id
             WHERE
-                  LOWER(program_name) LIKE LOWER(:name_part)
+                utg.user_id = :user_id AND LOWER(pv.program_name) LIKE LOWER(:name_part)
             ORDER BY
-                id
+                pv.id
             LIMIT
                 :limit
             OFFSET
                 :offset;
             """, nativeQuery = true)
-    List<ProgramsView> find_by_name_mask(@Param("name_part") String name_part, @Param("limit") int limit, @Param("offset") int offset);
+    List<ProgramsView> find_by_name_mask_with_available_user(@Param("name_part") String name_part, @Param("user_id") long user_id,
+                                                             @Param("limit") int limit, @Param("offset") int offset);
+
+    @Query(value = """       
+            SELECT
+                pv.*
+            FROM
+                programs_view pv
+            -- соединение программ с их группами
+            INNER JOIN
+                programs_to_groups ptg ON ptg.program_id = pv.id
+            WHERE
+                ptg.group_id = :group_id AND LOWER(pv.program_name) LIKE LOWER(:name_part)
+            ORDER BY
+                pv.id
+            LIMIT
+                :limit
+            OFFSET
+                :offset;
+            """, nativeQuery = true)
+    List<ProgramsView> find_by_name_mask_in_group(@Param("name_part") String name_part, @Param("group_id") long group_id,
+                                                  @Param("limit") int limit, @Param("offset") int offset);
 }

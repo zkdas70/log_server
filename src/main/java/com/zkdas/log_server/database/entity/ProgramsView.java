@@ -35,31 +35,4 @@ public class ProgramsView {
 
     @Column(name = "responsible_id")
     private Integer responsible_id;
-
-    public Integer getId() {
-        return id;
-    }
-
-    public String getProgramName() {
-        return program_name;
-    }
-
-    public String getAuthorNickname() {
-        return author_nickname;
-    }
-
-    public Integer getAuthorId() {
-        return author_id;
-    }
-
-    public String getResponsibleNickname() {
-        return responsible_nickname;
-    }
-
-    public Integer getResponsibleId() {
-        return responsible_id;
-    }
-
-    protected ProgramsView() {
-    }
 }
