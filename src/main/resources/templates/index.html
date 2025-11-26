@@ -25,8 +25,9 @@
 
 
             <div class="row align-items-end mb-4">
-                <!-- строка поиска -->
-                <div class="col-sm-8 col-lg-9">
+
+                <div class="col">
+                    <!-- строка поиска -->
                     <label class="form-label">
                         Поиск по названию программы
                         <span class="ms-1" data-bs-toggle="tooltip"
@@ -45,17 +46,17 @@
                     </div>
                 </div>
 
-                <!-- Зарегистрировать новую программу -->
-                <div class="col-sm-4 col-lg-3">
+                <div class="col-auto">
+                    <!-- Зарегистрировать новую программу -->
                     <label class="form-label" style="visibility: hidden;">Placeholder</label>
 
                     <div class="d-flex align-items-center">
 
-                        <a class="btn btn-outline-secondary btn-sm me-auto" th:href="@{/programs/create}">
+                        <a class="btn btn-outline-secondary me-1" th:href="@{/programs/create}">
                             Зарегистрировать новую программу
                         </a>
 
-                        <span class="ms-1" data-bs-toggle="tooltip"
+                        <span data-bs-toggle="tooltip"
                               title="Нажмите, чтобы зарегистрировать новую программу. После регистрации вы получите API-токен, который нужно использовать для отправки логов в нашу систему.">
                             <svg class="help-icon">
                                 <use href="#help_symbol"></use>
