@@ -1,11 +1,11 @@
 import RequestClient from './request_client.js';
 
 class ProgramsTable {
-    constructor(container_id, message_id, next_btn_id, template_id) {
-        // приватные свойства
+    constructor(container_id, message_id, next_btn_id, prev_btn_id, template_id) {
         this._container = document.getElementById(container_id);
         this._message = document.getElementById(message_id);
         this._next_btn = document.getElementById(next_btn_id);
+        this._prev_btn = document.getElementById(prev_btn_id);
         this._template = document.getElementById(template_id);
     }
 
@@ -19,6 +19,7 @@ class ProgramsTable {
         this.clear();
         this._message.classList.remove('d-none');
         this._next_btn.classList.add('d-none');
+        this._prev_btn.classList.add('d-none');
     }
 
     // скрыть сообщение
@@ -52,7 +53,14 @@ class ProgramsTable {
             this._container.appendChild(clone);
         });
 
-        // показать кнопку Вперёд если есть следующая страница
+        // кнопка назад
+        if (offset > 0) {
+            this._prev_btn.classList.remove('d-none');
+        } else {
+            this._prev_btn.classList.add('d-none');
+        }
+
+        // кнопка вперёд
         if (programs.length === limit) {
             this._next_btn.classList.remove('d-none');
         } else {
@@ -60,6 +68,7 @@ class ProgramsTable {
         }
     }
 }
+
 
 
 // состояние
@@ -72,8 +81,10 @@ const programs_table = new ProgramsTable(
     'programs-container',
     'no_programs_message',
     'btn_next_page',
+    'btn_prev_page',
     'program-row-template'
 );
+
 
 // клиент
 const client = new RequestClient('/api/view/programs/');
@@ -129,6 +140,27 @@ function load_next_page() {
     }
 }
 
+// назад
+function load_prev_page() {
+    current_offset -= current_limit;
+    if (current_offset < 0) current_offset = 0;
+
+    if (last_search_value === null) {
+        client.post('get_programs', {
+            'limit': current_limit,
+            'offset': current_offset
+        })
+            .then(data => programs_table.render(data, current_limit, current_offset))
+            .catch(error => console.error('Ошибка:', error));
+    } else {
+        client.post(`find_programs/${last_search_value}`, {
+            'limit': current_limit,
+            'offset': current_offset
+        })
+            .then(data => programs_table.render(data, current_limit, current_offset))
+            .catch(error => console.error('Ошибка:', error));
+    }
+}
 
 document.getElementById('btn_search_programs')
     .addEventListener('click', search_programs);
@@ -159,6 +191,10 @@ document.getElementById('programs_limit')
 
 document.getElementById('btn_next_page')
     .addEventListener('click', load_next_page);
+
+document.getElementById('btn_prev_page')
+    .addEventListener('click', load_prev_page);
+
 
 // первая загрузка
 load_all();
