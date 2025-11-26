@@ -127,7 +127,24 @@
             </template>
         </div>
 
-    </th:block>
+        <!-- выбор лимита -->
+        <div class="input-group" style="max-width: 220px;">
+            <label class="input-group-text">Лимит</label>
+            <select id="programs_limit" class="form-select">
+                <option value="20">20</option>
+                <option value="50">50</option>
+                <option value="100" selected>100</option>
+            </select>
+        </div>
+
+
+        <div class="col-auto">
+            <!-- Кнопка вперёд -->
+            <button class="btn btn-outline-primary d-none" id="btn_next_page">Вперёд →</button>
+        </div>
+
+
+</th:block>
 
     <script src="js/request_client.js" type="module"></script>
     <script src="js/programs.js" type="module"></script>

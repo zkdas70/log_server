@@ -1,83 +1,165 @@
 import RequestClient from './request_client.js';
 
-
-function render_programs(programs) {
-    // очистка таблицы
-    const container = document.getElementById("programs-container");
-    const no_programs_message = document.getElementById("no_programs_message");
-
-    container.innerHTML = "";
-
-    // если результат пуст — выводится сообщение
-    if (!programs || programs.length === 0) {
-        no_programs_message.classList.remove("d-none");
-        return;
+class ProgramsTable {
+    constructor(container_id, message_id, next_btn_id, template_id) {
+        // приватные свойства
+        this._container = document.getElementById(container_id);
+        this._message = document.getElementById(message_id);
+        this._next_btn = document.getElementById(next_btn_id);
+        this._template = document.getElementById(template_id);
     }
 
-    no_programs_message.classList.add("d-none");
+    // очистить таблицу
+    clear() {
+        this._container.innerHTML = '';
+    }
 
-    const template = document.getElementById("program-row-template");
+    // показать, что программ нет
+    show_empty_message() {
+        this.clear();
+        this._message.classList.remove('d-none');
+        this._next_btn.classList.add('d-none');
+    }
 
-    // построение строк таблицы
-    programs.forEach(program => {
-        const clone = template.content.cloneNode(true);
+    // скрыть сообщение
+    hide_empty_message() {
+        this._message.classList.add('d-none');
+    }
 
-        clone.querySelector(".program-id").textContent = program.id;
-        clone.querySelector(".program-name").textContent = program.program_name;
-        clone.querySelector(".program-responsible").textContent =
-            program.responsible_nickname || 'нет';
-        clone.querySelector(".program-author").textContent =
-            program.author_nickname || 'нет';
-        clone.querySelector(".program-logs-link").href = `/logs/${program.id}/0/100`;
+    // отрисовать данные
+    render(programs, limit) {
+        this.clear();
 
-        container.appendChild(clone);
-    });
+        if (!programs || programs.length === 0) {
+            this.show_empty_message();
+            return;
+        }
+
+        this.hide_empty_message();
+
+        programs.forEach(program => {
+            const clone = this._template.content.cloneNode(true);
+
+            clone.querySelector('.program-id').textContent = program.id;
+            clone.querySelector('.program-name').textContent = program.program_name;
+            clone.querySelector('.program-responsible').textContent =
+                program.responsible_nickname || 'нет';
+            clone.querySelector('.program-author').textContent =
+                program.author_nickname || 'нет';
+            clone.querySelector('.program-logs-link').href =
+                `/logs/${program.id}/0/100`;
+
+            this._container.appendChild(clone);
+        });
+
+        // показать кнопку Вперёд если есть следующая страница
+        if (programs.length === limit) {
+            this._next_btn.classList.remove('d-none');
+        } else {
+            this._next_btn.classList.add('d-none');
+        }
+    }
 }
 
 
-// создание клиента
+// состояние
+let current_offset = 0;
+let current_limit = 100;
+let last_search_value = null;
+
+// инициализация таблицы
+const programs_table = new ProgramsTable(
+    'programs-container',
+    'no_programs_message',
+    'btn_next_page',
+    'program-row-template'
+);
+
+// клиент
 const client = new RequestClient('/api/view/programs/');
+
 
 // загрузка всех программ
 function load_all() {
-    client.post('get_programs', {'limit': 100, 'offset': 0})
-        .then(data => {
-            render_programs(data);
-        })
-        .catch(error => {
-            console.error('Ошибка при получении программ:', error);
-        });
+    last_search_value = null;
+    current_offset = 0;
+
+    client.post('get_programs', {
+        'limit': current_limit,
+        'offset': current_offset
+    })
+        .then(data => programs_table.render(data, current_limit))
+        .catch(error => console.error('Ошибка при получении программ:', error));
 }
 
-load_all();
 
-// поиск программ
+// поиск
 function search_programs() {
     const name = document.getElementById('search_program_name').value.trim();
+    last_search_value = name;
+    current_offset = 0;
 
     client.post(`find_programs/${name}`, {
-        'limit': 100,
-        'offset': 0
+        'limit': current_limit,
+        'offset': current_offset
     })
-        .then(data => {
-            render_programs(data);
-        })
-        .catch(error => {
-            console.error('Ошибка при поиске программ:', error);
-        });
+        .then(data => programs_table.render(data, current_limit))
+        .catch(error => console.error('Ошибка при поиске программ:', error));
 }
 
-document.getElementById('btn_search_cancel')
-    .addEventListener('click', load_all);
 
-// привязка к кнопке
+// следующая страница
+function load_next_page() {
+    current_offset += current_limit;
+
+    if (last_search_value === null) {
+        client.post('get_programs', {
+            'limit': current_limit,
+            'offset': current_offset
+        })
+            .then(data => programs_table.render(data, current_limit))
+            .catch(error => console.error('Ошибка при получении программ:', error));
+    } else {
+        client.post(`find_programs/${last_search_value}`, {
+            'limit': current_limit,
+            'offset': current_offset
+        })
+            .then(data => programs_table.render(data, current_limit))
+            .catch(error => console.error('Ошибка при поиске программ:', error));
+    }
+}
+
+
 document.getElementById('btn_search_programs')
     .addEventListener('click', search_programs);
 
-// поиск по Enter
+document.getElementById('btn_search_cancel')
+    .addEventListener('click', () => {
+        document.getElementById('search_program_name').value = '';
+        load_all();
+    });
+
 document.getElementById('search_program_name')
     .addEventListener('keyup', event => {
         if (event.key === 'Enter') {
             search_programs();
         }
     });
+
+document.getElementById('programs_limit')
+    .addEventListener('change', event => {
+        current_limit = parseInt(event.target.value, 10);
+
+        if (last_search_value === null) {
+            load_all();
+        } else {
+            search_programs();
+        }
+    });
+
+document.getElementById('btn_next_page')
+    .addEventListener('click', load_next_page);
+
+// первая загрузка
+load_all();
+
