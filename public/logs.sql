@@ -1,3 +1,4 @@
+-- auto-generated definition
 create table logs
 (
     id          bigserial
@@ -12,7 +13,11 @@ create table logs
     line_number integer
         constraint line_number_check
             check (line_number >= 0),
-    method_name text
+    method_name text,
+    program_id  integer
+        constraint fk_program
+            references programs
+            on delete cascade
 );
 
 alter table logs
