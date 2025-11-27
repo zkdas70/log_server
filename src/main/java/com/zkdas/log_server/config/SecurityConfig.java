@@ -5,6 +5,7 @@ import com.zkdas.log_server.web.service.CustomUserDetailsService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -37,6 +38,7 @@ public class SecurityConfig {
     /**
      * Сервис для загрузки пользователей
      */
+    @Lazy
     private final UserDetailsService _USER_DETAILS_SERVICE;
 
     // поля из файлов
@@ -47,7 +49,7 @@ public class SecurityConfig {
 
     public SecurityConfig(
             TokenRepository token_repository,
-            CustomUserDetailsService user_details_service,
+            @Lazy CustomUserDetailsService user_details_service,
             @Value("${security.secret_key}") String secret_key
     ) {
         this._TOKEN_REPOSITORY = token_repository;

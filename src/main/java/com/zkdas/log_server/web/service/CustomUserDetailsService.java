@@ -1,16 +1,19 @@
 package com.zkdas.log_server.web.service;
 
-import com.zkdas.log_server.database.entity.Group;
 import com.zkdas.log_server.database.entity.permission.PermissionType;
 import com.zkdas.log_server.database.entity.user.CustomUserDetails;
+import com.zkdas.log_server.database.entity.user.RawUserDto;
 import com.zkdas.log_server.database.entity.user.UnSafeUser;
 import com.zkdas.log_server.database.repository.AdminRepository;
 import com.zkdas.log_server.database.repository.UTGRepository;
 import com.zkdas.log_server.database.repository.UserRepository;
 import jakarta.persistence.NoResultException;
+import lombok.NonNull;
+import org.apache.coyote.BadRequestException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 /**
@@ -22,15 +25,18 @@ import org.springframework.stereotype.Service;
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
     private final AdminRepository _ADMIN_REPOSITORY;
+    private final PasswordEncoder _PASSWORD_ENCODER;
     /**
      * Репозиторий для работы с пользователями
      */
     private final UserRepository _USER_REPOSITORY;
     private final UTGRepository _UTG_REPOSITORY;
 
-    public CustomUserDetailsService(UserRepository user_repository, AdminRepository admin_repository, UTGRepository utgRepository) {
+    public CustomUserDetailsService(UserRepository user_repository, AdminRepository admin_repository,
+                                    PasswordEncoder passwordEncoder, UTGRepository utgRepository) {
         this._USER_REPOSITORY = user_repository;
         this._ADMIN_REPOSITORY = admin_repository;
+        this._PASSWORD_ENCODER = passwordEncoder;
         this._UTG_REPOSITORY = utgRepository;
     }
 
@@ -57,5 +63,60 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     public PermissionType get_permission_type(long group_id, long user_id) throws NoResultException {
         return this._UTG_REPOSITORY.get_user_group_role(group_id, user_id);
+    }
+
+    private static String _null_if_empty(String value) {
+        return value == null || value.isEmpty() ? null : value;
+    }
+
+    private static <T> T _old_if_new_null(T old_obj, T new_obj) {
+        if (new_obj == null) {
+            return old_obj;
+        }
+        return new_obj;
+    }
+
+    public void create_user(@NonNull RawUserDto user_dto) {
+        var user_entity = new UnSafeUser();
+
+        this._update_entity_important_fields(user_entity, user_dto);
+        this._update_entity_unimportant_fields(user_entity, user_dto);
+
+        this._USER_REPOSITORY.save(user_entity);
+    }
+
+    public void update_user_password_or_nick(long user_id, String password,
+                                             @NonNull RawUserDto user_dto) throws BadRequestException {
+        var user_entity = this._USER_REPOSITORY.find_by_id(user_id).orElseThrow(
+                () -> new UsernameNotFoundException("User not found: " + user_id));
+
+        if (!this._PASSWORD_ENCODER.matches(password, user_entity.password_hash())) {
+            throw new BadRequestException("Invalid password");
+        }
+
+        this._update_entity_important_fields(user_entity, user_dto);
+        this._update_entity_unimportant_fields(user_entity, user_dto);
+
+        this._USER_REPOSITORY.save(user_entity);
+    }
+
+    public void update_user_unimportant_fields(long user_id, @NonNull RawUserDto user_dto){
+        var user_entity = this._USER_REPOSITORY.find_by_id(user_id).orElseThrow(
+                () -> new UsernameNotFoundException("User not found: " + user_id));
+
+        this._update_entity_unimportant_fields(user_entity, user_dto);
+
+        this._USER_REPOSITORY.save(user_entity);
+    }
+
+    private void _update_entity_important_fields(UnSafeUser entity, RawUserDto dro) {
+        entity.nickname(dro.nickname());
+        entity.password_hash(this._PASSWORD_ENCODER.encode(dro.raw_password()));
+    }
+
+    private void _update_entity_unimportant_fields(UnSafeUser entity, RawUserDto dro) {
+        entity.first_name(_old_if_new_null(entity.first_name(), _null_if_empty(dro.first_name())));
+        entity.last_name(_old_if_new_null(entity.last_name(), _null_if_empty(dro.last_name())));
+        entity.patronymic(_old_if_new_null(entity.patronymic(), _null_if_empty(dro.patronymic())));
     }
 }

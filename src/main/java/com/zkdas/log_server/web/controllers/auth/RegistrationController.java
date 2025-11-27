@@ -1,8 +1,10 @@
 package com.zkdas.log_server.web.controllers.auth;
 
+import com.zkdas.log_server.database.entity.user.RawUserDtoMapper;
 import com.zkdas.log_server.database.entity.user.UnSafeUser;
 import com.zkdas.log_server.web.form.RegistrationForm;
 import com.zkdas.log_server.database.repository.UserRepository;
+import com.zkdas.log_server.web.service.CustomUserDetailsService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -29,17 +31,16 @@ public class RegistrationController {
     /**
      * Компонент для хеширования паролей
      */
-    private final PasswordEncoder _PASSWORD_ENCODER;
+    private final CustomUserDetailsService _CUSTOM_USER_DETAILS_SERVICE;
 
     /**
      * Конструктор контроллера регистрации.
      *
      * @param userRepository  репозиторий для работы с пользователями
-     * @param passwordEncoder компонент для хеширования паролей
      */
-    public RegistrationController(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public RegistrationController(UserRepository userRepository, CustomUserDetailsService customUserDetailsService) {
         this._USER_REPOSITORY = userRepository;
-        this._PASSWORD_ENCODER = passwordEncoder;
+        this._CUSTOM_USER_DETAILS_SERVICE = customUserDetailsService;
     }
 
     /**
@@ -84,12 +85,7 @@ public class RegistrationController {
         }
 
 
-        // создание пользователя
-        UnSafeUser new_user = new UnSafeUser();
-        new_user.nickname(form.username());
-        new_user.password_hash(this._PASSWORD_ENCODER.encode(form.password()));
-
-        this._USER_REPOSITORY.save(new_user);
+        this._CUSTOM_USER_DETAILS_SERVICE.create_user(RawUserDtoMapper.from_form(form));
 
 
         try {
