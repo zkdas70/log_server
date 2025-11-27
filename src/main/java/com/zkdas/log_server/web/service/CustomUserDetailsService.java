@@ -145,6 +145,10 @@ public class CustomUserDetailsService implements UserDetailsService {
         this._USER_REPOSITORY.save(user_entity);
     }
 
+    public void set_user_avatar_path(long user_id, String avatar_path) {
+        this._USER_REPOSITORY.set_avatar_path(user_id, avatar_path);
+    }
+
     /**
      * Обновляет критически важные поля пользователя в сущности (из бд, не вносит изменений в бд): ник и пароль.
      *

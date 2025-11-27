@@ -46,6 +46,18 @@ public interface UserRepository extends JpaRepository<UserEntity, Long> {
                 @Param("nickname") String nickname, @Param("first_name") String first_name,
                 @Param("last_name") String last_name, @Param("patronymic") String patronymic);
 
+    @Transactional
+    @Modifying
+    @Query(
+            value = """
+                    UPDATE users
+                    SET avatar_path = :avatar_path
+                    where id = :id;
+                    """,
+            nativeQuery = true
+    )
+    void set_avatar_path(@Param("id") long user_id, @Param("avatar_path") String avatar_path);
+
 //    /**
 //     * Вставляет сущность пользователя в базу данных (создает новую запись)
 //     *

@@ -1,5 +1,7 @@
 package com.zkdas.log_server.web.controllers;
 
+import com.zkdas.log_server.database.entity.user.CustomUserDetails;
+import com.zkdas.log_server.web.service.CustomUserDetailsService;
 import jakarta.annotation.PostConstruct;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
@@ -7,6 +9,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import lombok.extern.slf4j.Slf4j;
@@ -30,7 +33,13 @@ public class AvatarController {
     // В данном примере используется домашняя директория пользователя.
     // В продакшен-среде следует использовать абсолютный путь,
     // который указан в application.properties.
-    private final Path _root_location = Paths.get(System.getProperty("user.home"), AVATAR_DIRECTORY_NAME);
+    private final Path _ROOT_LOCATION = Paths.get(System.getProperty("user.home"), AVATAR_DIRECTORY_NAME);
+
+    private final CustomUserDetailsService _USER_DETAILS_SERVICE;
+
+    public AvatarController(CustomUserDetailsService userDetailsService) {
+        this._USER_DETAILS_SERVICE = userDetailsService;
+    }
 
     /**
      * Комментарий: Инициализация корневого каталога для хранения.
@@ -39,7 +48,7 @@ public class AvatarController {
     public void init() {
         try {
             // Комментарий: Создаются все необходимые каталоги, если они не существуют.
-            Files.createDirectories(this._root_location);
+            Files.createDirectories(this._ROOT_LOCATION);
         } catch (IOException e) {
             // Комментарий: Выбрасывается исключение, если не удалось инициализировать хранилище.
             throw new RuntimeException("Не удалось инициализировать каталог для аватаров!", e);
@@ -52,7 +61,8 @@ public class AvatarController {
      * @return статус операции и ссылка на сохраненный файл
      */
     @PostMapping
-    public ResponseEntity<Resource>  upload_avatar(@RequestParam("avatar_file") MultipartFile avatar_file) {
+    public ResponseEntity<Resource> upload_avatar(@AuthenticationPrincipal CustomUserDetails user,
+                                                  @RequestParam("avatar_file") MultipartFile avatar_file) {
 
         // был ли передан файл.
         if (avatar_file.isEmpty()) {
@@ -71,11 +81,12 @@ public class AvatarController {
 
             // новое уникальное имя файла с расширением.
             String unique_file_name = UUID.randomUUID() + file_extension;
+            Path destination_file_path = this._ROOT_LOCATION.resolve(unique_file_name);
 
-            //
-            Path destination_file_path = this._root_location.resolve(unique_file_name);
+            // при ошибке репозитория не дойдет до работы с файловой системой
+            this._USER_DETAILS_SERVICE.set_user_avatar_path(user.user_entity().id(), destination_file_path.toString());
+
             avatar_file.transferTo(destination_file_path);
-
 
             return ResponseEntity.status(HttpStatus.OK).build();
 
@@ -95,7 +106,7 @@ public class AvatarController {
     public ResponseEntity<Resource> get_avatar(@PathVariable("file_name") String file_name) {
         try {
             // полный путь к файлу.
-            Path file_path = this._root_location.resolve(file_name);
+            Path file_path = this._ROOT_LOCATION.resolve(file_name);
             Resource resource = new UrlResource(file_path.toUri());
 
             // проверка существования и доступности файла для чтения.

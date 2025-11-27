@@ -40,4 +40,7 @@ public class UserEntity {
     @Size(max = 100)
     @Column(name = "patronymic", length = 100)
     private String patronymic;
+
+    @Column(name = "avatar_path", length = Integer.MAX_VALUE)
+    private String avatar_path;
 }
