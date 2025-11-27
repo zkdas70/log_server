@@ -1,6 +1,6 @@
 package com.zkdas.log_server.web.service;
 
-import com.zkdas.log_server.database.entity.permission.PermissionType;
+import com.zkdas.log_server.database.entity.PermissionType;
 import jakarta.persistence.NoResultException;
 import lombok.NonNull;
 import org.springframework.stereotype.Service;

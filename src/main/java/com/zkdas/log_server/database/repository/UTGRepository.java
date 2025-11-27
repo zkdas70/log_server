@@ -1,7 +1,7 @@
 package com.zkdas.log_server.database.repository;
 
 import com.zkdas.log_server.database.entity.GroupEntity;
-import com.zkdas.log_server.database.entity.permission.PermissionType;
+import com.zkdas.log_server.database.entity.PermissionType;
 import com.zkdas.log_server.database.entity.user.UserEntity;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;

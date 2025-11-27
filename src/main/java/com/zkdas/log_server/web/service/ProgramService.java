@@ -1,7 +1,7 @@
 package com.zkdas.log_server.web.service;
 
 import com.zkdas.log_server.database.entity.ProgramEntity;
-import com.zkdas.log_server.database.entity.permission.PermissionType;
+import com.zkdas.log_server.database.entity.PermissionType;
 import com.zkdas.log_server.database.repository.ProgramRepository;
 import com.zkdas.log_server.database.repository.UTGRepository;
 import org.springframework.stereotype.Service;

@@ -1,5 +1,6 @@
-package com.zkdas.log_server.database.entity.permission;
+package com.zkdas.log_server.database.utils;
 
+import com.zkdas.log_server.database.entity.PermissionType;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
