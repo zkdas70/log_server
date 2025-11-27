@@ -46,6 +46,7 @@ class PagedTable {
     // Изменить лимит отображения
     set_limit(new_limit) {
         this._limit = parseInt(new_limit, 10);
+        this._fetch_and_render();
     }
 
     // --- Private Logic ---
