@@ -62,7 +62,6 @@ class GroupController {
                                       @Min(0) @RequestParam(required = false, defaultValue = "0") long offset) {
 
         model.addAttribute("group", this._GROUP_SERVICE.get_by_id(group_id));
-        model.addAttribute("programs", this._GROUP_SERVICE.get_all_group_programs(group_id, limit, offset));
         model.addAttribute("is_group_admin", this._ROLE_CHECKING_SERVICE.is_has_permission(group_id, user.user_entity().id(), PermissionType.ADMIN));
 
         return "group_programs";

@@ -14,6 +14,8 @@ import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+import static com.zkdas.log_server.database.utils.MaskTransformer.convert_to_SQL_mask;
+
 /**
  * Сервис для управления группами доступа программ.
  * <p>
@@ -57,6 +59,12 @@ public class GroupService {
 
     public List<ProgramsViewDto> get_all_group_programs(long group_id, int limit, long offset) {
         return this._GROUP_REPOSITORY.get_all_group_programs(group_id, limit, offset);
+    }
+
+    public List<ProgramsViewDto> find_by_name_mask_group_programs(long group_id, String mask, int limit, long offset) {
+        return this._GROUP_REPOSITORY.find_by_name_mask_group_programs(group_id,
+                                                                       convert_to_SQL_mask(mask),
+                                                                       limit, offset);
     }
 
     public GroupEntity get_by_id(Long group_id) throws NoSuchElementException {

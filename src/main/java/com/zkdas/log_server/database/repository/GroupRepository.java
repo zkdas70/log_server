@@ -72,10 +72,10 @@ public interface GroupRepository extends JpaRepository<GroupEntity, Long> {
     void remove_user_from_group(@Param("group_id") long group_id, @Param("user_id") long user_id);
 
     @Query(value = """
-                   SELECT * FROM programs_view pv
+                   SELECT pv.* FROM programs_view pv
                     LEFT JOIN programs_to_groups ptg ON pv.id = ptg.program_id
                     WHERE
-                        pv.id = :group_id
+                        ptg.group_id = :group_id
                     ORDER BY
                         pv.id
                     LIMIT
@@ -84,4 +84,19 @@ public interface GroupRepository extends JpaRepository<GroupEntity, Long> {
                         :offset;
                    """, nativeQuery = true)
     List<ProgramsViewDto> get_all_group_programs(long group_id, int limit, long offset);
+
+
+    @Query(value = """
+                   SELECT pv.* FROM programs_view pv
+                    LEFT JOIN programs_to_groups ptg ON pv.id = ptg.program_id
+                    WHERE
+                        ptg.group_id = :group_id AND pv.program_name LIKE :mask
+                    ORDER BY
+                        pv.id
+                    LIMIT
+                        :limit
+                    OFFSET
+                        :offset;
+                   """, nativeQuery = true)
+    List<ProgramsViewDto> find_by_name_mask_group_programs(long group_id, String mask, int limit, long offset);
 }
