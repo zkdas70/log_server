@@ -31,7 +31,7 @@ class UserController {
     public String edit_user_form(Model model, @AuthenticationPrincipal CustomUserDetails user) {
         model.addAttribute("user_edit_form",
                            to_dto(this._USER_REPOSITORY.find_by_id(user.user_entity().id()).orElseThrow()));
-        return "edit_form";
+        return "forms/edit_form";
     }
 
     @PostMapping("/edit")
