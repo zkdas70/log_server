@@ -47,7 +47,7 @@ class UserController {
 
                 model.addAttribute("user_edit_form", form);
                 model.addAttribute("username_error", "Такой логин уже занят");
-                return "edit_form";
+                return "forms/edit_form";
             } catch (NoSuchElementException ignored) {
 
             }
@@ -55,7 +55,7 @@ class UserController {
 
         if (result.hasErrors()) {
             model.addAttribute("user_edit_form", form);
-            return "edit_form";
+            return "forms/edit_form";
         }
 
         var entity = update_entity(form, this._USER_REPOSITORY.find_by_id(user.user_entity().id()).orElseThrow());

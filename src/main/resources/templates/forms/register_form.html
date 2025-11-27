@@ -6,7 +6,7 @@
         <div class="card shadow-lg p-4 rounded-4" style="max-width: 450px; width: 100%;">
             <h3 class="text-center mb-4">Регистрация</h3>
 
-            <form th:action="@{/register}" th:object="${registrationForm}" method="post">
+            <form th:action="@{/register}" th:object="${registration_form}" method="post">
                 <!-- CSRF токен -->
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
 
@@ -16,7 +16,7 @@
                     <input type="text" th:field="*{username}" class="form-control" placeholder="Введите логин"/>
                     <div class="text-danger small" th:if="${#fields.hasErrors('username')}"
                          th:errors="*{username}"></div>
-                    <div class="text-danger small" th:if="${usernameError}" th:text="${usernameError}"></div>
+                    <div class="text-danger small" th:if="${username_error}" th:text="${username_error}"></div>
                 </div>
 
                 <!-- Пароль -->
@@ -32,7 +32,7 @@
                     <label class="form-label">Повторите пароль</label>
                     <input type="password" th:field="*{confirm_password}" class="form-control"
                            placeholder="Повторите пароль"/>
-                    <div class="text-danger small" th:if="${passwordError}" th:text="${passwordError}"></div>
+                    <div class="text-danger small" th:if="${password_error}" th:text="${password_error}"></div>
                 </div>
 
                 <!-- Кнопки -->

@@ -10,7 +10,7 @@
                 Вы успешно вышли из системы.
             </div>
 
-            <form th:action="@{/login}" method="post" th:object="${loginForm}">
+            <form th:action="@{/login}" method="post" th:object="${login_form}">
                 <!-- CSRF токен -->
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
 

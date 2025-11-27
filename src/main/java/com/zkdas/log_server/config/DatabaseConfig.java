@@ -45,7 +45,7 @@ public class DatabaseConfig {
         config.setPassword(password);
 
         // Настройка параметров пула
-        config.setMaximumPoolSize(10); // размер пула
+        config.setMaximumPoolSize(20); // размер пула
         config.setMinimumIdle(2); // минимальное количество "спящих" соединений
         config.setIdleTimeout(30000); // время ожидания перед закрытием неиспользуемого соединения
         config.setMaxLifetime(1800000); // максимальное "время жизни" соединения (мс)

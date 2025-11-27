@@ -47,8 +47,8 @@ public class RegistrationController {
      */
     @GetMapping("/register")
     public String registration_form(Model model) {
-        model.addAttribute("registrationForm", new RegistrationForm());
-        return "register";
+        model.addAttribute("registration_form", new RegistrationForm());
+        return "forms/register_form";
     }
 
     /**
@@ -65,22 +65,22 @@ public class RegistrationController {
      * @throws RuntimeException если не удалось выполнить автоматический вход
      */
     @PostMapping("/register")
-    public String register_user(@Valid @ModelAttribute RegistrationForm form,
+    public String register_user(@Valid @ModelAttribute("registration_form") RegistrationForm form,
                                 BindingResult result,
                                 Model model,
                                 HttpServletRequest request) {
         if (!form.password().equals(form.confirm_password())) {
-            model.addAttribute("passwordError", "Пароли не совпадают");
-            return "register";
+            model.addAttribute("password_error", "Пароли не совпадают");
+            return "forms/register_form";
         }
 
         if (this._USER_REPOSITORY.find_by_username(form.username()).isPresent()) {
-            model.addAttribute("usernameError", "Такой логин уже занят");
-            return "register";
+            model.addAttribute("username_error", "Такой логин уже занят");
+            return "forms/register_form";
         }
 
         if (result.hasErrors()) {
-            return "register";
+            return "forms/register_form";
         }
 
 

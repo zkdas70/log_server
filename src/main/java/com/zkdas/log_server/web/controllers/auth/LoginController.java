@@ -17,7 +17,7 @@ public class LoginController {
      */
     @GetMapping("/login")
     public String login_form(Model model) {
-        model.addAttribute("loginForm", new LoginForm());
-        return "login";
+        model.addAttribute("login_form", new LoginForm());
+        return "forms/login_form";
     }
 }

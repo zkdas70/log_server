@@ -31,7 +31,7 @@ public class ProgramPageManageController {
     @GetMapping("/create")
     public String registration_form(Model model) {
         model.addAttribute("program_form", new AddProgramForm());
-        return "create_program";
+        return "forms/create_program_form";
     }
 
     @PostMapping("/create")
