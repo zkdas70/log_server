@@ -20,7 +20,11 @@
                 <!-- Комментарий: поле выбора файла с bootstrap-стилями -->
                 <div>
                     <label class="form-label">Выберите файл</label>
-                    <input type="file" name="avatar_file" class="form-control" required>
+                    <input type="file"
+                           name="avatar_file"
+                           class="form-control"
+                           accept=".png, .jpg, .jpeg .webp, .svg"
+                           required>
                 </div>
 
                 <!-- Комментарий: csrf-токен Spring Security -->

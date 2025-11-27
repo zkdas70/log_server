@@ -19,21 +19,36 @@ import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 
 // захотел сделать через рест контролер
+
+/**
+ * Контроллер для загрузки и выдачи аватаров.
+ * <p>
+ * Реализует REST API:
+ * <ul>
+ *     <li>Загрузка аватара</li>
+ *     <li>Удаление предыдущего аватара</li>
+ *     <li>Выдача аватара по имени файла</li>
+ * </ul>
+ */
 @Slf4j
 @RestController
 @RequestMapping("/api/avatar")
 public class AvatarController {
-    // Константа для имени корневого каталога.
+    /**
+     * Имя каталога, в котором хранятся аватары.
+     */
     private static final String AVATAR_DIRECTORY_NAME = "avatars";
 
-    // Поле для хранения пути к корневому каталогу.
-    // В данном примере используется домашняя директория пользователя.
-    // В продакшен-среде следует использовать абсолютный путь,
-    // который указан в application.properties.
+    /**
+     * Допустимые расширения файлов изображений.
+     */
+    private static final Set<String> _ALLOWED_IMAGE_EXTENSIONS = Set.of("png", "jpg", "jpeg", "webp", "svg");
+    /**
+     * Локальный путь до каталога хранения файлов.
+     */
     private final Path _ROOT_LOCATION = Paths.get(System.getProperty("user.home"), AVATAR_DIRECTORY_NAME);
 
     private final CustomUserDetailsService _USER_DETAILS_SERVICE;
@@ -43,23 +58,50 @@ public class AvatarController {
     }
 
     /**
-     * Комментарий: Инициализация корневого каталога для хранения.
+     * Инициализация каталога, если он отсутствует.
      */
     @PostConstruct
     public void init() {
         try {
-            // Комментарий: Создаются все необходимые каталоги, если они не существуют.
+            // Создание каталога, если он не существуют.
             Files.createDirectories(this._ROOT_LOCATION);
         } catch (IOException e) {
-            // Комментарий: Выбрасывается исключение, если не удалось инициализировать хранилище.
             throw new RuntimeException("Не удалось инициализировать каталог для аватаров!", e);
         }
     }
 
     /**
-     * Комментарий: Обработчик для загрузки файла аватара.
-     * @param avatar_file загружаемый файл
-     * @return статус операции и ссылка на сохраненный файл
+     * Определяет расширение файла и проверяет его допустимость.
+     *
+     * @param avatar_file входной файл
+     * @return корректное расширение без точки
+     */
+    private static String _get_file_extension(MultipartFile avatar_file) throws IllegalArgumentException {
+        String original_file_name = avatar_file.getOriginalFilename();
+        String file_extension = "";
+
+        int dot_index = Objects.requireNonNull(original_file_name).lastIndexOf('.');
+        if (dot_index > 0) {
+            file_extension = original_file_name.substring(dot_index);
+
+            if (_ALLOWED_IMAGE_EXTENSIONS.contains(file_extension)) {
+                return file_extension;
+            }
+        }
+
+        throw new IllegalArgumentException(
+                "Неподдерживаемый формат файла: '" + file_extension +
+                        "'. Разрешены только: " + _ALLOWED_IMAGE_EXTENSIONS
+        );
+
+    }
+
+    /**
+     * Загружает новый аватар для текущего пользователя.
+     *
+     * @param user        аутентифицированный пользователь
+     * @param avatar_file файл аватара
+     * @return перенаправление на страницу профиля
      */
     @PostMapping
     public ResponseEntity<Resource> upload_avatar(@AuthenticationPrincipal CustomUserDetails user,
@@ -78,14 +120,7 @@ public class AvatarController {
                 Files.deleteIfExists(old_file_path); // ошибка удаления выкенит из try
             }
 
-            //Извлечение оригинального имени файла для определения расширения.
-            String original_file_name = avatar_file.getOriginalFilename();
-            String file_extension = "";
-
-            int dot_index = Objects.requireNonNull(original_file_name).lastIndexOf('.');
-            if (dot_index > 0) {
-                file_extension = original_file_name.substring(dot_index);
-            }
+            String file_extension = _get_file_extension(avatar_file);
 
             // новое уникальное имя файла с расширением.
             String unique_file_name = UUID.randomUUID() + file_extension;
@@ -110,9 +145,10 @@ public class AvatarController {
     }
 
     /**
-     * Комментарий: Обработчик для отдачи файла по его имени.
-     * @param file_name имя файла, запрошенное в URL
-     * @return HTTP-ответ с файлом или ошибкой 404
+     * Возвращает аватар по имени файла.
+     *
+     * @param file_name имя файла
+     * @return HTTP-ответ с ресурсом или 404
      */
     @GetMapping("/{file_name}")
     public ResponseEntity<Resource> get_avatar(@PathVariable("file_name") String file_name) {
