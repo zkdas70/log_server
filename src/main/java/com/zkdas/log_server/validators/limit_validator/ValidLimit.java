@@ -1,4 +1,4 @@
-package com.zkdas.log_server.validators.limit_validator.limit_validator;
+package com.zkdas.log_server.validators.limit_validator;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;

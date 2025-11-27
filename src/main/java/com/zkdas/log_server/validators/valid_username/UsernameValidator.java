@@ -1,4 +1,4 @@
-package com.zkdas.log_server.validators.limit_validator.valid_username;
+package com.zkdas.log_server.validators.valid_username;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;

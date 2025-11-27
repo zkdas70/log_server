@@ -1,15 +1,15 @@
-package com.zkdas.log_server.validators.limit_validator.name_validator;
+package com.zkdas.log_server.validators.valid_username;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
 import java.lang.annotation.*;
 
 @Documented
-@Constraint(validatedBy = NameValidator.class)
+@Constraint(validatedBy = UsernameValidator.class)
 @Target({ElementType.FIELD})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface ValidName {
-    String message() default "Имя должно содержать только буквы одного алфавита";
+public @interface ValidUsername {
+    String message() default "Ник должен содержать только английские буквы и цифры";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
 }

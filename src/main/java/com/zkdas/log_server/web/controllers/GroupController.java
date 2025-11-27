@@ -2,7 +2,7 @@ package com.zkdas.log_server.web.controllers;
 
 import com.zkdas.log_server.database.entity.permission.PermissionType;
 import com.zkdas.log_server.database.entity.user.CustomUserDetails;
-import com.zkdas.log_server.validators.limit_validator.limit_validator.ValidLimit;
+import com.zkdas.log_server.validators.limit_validator.ValidLimit;
 import com.zkdas.log_server.web.exception.ResourceNotFoundException;
 import com.zkdas.log_server.web.service.CustomUserDetailsService;
 import com.zkdas.log_server.web.service.GroupService;

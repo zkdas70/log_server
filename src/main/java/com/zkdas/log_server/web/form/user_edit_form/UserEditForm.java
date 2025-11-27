@@ -1,7 +1,7 @@
 package com.zkdas.log_server.web.form.user_edit_form;
 
-import com.zkdas.log_server.validators.limit_validator.name_validator.ValidName;
-import com.zkdas.log_server.validators.limit_validator.valid_username.ValidUsername;
+import com.zkdas.log_server.validators.name_validator.ValidName;
+import com.zkdas.log_server.validators.valid_username.ValidUsername;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
