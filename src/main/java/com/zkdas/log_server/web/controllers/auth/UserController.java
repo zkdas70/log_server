@@ -40,11 +40,17 @@ class UserController {
         this._USER_DETAILS_SERVICE = userDetailsService;
     }
 
+    @GetMapping("/profile")
+    public String profile(Model model, @AuthenticationPrincipal CustomUserDetails user) {
+        model.addAttribute("user_entity", user.user_entity());
+
+        return "profile";
+    }
+
     @GetMapping("/edit")
     public String edit_user_form(Model model, @AuthenticationPrincipal CustomUserDetails user) {
         model.addAttribute("user_edit_form",
-                           UserEditFormMapper.to_dto(
-                                   this._USER_REPOSITORY.find_by_id(user.user_entity().id()).orElseThrow()));
+                           UserEditFormMapper.to_dto(user.user_entity()));
         return "forms/edit_form";
     }
 
@@ -114,6 +120,6 @@ class UserController {
             return "forms/change_password_form";
         }
 
-        return "forms/change_password_form";
+        return "redirect:/user/profile";
     }
 }

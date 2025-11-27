@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru" layout:decorate="~{layouts/layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<div class="col" layout:fragment="content">
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+
+                <!-- карточка профиля -->
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+
+                        <!--  блок аватара -->
+                        <div class="mb-3">
+                            <img alt="avatar"
+                                 class="rounded-circle"
+                                 src="/api/avatar/current"
+                                 style="width: 140px; height: 140px; object-fit: cover;">
+                        </div>
+
+                        <!-- блок ФИО и никнейма -->
+                        <h4 class="mb-1"
+                            th:text="${user_entity.first_name()} + ' ' + ${user_entity.last_name()} + ' ' + ${user_entity.patronymic()}"></h4>
+                        <p class="text-muted mb-3" th:text="${user_entity.nickname()}"></p>
+
+                        <!-- кнопки управления -->
+                        <div class="d-grid gap-2">
+                            <a class="btn btn-primary" href="/user/avatar"> Сменить аватар </a>
+
+                            <a class="btn btn-outline-primary" href="/user/edit"> Изменить информацию о себе </a>
+
+                            <a class="btn btn-outline-secondary" href="/user/change-password"> Сменить пароль </a>
+
+                            <form class="d-inline m-0" method="post" th:action="@{/logout}">
+                                <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+                                <button class="btn btn-danger" type="submit">
+                                    Выйти
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</div>
+</html>
