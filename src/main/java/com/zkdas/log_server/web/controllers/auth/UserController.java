@@ -120,4 +120,9 @@ class UserController {
 
         return "redirect:/user/profile";
     }
+
+    @GetMapping("/load-avatar")
+    public String load_avatar(Model model, @AuthenticationPrincipal CustomUserDetails user) {
+        return "forms/load_avatar_form";
+    }
 }

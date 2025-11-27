@@ -14,7 +14,7 @@
                         <div class="mb-4">
                             <img alt="avatar"
                                  class="rounded-circle border"
-                                 src="/api/avatar/current"
+                                 th:src="@{/api/avatar/{path}(path=${user_entity.avatar_path()})}"
                                  style="width: 150px; height: 150px; object-fit: cover;">
                         </div>
 
@@ -35,7 +35,7 @@
                         <!-- кнопки управления -->
                         <div class="d-grid gap-3">
 
-                            <a class="btn btn-primary btn-lg rounded-pill shadow-sm" href="/user/avatar">
+                            <a class="btn btn-primary btn-lg rounded-pill shadow-sm" href="/user/load-avatar">
                                 Сменить аватар
                             </a>
 

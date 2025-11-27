@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.w3.org/1999/xhtml" layout:decorate="~{layouts/layout}" lang="ru">
+<div class="col" layout:fragment="content">
+    <!-- Комментарий: форма загрузки файла с поддержкой CSRF -->
+    <form id="avatar_upload_form"
+          th:action="@{/api/avatar}"
+          method="post"
+          enctype="multipart/form-data"
+          target="upload_target">
+
+        <!-- Комментарий: поле для выбора файла -->
+        <input type="file" name="avatar_file" required>
+
+        <!-- Комментарий: csrf-токен Spring Security -->
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+        <button type="submit">Загрузить</button>
+    </form>
+</div>
+</html>

@@ -22,14 +22,15 @@ import java.nio.file.Paths;
 import java.util.Objects;
 import java.util.UUID;
 
+// захотел сделать через рест контролер
 @Slf4j
 @RestController
 @RequestMapping("/api/avatar")
 public class AvatarController {
-    // Комментарий: Константа для имени корневого каталога.
+    // Константа для имени корневого каталога.
     private static final String AVATAR_DIRECTORY_NAME = "avatars";
 
-    // Комментарий: Приватное поле для хранения пути к корневому каталогу.
+    // Поле для хранения пути к корневому каталогу.
     // В данном примере используется домашняя директория пользователя.
     // В продакшен-среде следует использовать абсолютный путь,
     // который указан в application.properties.
@@ -70,6 +71,13 @@ public class AvatarController {
         }
 
         try {
+            // удаление старого файла
+            var old_avatar_path = user.user_entity().avatar_path();
+            if (old_avatar_path != null) {
+                Path old_file_path = Paths.get(old_avatar_path);
+                Files.deleteIfExists(old_file_path); // ошибка удаления выкенит из try
+            }
+
             //Извлечение оригинального имени файла для определения расширения.
             String original_file_name = avatar_file.getOriginalFilename();
             String file_extension = "";
@@ -84,11 +92,15 @@ public class AvatarController {
             Path destination_file_path = this._ROOT_LOCATION.resolve(unique_file_name);
 
             // при ошибке репозитория не дойдет до работы с файловой системой
-            this._USER_DETAILS_SERVICE.set_user_avatar_path(user.user_entity().id(), destination_file_path.toString());
+            this._USER_DETAILS_SERVICE.set_user_avatar_path(user.user_entity().id(), unique_file_name);
 
             avatar_file.transferTo(destination_file_path);
 
-            return ResponseEntity.status(HttpStatus.OK).build();
+            // редирект на нужный URL на профиль
+            return ResponseEntity
+                    .status(HttpStatus.FOUND)
+                    .header(HttpHeaders.LOCATION, "/user/profile")
+                    .build();
 
         } catch (Exception e) {
             // Комментарий: Обрабатываются ошибки ввода/вывода.
