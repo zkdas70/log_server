@@ -26,9 +26,8 @@ public interface LogRepository extends JpaRepository<LogEntity, Long> {
      * @return список логов в порядке от новых к старым
      */
     @Query(value = """
-            SELECT logs.* FROM program_logs
-                JOIN logs ON program_logs.log_id = logs.id
-            WHERE program_logs.program_id = :program_id
+            SELECT logs.* FROM logs
+            WHERE program_id = :program_id
             ORDER BY logs.timestamp DESC
             OFFSET :offset
             LIMIT :limit
@@ -38,4 +37,27 @@ public interface LogRepository extends JpaRepository<LogEntity, Long> {
             @Param("offset") long offset,
             @Param("limit") long limit
     );
+
+    @Query(value = """
+            SELECT
+                logger_name,
+                COUNT(id) AS error_count
+            FROM
+                logs
+            WHERE
+                program_id = :program_id
+                AND
+                timestamp >= CURRENT_DATE - INTERVAL '1 HOUR' * :interval_hovers
+                AND
+                level IN ('ERROR', 'CRITICAL')
+            GROUP BY
+                logger_name
+            HAVING
+                COUNT(id) > :min_error_count
+            ORDER BY
+                error_count DESC
+            LIMIT :limit
+            OFFSET :offset;
+            """, nativeQuery = true)
+    List<LogEntity> find_error_loggers(long program_id, int min_error_count,  int interval_hovers, long offset, long limit);
 }
