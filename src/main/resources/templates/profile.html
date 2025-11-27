@@ -2,41 +2,58 @@
 <html lang="ru" layout:decorate="~{layouts/layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
 <div class="col" layout:fragment="content">
 
-    <div class="container mt-4">
+    <div class="container py-5">
         <div class="row justify-content-center">
-            <div class="col-lg-6">
+            <div class="col-lg-5">
 
                 <!-- карточка профиля -->
-                <div class="card shadow-sm">
-                    <div class="card-body text-center">
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-body text-center p-4">
 
-                        <!--  блок аватара -->
-                        <div class="mb-3">
+                        <!-- блок аватара -->
+                        <div class="mb-4">
                             <img alt="avatar"
-                                 class="rounded-circle"
+                                 class="rounded-circle border"
                                  src="/api/avatar/current"
-                                 style="width: 140px; height: 140px; object-fit: cover;">
+                                 style="width: 150px; height: 150px; object-fit: cover;">
                         </div>
 
-                        <!-- блок ФИО и никнейма -->
-                        <h4 class="mb-1"
-                            th:text="${user_entity.first_name()} + ' ' + ${user_entity.last_name()} + ' ' + ${user_entity.patronymic()}"></h4>
-                        <p class="text-muted mb-3" th:text="${user_entity.nickname()}"></p>
+                        <!-- блок никнейма -->
+                        <h4 class="fw-bold mb-1"
+                            th:text="${user_entity.nickname() != null ? user_entity.nickname() : 'Без никнейма'}">
+                        </h4>
+
+                        <!-- блок ФИО -->
+                        <p class="text-muted mb-4"
+                           th:text="${
+                                (user_entity.first_name() != null ? user_entity.first_name() + ' ' : '') +
+                                (user_entity.patronymic() != null ? user_entity.patronymic() + ' ' : '') +
+                                (user_entity.last_name() != null ? user_entity.last_name() : '')
+                           }">
+                        </p>
 
                         <!-- кнопки управления -->
-                        <div class="d-grid gap-2">
-                            <a class="btn btn-primary" href="/user/avatar"> Сменить аватар </a>
+                        <div class="d-grid gap-3">
 
-                            <a class="btn btn-outline-primary" href="/user/edit"> Изменить информацию о себе </a>
+                            <a class="btn btn-primary btn-lg rounded-pill shadow-sm" href="/user/avatar">
+                                Сменить аватар
+                            </a>
 
-                            <a class="btn btn-outline-secondary" href="/user/change-password"> Сменить пароль </a>
+                            <a class="btn btn-outline-primary btn-lg rounded-pill" href="/user/edit">
+                                Изменить информацию о себе
+                            </a>
 
-                            <form class="d-inline m-0" method="post" th:action="@{/logout}">
+                            <a class="btn btn-outline-secondary btn-lg rounded-pill" href="/user/change-password">
+                                Сменить пароль
+                            </a>
+
+                            <form class="m-0 w-100" method="post" th:action="@{/logout}">
                                 <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
-                                <button class="btn btn-danger" type="submit">
+                                <button class="w-100 btn btn-danger btn-lg rounded-pill" type="submit">
                                     Выйти
                                 </button>
                             </form>
+
                         </div>
 
                     </div>
