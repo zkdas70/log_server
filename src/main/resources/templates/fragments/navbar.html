@@ -24,6 +24,14 @@
                         <li class="nav-item">
                             <a class="nav-link" href="user/profile"><span sec:authentication="name"></span></a>
                         </li>
+                        <li class="nav-item d-flex align-items-center me-3">
+                            <a th:href="@{/user/profile}" class="d-flex align-items-center">
+                                <img th:src="@{${current_avatar}}"
+                                     alt="avatar"
+                                     class="rounded-circle border"
+                                     style="width: 32px; height: 32px; object-fit: cover;">
+                            </a>
+                        </li>
                         <li class="nav-item d-flex align-items-center">
                             <form th:action="@{/logout}" method="post" class="d-inline m-0">
                                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>

@@ -14,7 +14,7 @@
                         <div class="mb-4">
                             <img alt="avatar"
                                  class="rounded-circle border"
-                                 th:src="@{/api/avatar/{path}(path=${user_entity.avatar_path()})}"
+                                 th:src="@{${current_avatar}}"
                                  style="width: 150px; height: 150px; object-fit: cover;">
                         </div>
 

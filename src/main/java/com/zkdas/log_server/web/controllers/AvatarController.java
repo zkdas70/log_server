@@ -45,7 +45,7 @@ public class AvatarController {
     /**
      * Допустимые расширения файлов изображений.
      */
-    private static final Set<String> _ALLOWED_IMAGE_EXTENSIONS = Set.of("png", "jpg", "jpeg", "webp", "svg");
+    private static final Set<String> _ALLOWED_IMAGE_EXTENSIONS = Set.of(".png", ".jpg", ".jpeg", ".webp", ".svg");
     /**
      * Локальный путь до каталога хранения файлов.
      */
@@ -116,7 +116,7 @@ public class AvatarController {
             // удаление старого файла
             var old_avatar_path = user.user_entity().avatar_path();
             if (old_avatar_path != null) {
-                Path old_file_path = Paths.get(old_avatar_path);
+                Path old_file_path = this._ROOT_LOCATION.resolve(old_avatar_path);
                 Files.deleteIfExists(old_file_path); // ошибка удаления выкенит из try
             }
 
@@ -127,7 +127,7 @@ public class AvatarController {
             Path destination_file_path = this._ROOT_LOCATION.resolve(unique_file_name);
 
             // при ошибке репозитория не дойдет до работы с файловой системой
-            this._USER_DETAILS_SERVICE.set_user_avatar_path(user.user_entity().id(), unique_file_name);
+            this._USER_DETAILS_SERVICE.set_user_avatar_path(user, unique_file_name);
 
             avatar_file.transferTo(destination_file_path);
 

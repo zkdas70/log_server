@@ -145,8 +145,10 @@ public class CustomUserDetailsService implements UserDetailsService {
         this._USER_REPOSITORY.save(user_entity);
     }
 
-    public void set_user_avatar_path(long user_id, String avatar_path) {
-        this._USER_REPOSITORY.set_avatar_path(user_id, avatar_path);
+    public void set_user_avatar_path(CustomUserDetails user, String avatar_path) {
+        this._USER_REPOSITORY.set_avatar_path(user.user_entity().id(), avatar_path);
+
+        user.user_entity().avatar_path(avatar_path);
     }
 
     /**
