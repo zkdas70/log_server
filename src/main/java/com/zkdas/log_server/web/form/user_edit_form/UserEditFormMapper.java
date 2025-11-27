@@ -1,8 +1,6 @@
 package com.zkdas.log_server.web.form.user_edit_form;
 
-import com.zkdas.log_server.database.entity.ProgramsView;
-import com.zkdas.log_server.database.entity.user.UnSafeUser;
-import com.zkdas.log_server.web.dto.program_dto.ProgramsViewDto;
+import com.zkdas.log_server.database.entity.user.UserEntity;
 
 import java.util.Objects;
 
@@ -12,7 +10,7 @@ public final class UserEditFormMapper {
     private UserEditFormMapper() {}
 
     // преобразование сущности в неизменяемый DTO
-    public static UserEditForm to_dto(UnSafeUser entity) {
+    public static UserEditForm to_dto(UserEntity entity) {
         return new UserEditForm(
                 entity.nickname(),
                 entity.first_name(),
@@ -21,7 +19,7 @@ public final class UserEditFormMapper {
         );
     }
 
-    public static UnSafeUser update_entity(UserEditForm dto, UnSafeUser entity) {
+    public static UserEntity update_entity(UserEditForm dto, UserEntity entity) {
         entity.nickname(dto.username());
         entity.first_name(Objects.equals(dto.firstname(), "") ? dto.firstname() : null);
         entity.last_name(Objects.equals(dto.lastname(), "") ? dto.lastname() : null);

@@ -1,9 +1,9 @@
 package com.zkdas.log_server.database.repository;
 
-import com.zkdas.log_server.database.entity.Group;
-import com.zkdas.log_server.database.entity.ProgramsView;
+import com.zkdas.log_server.database.entity.GroupEntity;
+import com.zkdas.log_server.database.entity.ProgramsViewDto;
 import com.zkdas.log_server.database.entity.UserGroupAccessDto;
-import com.zkdas.log_server.database.entity.user.UnSafeUser;
+import com.zkdas.log_server.database.entity.user.UserEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -18,7 +18,7 @@ import java.util.Optional;
  * Использует {@link JpaRepository} для стандартных CRUD-операций
  * и кастомный метод для получения групп пользователя с постраничной выборкой.
  */
-public interface GroupRepository extends JpaRepository<Group, Long> {
+public interface GroupRepository extends JpaRepository<GroupEntity, Long> {
     /**
      * Возвращает список групп, в которых состоит указанный пользователь.
      * <p>
@@ -60,10 +60,10 @@ public interface GroupRepository extends JpaRepository<Group, Long> {
             OFFSET
                 :offset;
             """, nativeQuery = true)
-    List<UnSafeUser> find_group_users(@Param("group_id") long group_id, @Param("limit") int limit, @Param("offset") long offset);
+    List<UserEntity> find_group_users(@Param("group_id") long group_id, @Param("limit") int limit, @Param("offset") long offset);
 
     @Query(value = "SELECT * FROM groups WHERE id = :group_id", nativeQuery = true)
-    Optional<Group> get_by_id(@Param("group_id") long group_id);
+    Optional<GroupEntity> get_by_id(@Param("group_id") long group_id);
 
     @Modifying
     @Query(value = """
@@ -83,5 +83,5 @@ public interface GroupRepository extends JpaRepository<Group, Long> {
                     OFFSET
                         :offset;
                    """, nativeQuery = true)
-    List<ProgramsView> get_all_group_programs(long group_id, int limit, long offset);
+    List<ProgramsViewDto> get_all_group_programs(long group_id, int limit, long offset);
 }

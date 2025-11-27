@@ -1,6 +1,6 @@
 package com.zkdas.log_server.database.repository;
 
-import com.zkdas.log_server.database.entity.Log;
+import com.zkdas.log_server.database.entity.LogEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -15,7 +15,7 @@ import java.util.List;
  * {@link #find_logs_by_program_id(int, long, long)} для получения логов по id программы.
  */
 @Repository
-public interface LogRepository extends JpaRepository<Log, Long> {
+public interface LogRepository extends JpaRepository<LogEntity, Long> {
 
     /**
      * Возвращает список логов, связанных с указанной программой.
@@ -33,7 +33,7 @@ public interface LogRepository extends JpaRepository<Log, Long> {
             OFFSET :offset
             LIMIT :limit
             """, nativeQuery = true)
-    List<Log> find_logs_by_program_id(
+    List<LogEntity> find_logs_by_program_id(
             @Param("program_id") int program_id,
             @Param("offset") long offset,
             @Param("limit") long limit

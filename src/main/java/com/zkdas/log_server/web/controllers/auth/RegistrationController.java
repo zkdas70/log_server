@@ -1,14 +1,12 @@
 package com.zkdas.log_server.web.controllers.auth;
 
 import com.zkdas.log_server.database.entity.user.RawUserDtoMapper;
-import com.zkdas.log_server.database.entity.user.UnSafeUser;
 import com.zkdas.log_server.web.form.RegistrationForm;
 import com.zkdas.log_server.database.repository.UserRepository;
 import com.zkdas.log_server.web.service.CustomUserDetailsService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;

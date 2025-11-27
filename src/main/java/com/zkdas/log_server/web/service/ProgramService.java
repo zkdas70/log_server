@@ -1,6 +1,6 @@
 package com.zkdas.log_server.web.service;
 
-import com.zkdas.log_server.database.entity.Program;
+import com.zkdas.log_server.database.entity.ProgramEntity;
 import com.zkdas.log_server.database.entity.permission.PermissionType;
 import com.zkdas.log_server.database.repository.ProgramRepository;
 import com.zkdas.log_server.database.repository.UTGRepository;
@@ -43,7 +43,7 @@ public class ProgramService {
      * @param program_entity сущность программы для сохранения
      */
     @Transactional
-    public void create_program(Program program_entity) {
+    public void create_program(ProgramEntity program_entity) {
         // TODO добавить валидацию от HSS
         this._PROGRAM_REPOSITORY.save(program_entity);
 

@@ -1,6 +1,6 @@
 package com.zkdas.log_server.database.repository;
 
-import com.zkdas.log_server.database.entity.user.UnSafeUser;
+import com.zkdas.log_server.database.entity.user.UserEntity;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface UserRepository extends JpaRepository<UnSafeUser, Long> {
+public interface UserRepository extends JpaRepository<UserEntity, Long> {
 
     /**
      * Находит пользователя в базе данных по username
@@ -23,13 +23,13 @@ public interface UserRepository extends JpaRepository<UnSafeUser, Long> {
             value = "SELECT * FROM users WHERE nickname = :username",
             nativeQuery = true
     )
-    Optional<UnSafeUser> find_by_username(@Param("username") String username);
+    Optional<UserEntity> find_by_username(@Param("username") String username);
 
     @Query(
             value = "SELECT * FROM users WHERE id = :id",
             nativeQuery = true
     )
-    Optional<UnSafeUser> find_by_id(@Param("id") long id);
+    Optional<UserEntity> find_by_id(@Param("id") long id);
 
     @Transactional
     @Modifying

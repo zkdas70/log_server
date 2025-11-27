@@ -11,7 +11,7 @@ import java.util.Map;
 
 @Entity
 @Table(name = "logs")
-public class Log {
+public class LogEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "logs_id_gen")
     @SequenceGenerator(name = "logs_id_gen", sequenceName = "logs_id_seq", allocationSize = 1)
@@ -125,7 +125,7 @@ public class Log {
         return level;
     }
 
-    public Log setLevel(String level) {
+    public LogEntity setLevel(String level) {
         this.level = level;
         return this;
     }

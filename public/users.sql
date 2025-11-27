@@ -1,4 +1,4 @@
-create table users
+create table public.users
 (
     id            serial
         primary key,
@@ -9,9 +9,10 @@ create table users
     first_name    varchar(100),
     last_name     varchar(100),
     patronymic    varchar(100),
-    password_hash text         not null
+    password_hash text         not null,
+    avatar_path   text
 );
 
-alter table users
+alter table public.users
     owner to postgres;
 

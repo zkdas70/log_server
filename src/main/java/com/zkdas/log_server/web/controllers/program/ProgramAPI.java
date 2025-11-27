@@ -1,10 +1,9 @@
 package com.zkdas.log_server.web.controllers.program;
 
+import com.zkdas.log_server.database.entity.ProgramsViewDto;
 import com.zkdas.log_server.database.entity.user.CustomUserDetails;
 import com.zkdas.log_server.database.repository.ProgramRepository;
 import com.zkdas.log_server.web.dto.LimitOffsetDTO;
-import com.zkdas.log_server.web.dto.program_dto.ProgramsViewDto;
-import com.zkdas.log_server.web.dto.program_dto.ProgramsViewMapper;
 import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -41,8 +40,7 @@ public class ProgramAPI {
                                               @Valid @RequestBody LimitOffsetDTO limit_offset) {
         return this._PROGRAM_REPOSITORY.find_all_available_user_programs(user.user_entity().id(),
                                                                          limit_offset.get_limit(),
-                                                                         limit_offset.get_offset()).stream().map(
-                ProgramsViewMapper::to_dto).toList();
+                                                                         limit_offset.get_offset());
     }
 
     @PostMapping("/find_programs/{program_name}")
@@ -63,7 +61,6 @@ public class ProgramAPI {
         return this._PROGRAM_REPOSITORY.find_by_name_mask_with_available_user(sql_mask,
                                                                               user.user_entity().id(),
                                                                               limit_offset.get_limit(),
-                                                                              limit_offset.get_offset()).stream().map(
-                ProgramsViewMapper::to_dto).toList();
+                                                                              limit_offset.get_offset());
     }
 }

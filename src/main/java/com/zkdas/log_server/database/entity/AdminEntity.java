@@ -1,6 +1,6 @@
 package com.zkdas.log_server.database.entity;
 
-import com.zkdas.log_server.database.entity.user.UnSafeUser;
+import com.zkdas.log_server.database.entity.user.UserEntity;
 import jakarta.persistence.*;
 import jakarta.persistence.Entity;
 import jakarta.validation.constraints.NotNull;
@@ -16,7 +16,7 @@ import java.time.OffsetDateTime;
 @Setter
 @Entity
 @Table(name = "admins")
-public class Admin {
+public class AdminEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
@@ -31,7 +31,7 @@ public class Admin {
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "user_id", nullable = false)
-    private UnSafeUser user;
+    private UserEntity user;
 
 
     @NotNull

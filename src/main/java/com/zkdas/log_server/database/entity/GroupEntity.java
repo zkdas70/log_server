@@ -14,7 +14,7 @@ import java.time.OffsetDateTime;
 @Setter
 @Entity
 @Table(name = "groups")
-public class Group {
+public class GroupEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)

@@ -1,7 +1,7 @@
 package com.zkdas.log_server.database.repository;
 
-import com.zkdas.log_server.database.entity.Program;
-import com.zkdas.log_server.database.entity.ProgramsView;
+import com.zkdas.log_server.database.entity.ProgramEntity;
+import com.zkdas.log_server.database.entity.ProgramsViewDto;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -13,12 +13,12 @@ import java.util.Optional;
 /**
  * Репозиторий для работы с программами.
  * <p>
- * Использует {@link JpaRepository} для стандартных операций CRUD над сущностью {@link Program}.
+ * Использует {@link JpaRepository} для стандартных операций CRUD над сущностью {@link ProgramEntity}.
  * Также содержит кастомные методы для выборки данных напрямую из таблицы {@code programs}
  * и представления {@code programs_view}.
  */
 @Repository
-public interface ProgramRepository extends JpaRepository<Program, Integer> {
+public interface ProgramRepository extends JpaRepository<ProgramEntity, Integer> {
 
     /**
      * Возвращает программу по её идентификатору.
@@ -32,7 +32,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
     @Query(value = """
             SELECT * FROM programs WHERE programs.id = :program_id
             """, nativeQuery = true)
-    Optional<Program> find_program_by_id(@Param("program_id") int program_id);
+    Optional<ProgramEntity> find_program_by_id(@Param("program_id") int program_id);
 
     /**
      * Возвращает список программ из представления созданных пользователем {@code programs_view}.
@@ -44,14 +44,14 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
      * @param user_id id пользователя
      * @param limit   максимальное количество возвращаемых записей
      * @param offset  смещение относительно начала списка
-     * @return список программ в виде {@link ProgramsView}
+     * @return список программ в виде {@link ProgramsViewDto}
      */
     @Query(value = """
             SELECT * FROM programs_view
             WHERE author_id = :user_id
             ORDER BY id LIMIT :limit OFFSET :offset;
             """, nativeQuery = true)
-    List<ProgramsView> find_all_user_programs(@Param("user_id") long user_id, @Param("limit") int limit, @Param("offset") int offset);
+    List<ProgramsViewDto> find_all_user_programs(@Param("user_id") long user_id, @Param("limit") int limit, @Param("offset") int offset);
 
 //    @Query(value = """
 //            SELECT * FROM programs_view
@@ -103,7 +103,7 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
             OFFSET
                 :offset;
             """, nativeQuery = true)
-    List<ProgramsView> find_all_available_user_programs(@Param("user_id") long user_id, @Param("limit") int limit, @Param("offset") int offset);
+    List<ProgramsViewDto> find_all_available_user_programs(@Param("user_id") long user_id, @Param("limit") int limit, @Param("offset") int offset);
 
     /**
      * Возвращает список программ по частичному совпадению имени.
@@ -137,8 +137,8 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
             OFFSET
                 :offset;
             """, nativeQuery = true)
-    List<ProgramsView> find_by_name_mask_with_available_user(@Param("name_part") String name_part, @Param("user_id") long user_id,
-                                                             @Param("limit") int limit, @Param("offset") int offset);
+    List<ProgramsViewDto> find_by_name_mask_with_available_user(@Param("name_part") String name_part, @Param("user_id") long user_id,
+                                                                @Param("limit") int limit, @Param("offset") int offset);
 
     @Query(value = """       
             SELECT
@@ -157,6 +157,6 @@ public interface ProgramRepository extends JpaRepository<Program, Integer> {
             OFFSET
                 :offset;
             """, nativeQuery = true)
-    List<ProgramsView> find_by_name_mask_in_group(@Param("name_part") String name_part, @Param("group_id") long group_id,
-                                                  @Param("limit") int limit, @Param("offset") int offset);
+    List<ProgramsViewDto> find_by_name_mask_in_group(@Param("name_part") String name_part, @Param("group_id") long group_id,
+                                                     @Param("limit") int limit, @Param("offset") int offset);
 }

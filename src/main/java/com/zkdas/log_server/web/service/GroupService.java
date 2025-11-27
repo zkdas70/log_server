@@ -1,10 +1,10 @@
 package com.zkdas.log_server.web.service;
 
-import com.zkdas.log_server.database.entity.Program;
-import com.zkdas.log_server.database.entity.Group;
-import com.zkdas.log_server.database.entity.ProgramsView;
+import com.zkdas.log_server.database.entity.GroupEntity;
+import com.zkdas.log_server.database.entity.ProgramEntity;
+import com.zkdas.log_server.database.entity.ProgramsViewDto;
 import com.zkdas.log_server.database.entity.UserGroupAccessDto;
-import com.zkdas.log_server.database.entity.user.UnSafeUser;
+import com.zkdas.log_server.database.entity.user.UserEntity;
 import com.zkdas.log_server.database.repository.GroupRepository;
 import com.zkdas.log_server.database.repository.PTGRepository;
 import org.springframework.stereotype.Service;
@@ -31,8 +31,8 @@ public class GroupService {
     }
 
 
-    public Group create_group(Program program_entity) {
-        var group_entity = new Group();
+    public GroupEntity create_group(ProgramEntity program_entity) {
+        var group_entity = new GroupEntity();
         group_entity.created_at(OffsetDateTime.now());
         group_entity.name(String.format("%s_group", program_entity.name()));
 
@@ -51,15 +51,15 @@ public class GroupService {
         return this._GROUP_REPOSITORY.find_user_groups(user_id, limit, offset);
     }
 
-    public List<UnSafeUser> get_all_group_users(long group_id, int limit, long offset) {
+    public List<UserEntity> get_all_group_users(long group_id, int limit, long offset) {
         return this._GROUP_REPOSITORY.find_group_users(group_id, limit, offset);
     }
 
-    public List<ProgramsView> get_all_group_programs(long group_id, int limit, long offset) {
+    public List<ProgramsViewDto> get_all_group_programs(long group_id, int limit, long offset) {
         return this._GROUP_REPOSITORY.get_all_group_programs(group_id, limit, offset);
     }
 
-    public Group get_by_id(Long group_id) throws NoSuchElementException {
+    public GroupEntity get_by_id(Long group_id) throws NoSuchElementException {
         return this._GROUP_REPOSITORY.get_by_id(group_id).orElseThrow();
     }
 }

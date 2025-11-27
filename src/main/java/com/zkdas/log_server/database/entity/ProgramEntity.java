@@ -1,6 +1,6 @@
 package com.zkdas.log_server.database.entity;
 
-import com.zkdas.log_server.database.entity.user.UnSafeUser;
+import com.zkdas.log_server.database.entity.user.UserEntity;
 import jakarta.persistence.*;
 import jakarta.persistence.Entity;
 import jakarta.validation.constraints.NotNull;
@@ -14,7 +14,7 @@ import org.hibernate.annotations.OnDeleteAction;
 @Table(name = "programs")
 @Getter
 @Setter
-public class Program {
+public class ProgramEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
@@ -29,13 +29,13 @@ public class Program {
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.SET_NULL)
     @JoinColumn(name = "responsible_id")
-    private UnSafeUser responsible;
+    private UserEntity responsible;
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @OnDelete(action = OnDeleteAction.RESTRICT)
     @JoinColumn(name = "author_id", nullable = false)
-    private UnSafeUser author;
+    private UserEntity author;
 
     @NotNull
     @Column(name = "hash_token", nullable = false, length = Integer.MAX_VALUE)

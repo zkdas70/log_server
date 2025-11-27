@@ -10,11 +10,11 @@ import java.util.Collection;
 import java.util.List;
 
 public class CustomUserDetails implements UserDetails {
-    private volatile UnSafeUser _user_entity;
+    private volatile UserEntity _user_entity;
 
     public List<GrantedAuthority> _roles = new ArrayList<>();
 
-    public CustomUserDetails(UnSafeUser user_entity) {
+    public CustomUserDetails(UserEntity user_entity) {
         this._user_entity = user_entity;
     }
 
@@ -23,11 +23,11 @@ public class CustomUserDetails implements UserDetails {
 
     }
 
-    public UnSafeUser user_entity() {
+    public UserEntity user_entity() {
         return this._user_entity;
     }
 
-    public void update_entity(UnSafeUser user_entity) {
+    public void update_entity(UserEntity user_entity) {
         this._user_entity = user_entity;
     }
 

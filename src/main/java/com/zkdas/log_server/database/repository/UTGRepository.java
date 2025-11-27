@@ -1,15 +1,13 @@
 package com.zkdas.log_server.database.repository;
 
-import com.zkdas.log_server.database.entity.Group;
+import com.zkdas.log_server.database.entity.GroupEntity;
 import com.zkdas.log_server.database.entity.permission.PermissionType;
-import com.zkdas.log_server.database.entity.user.UnSafeUser;
+import com.zkdas.log_server.database.entity.user.UserEntity;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 
 @Repository
 public class UTGRepository {
@@ -17,7 +15,7 @@ public class UTGRepository {
     private EntityManager _entity_manager;
 
     @Transactional
-    public void save(UnSafeUser user_entity, Group group_entity, PermissionType permission_type) {
+    public void save(UserEntity user_entity, GroupEntity group_entity, PermissionType permission_type) {
         this._entity_manager.createNativeQuery("""
                             INSERT INTO users_to_groups (user_id, group_id, permission_type)
                             VALUES (:user_id, :group_id, :permission_type)

@@ -3,7 +3,7 @@ package com.zkdas.log_server.web.service;
 import com.zkdas.log_server.database.entity.permission.PermissionType;
 import com.zkdas.log_server.database.entity.user.CustomUserDetails;
 import com.zkdas.log_server.database.entity.user.RawUserDto;
-import com.zkdas.log_server.database.entity.user.UnSafeUser;
+import com.zkdas.log_server.database.entity.user.UserEntity;
 import com.zkdas.log_server.database.repository.AdminRepository;
 import com.zkdas.log_server.database.repository.UTGRepository;
 import com.zkdas.log_server.database.repository.UserRepository;
@@ -58,7 +58,7 @@ public class CustomUserDetailsService implements UserDetailsService {
      */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        UnSafeUser user = this._USER_REPOSITORY.find_by_username(username)
+        UserEntity user = this._USER_REPOSITORY.find_by_username(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
 
         CustomUserDetails user_details = new CustomUserDetails(user);
@@ -98,7 +98,7 @@ public class CustomUserDetailsService implements UserDetailsService {
      * @param user_dto входные данные пользователя
      */
     public void create_user(@NonNull RawUserDto user_dto) {
-        var user_entity = new UnSafeUser();
+        var user_entity = new UserEntity();
 
         this._update_entity_important_fields(user_entity, user_dto);
         this._update_entity_unimportant_fields(user_entity, user_dto);
@@ -151,7 +151,7 @@ public class CustomUserDetailsService implements UserDetailsService {
      * @param entity обновляемый пользователь
      * @param dro входные данные
      */
-    private void _update_entity_important_fields(UnSafeUser entity, RawUserDto dro) {
+    private void _update_entity_important_fields(UserEntity entity, RawUserDto dro) {
         entity.nickname(dro.nickname());
         entity.password_hash(this._PASSWORD_ENCODER.encode(dro.raw_password()));
     }
@@ -163,7 +163,7 @@ public class CustomUserDetailsService implements UserDetailsService {
      * @param entity обновляемый пользователь
      * @param dro входные данные
      */
-    private void _update_entity_unimportant_fields(UnSafeUser entity, RawUserDto dro) {
+    private void _update_entity_unimportant_fields(UserEntity entity, RawUserDto dro) {
         entity.first_name(_old_if_new_null(entity.first_name(), _null_if_empty(dro.first_name())));
         entity.last_name(_old_if_new_null(entity.last_name(), _null_if_empty(dro.last_name())));
         entity.patronymic(_old_if_new_null(entity.patronymic(), _null_if_empty(dro.patronymic())));

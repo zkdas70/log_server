@@ -38,15 +38,26 @@ class ProgramsTable {
 
         this.hide_empty_message();
 
+
+        function create_mane_string(nick , name) {
+            if (!nick.trim()) {
+                return 'нет'
+            }
+
+            if (!name.trim()){
+                return nick
+            }
+
+            return `${nick} (${name})`
+        }
+
         programs.forEach(program => {
             const clone = this._template.content.cloneNode(true);
 
             clone.querySelector('.program-id').textContent = program.id;
             clone.querySelector('.program-name').textContent = program.program_name;
-            clone.querySelector('.program-responsible').textContent =
-                program.responsible_nickname || 'нет';
-            clone.querySelector('.program-author').textContent =
-                program.author_nickname || 'нет';
+            clone.querySelector('.program-responsible').textContent = create_mane_string(program.author_nickname ,program.author_full_name);
+            clone.querySelector('.program-author').textContent = create_mane_string(program.responsible_nickname ,program.responsible_full_name);
             clone.querySelector('.program-logs-link').href =
                 `/logs/${program.id}/0/100`;
 
@@ -54,7 +65,7 @@ class ProgramsTable {
         });
 
         // кнопка назад
-        if (offset > 0) {
+        if (current_offset > 0) {
             this._prev_btn.classList.remove('d-none');
         } else {
             this._prev_btn.classList.add('d-none');

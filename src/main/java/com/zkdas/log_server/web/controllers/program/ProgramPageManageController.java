@@ -1,6 +1,6 @@
 package com.zkdas.log_server.web.controllers.program;
 
-import com.zkdas.log_server.database.entity.Program;
+import com.zkdas.log_server.database.entity.ProgramEntity;
 import com.zkdas.log_server.database.entity.user.CustomUserDetails;
 import com.zkdas.log_server.web.form.AddProgramForm;
 import com.zkdas.log_server.web.service.ProgramService;
@@ -40,7 +40,7 @@ public class ProgramPageManageController {
                                  BindingResult result,
                                  Model model,
                                  HttpServletRequest request) {
-        var p = new Program();
+        var p = new ProgramEntity();
         p.name(form.program_name());
         p.author(user.user_entity());
         p.responsible(user.user_entity());
