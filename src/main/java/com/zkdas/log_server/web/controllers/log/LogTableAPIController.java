@@ -1,6 +1,7 @@
 package com.zkdas.log_server.web.controllers.log;
 
 import com.zkdas.log_server.external_api.dto.LogDTO;
+import com.zkdas.log_server.web.dto.LimitOffsetDTO;
 import com.zkdas.log_server.web.dto.SearchQueryDTO;
 import com.zkdas.log_server.web.service.LogService;
 import jakarta.validation.Valid;
@@ -19,10 +20,10 @@ class LogTableAPIController {
     }
 
     @PostMapping("/{program_id}/all")
-    List<LogDTO> get_all(@Valid @RequestBody SearchQueryDTO search_dto,
+    List<LogDTO> get_all(@Valid @RequestBody LimitOffsetDTO search_dto,
                          @PathVariable long program_id) {
 
-        return this.LOG_SERVICE.find_logs_by_logger_mask(program_id, search_dto.get_search_query(),
+        return this.LOG_SERVICE.find_logs_by_program_id(program_id,
                 search_dto.get_offset(),
                 search_dto.get_limit());
     }

@@ -36,10 +36,16 @@ public class ProgramPageManageController {
 
     @PostMapping("/create")
     public String create_program(@Valid @ModelAttribute("program_form") AddProgramForm form,
-                                 @AuthenticationPrincipal CustomUserDetails user,
                                  BindingResult result,
+                                 @AuthenticationPrincipal CustomUserDetails user,
                                  Model model,
                                  HttpServletRequest request) {
+
+        if (result.hasErrors()) {
+            model.addAttribute("program_form", form);
+            return "forms/create_program_form";
+        }
+
         var p = new ProgramEntity();
         p.name(form.program_name());
         p.author(user.user_entity());

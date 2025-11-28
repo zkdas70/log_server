@@ -2,34 +2,92 @@
 
 <!-- Фрагмент для отображения таблицы логов с фильтрами и пагинацией -->
 <th:block th:fragment="logs_table">
+<!--    <style>-->
+<!--        /* Дополнительные стили для улучшения внешнего вида */-->
+<!--        body {-->
+<!--            background-color: #f8f9fa;-->
+<!--        }-->
+<!--        .container-fluid {-->
+<!--            padding: 20px;-->
+<!--        }-->
+<!--        .table-dark th {-->
+<!--            font-weight: 600;-->
+<!--        }-->
+<!--        .btn-group .btn-check:checked + .btn {-->
+<!--            background-color: #495057;-->
+<!--            color: white;-->
+<!--            border-color: #495057;-->
+<!--        }-->
+<!--        .btn-outline-dark {-->
+<!--            &#45;&#45;bs-btn-color: #343a40;-->
+<!--            &#45;&#45;bs-btn-border-color: #343a40;-->
+<!--            &#45;&#45;bs-btn-hover-bg: #343a40;-->
+<!--            &#45;&#45;bs-btn-hover-border-color: #343a40;-->
+<!--            &#45;&#45;bs-btn-active-bg: #212529;-->
+<!--            &#45;&#45;bs-btn-active-border-color: #212529;-->
+<!--        }-->
+<!--        .btn-group-sm > .btn, .btn-sm {-->
+<!--            padding: 0.25rem 0.5rem;-->
+<!--            font-size: 0.875rem;-->
+<!--        }-->
+<!--    </style>-->
 
     <!-- Блок управления фильтрацией и поиском -->
     <div class="row align-items-end mb-4">
-        <div class="col-lg-6 col-md-12 mb-3 mb-lg-0">
-            <label class="form-label">Панель поиска</label>
+        <div class="col-lg-8 col-md-12 mb-3 mb-lg-0">
+
+            <!-- Панель инструментов для переключения режима поиска -->
+            <label class="form-label">Режим поиска</label>
+            <div class="btn-group w-100 mb-2" role="group" id="search_mode_toolbar">
+
+                <!-- Кнопка: Имя логгера -->
+                <input type="radio" class="btn-check" name="search_mode_radio" id="mode_logger_name"
+                       autocomplete="off" value="logger-name">
+                <label class="btn btn-outline-dark btn-sm" for="mode_logger_name" title="Поиск по имени логгера">Логгер</label>
+
+                <!-- Кнопка: Маска файла -->
+                <input type="radio" class="btn-check" name="search_mode_radio" id="mode_filename_mask"
+                       autocomplete="off" value="filename-mask">
+                <label class="btn btn-outline-dark btn-sm" for="mode_filename_mask" title="Поиск по маске имени файла">Файл</label>
+
+                <!-- Кнопка: Имя метода -->
+                <input type="radio" class="btn-check" name="search_mode_radio" id="mode_method_name_mask"
+                       autocomplete="off" value="method-name-mask">
+                <label class="btn btn-outline-dark btn-sm" for="mode_method_name_mask" title="Поиск по имени метода">Метод</label>
+
+                <!-- Кнопка: Сообщение (по умолчанию) -->
+                <input type="radio" class="btn-check" name="search_mode_radio" id="mode_message_mask"
+                       autocomplete="off" value="message-mask" checked>
+                <label class="btn btn-outline-dark btn-sm" for="mode_message_mask" title="Поиск по тексту сообщения">Сообщение</label>
+
+                <!-- Кнопка: JSON-параметр -->
+                <input type="radio" class="btn-check" name="search_mode_radio" id="mode_json_param_mask"
+                       autocomplete="off" value="json-param-mask">
+                <label class="btn btn-outline-dark btn-sm" for="mode_json_param_mask" title="Поиск по JSON-параметрам">JSON</label>
+            </div>
+
+            <label class="form-label">Поисковая строка</label>
             <div class="input-group">
 
-                <div class="btn-group" role="group" id="search_type_button_group">
-                </div>
-
                 <input class="form-control" id="search_log_text"
-                       placeholder="Введите текст..."
+                       placeholder="Введите текст для поиска..."
                        type="text">
 
-                <button class="btn btn-outline-primary" id="btn_search_logs">
+                <button class="btn btn-primary" id="btn_search_logs">
                     <i class="bi bi-search"></i> Поиск
                 </button>
-                <button class="btn btn-outline-secondary" id="btn_search_cancel">
-                    <i class="bi bi-x-lg"></i>
+                <button class="btn btn-secondary" id="btn_search_cancel">
+                    <i class="bi bi-x-lg"></i> Сброс
                 </button>
             </div>
+            <!-- Описание выбранного режима поиска -->
             <div class="form-text mt-1 text-muted" id="search_type_description">
                 Выберите тип поиска для просмотра описания.
             </div>
         </div>
 
-        <div class="col-lg-2 col-md-6">
-            <label class="form-label" style="visibility: hidden;">Placeholder</label>
+        <!-- Кнопка фильтров -->
+        <div class="col-lg-2 col-md-6 d-flex align-items-end">
             <button class="btn btn-outline-info w-100" id="btn_apply_filters">Применить фильтры</button>
         </div>
     </div>
@@ -64,11 +122,11 @@
         К сожалению, логов по вашему запросу не найдено.
     </div>
 
-    <!-- Шаблон строки для динамического добавления через JavaScript (если используется AJAX) -->
+    <!-- Шаблон строки для динамического добавления через JavaScript -->
     <template id="log-row-template">
         <tr>
             <td class="log-timestamp"></td>
-            <td><span class="log-level-badge badge"></span></td>
+            <td><span class="log-level-badge badge rounded-pill"></span></td>
             <td class="log-logger-name"></td>
             <td class="log-message"></td>
             <td class="log-source"></td>
