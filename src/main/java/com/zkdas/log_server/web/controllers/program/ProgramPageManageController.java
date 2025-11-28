@@ -23,9 +23,9 @@ public class ProgramPageManageController {
     private final TokenGenerator _TOKEN_GENERATOR;
     private final ProgramService _PROGRAM_SERVICE;
 
-    public ProgramPageManageController(ProgramService program_service, TokenGenerator token_generator) {
+    public ProgramPageManageController(ProgramService program_service) {
         this._PROGRAM_SERVICE = program_service;
-        this._TOKEN_GENERATOR = token_generator;
+        this._TOKEN_GENERATOR = TokenGenerator.get_instance();
     }
 
     @GetMapping("/create")
