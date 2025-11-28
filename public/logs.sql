@@ -10,7 +10,7 @@ create table logs
     json_params jsonb,
     traceback   text,
     filename    text,
-    line_number integer
+    line_number integer not null
         constraint line_number_check
             check (line_number >= 0),
     method_name text,

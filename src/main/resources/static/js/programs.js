@@ -24,7 +24,7 @@ const row_renderer = (clone, program) => {
     clone.querySelector('.program-author').textContent =
         create_name_string(program.responsible_nickname, program.responsible_full_name);
 
-    clone.querySelector('.program-logs-link').href = `/logs/${program.id}/0/100`;
+    clone.querySelector('.program-logs-link').href = `/logs/${program.id}`;
 };
 
 //  Создание таблицы

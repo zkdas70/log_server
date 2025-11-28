@@ -61,7 +61,7 @@ const row_renderer = (clone, program) => {
         create_name_string(program.responsible_nickname, program.responsible_full_name);
 
     // Ссылка может отличаться? Если нет, оставляем так
-    clone.querySelector('.program-logs-link').href = `/logs/${program.id}/0/100`;
+    clone.querySelector('.program-logs-link').href = `/logs/${program.id}`;
 };
 
 // 4. Создание таблицы

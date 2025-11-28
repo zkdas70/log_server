@@ -1,11 +1,9 @@
-package com.zkdas.log_server.web.controllers;
+package com.zkdas.log_server.web.controllers.log;
 
 import com.zkdas.log_server.database.entity.ProgramEntity;
 import com.zkdas.log_server.database.repository.LogRepository;
 import com.zkdas.log_server.database.repository.ProgramRepository;
-import com.zkdas.log_server.validators.limit_validator.ValidLimit;
 import com.zkdas.log_server.web.exception.ResourceNotFoundException;
-import jakarta.validation.constraints.Min;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,17 +24,15 @@ public class LogTableController {
     }
 
 
-    @GetMapping("/logs/{program_id}/{start_table}/{limit}")
+    @GetMapping("/logs/{program_id}")
     public String logs_table(Model model,
-                             @PathVariable int program_id,
-                             @Min(0) @PathVariable long start_table,
-                             @ValidLimit @PathVariable int limit) {
+                             @PathVariable int program_id) {
 
         ProgramEntity program_entity = this._PROGRAM_REPOSITORY.find_program_by_id(program_id).orElseThrow(ResourceNotFoundException::new);
 
         model.addAttribute("title", String.format("Логи '%s'", program_entity.name()));
 
-        model.addAttribute("logs", this._LOG_REPOSITORY.find_logs_by_program_id(program_id, start_table, limit));
+        model.addAttribute("program_entity", program_entity);
 
         return "logs_table";
     }

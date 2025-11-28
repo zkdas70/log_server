@@ -1,0 +1,113 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- Фрагмент для отображения таблицы логов с фильтрами и пагинацией -->
+<th:block th:fragment="logs_table">
+
+    <!-- Блок управления фильтрацией и поиском -->
+    <div class="row align-items-end mb-4">
+        <div class="col-lg-6 col-md-12 mb-3 mb-lg-0">
+            <label class="form-label">Панель поиска</label>
+            <div class="input-group">
+
+                <div class="btn-group" role="group" id="search_type_button_group">
+                </div>
+
+                <input class="form-control" id="search_log_text"
+                       placeholder="Введите текст..."
+                       type="text">
+
+                <button class="btn btn-outline-primary" id="btn_search_logs">
+                    <i class="bi bi-search"></i> Поиск
+                </button>
+                <button class="btn btn-outline-secondary" id="btn_search_cancel">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="form-text mt-1 text-muted" id="search_type_description">
+                Выберите тип поиска для просмотра описания.
+            </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+            <label class="form-label" style="visibility: hidden;">Placeholder</label>
+            <button class="btn btn-outline-info w-100" id="btn_apply_filters">Применить фильтры</button>
+        </div>
+    </div>
+
+    <!-- Основная таблица логов -->
+    <table class="table table-striped table-hover table-sm">
+        <thead class="table-dark">
+        <tr>
+            <th scope="col">
+                Время
+            </th>
+            <th scope="col" style="width: 10%;">
+                Уровень
+            </th>
+            <th scope="col" style="width: 20%;">
+                Логгер
+            </th>
+            <th scope="col">
+                Сообщение
+            </th>
+            <th scope="col" style="width: 15%;">
+                Файл - Строка - Имя метода/функции
+            </th>
+            <th scope="col"></th> <!-- Для действий/деталей -->
+        </tr>
+        </thead>
+        <tbody id="logs_container"></tbody>
+    </table>
+
+
+    <div class="alert alert-info d-none" id="no_logs_message">
+        К сожалению, логов по вашему запросу не найдено.
+    </div>
+
+    <!-- Шаблон строки для динамического добавления через JavaScript (если используется AJAX) -->
+    <template id="log-row-template">
+        <tr>
+            <td class="log-timestamp"></td>
+            <td><span class="log-level-badge badge"></span></td>
+            <td class="log-logger-name"></td>
+            <td class="log-message"></td>
+            <td class="log-source"></td>
+            <td class="text-end">
+                <button class="btn btn-sm btn-outline-secondary btn-view-details">
+                    Детали
+                </button>
+            </td>
+        </tr>
+    </template>
+
+    <!-- Пагинация и лимит -->
+    <div class="d-flex justify-content-between align-items-center my-3">
+        <div class="input-group" style="max-width: 220px;">
+            <label class="input-group-text">Лимит</label>
+            <select class="form-select" id="logs_limit">
+                <option value="20">20</option>
+                <option value="50">50</option>
+                <option selected value="100">100</option>
+                <option value="250">250</option>
+            </select>
+        </div>
+
+        <div>
+            <button class="btn btn-outline-secondary d-none me-2" id="btn_prev_page">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+                </svg>
+                Назад
+            </button>
+            <button class="btn btn-outline-secondary d-none" id="btn_next_page">
+                Вперёд
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+</th:block>
+
+</html>

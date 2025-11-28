@@ -3,16 +3,19 @@ package com.zkdas.log_server.external_api.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+import java.time.ZonedDateTime;
 import java.util.Date;
 import java.util.Map;
 
 @Getter
+@AllArgsConstructor
 public class LogDTO {
     @NotNull
     @JsonProperty("timestamp")
-    private Date date;
+    private ZonedDateTime date;
 
     @NotBlank
     @JsonProperty("logger_name")
@@ -37,7 +40,7 @@ public class LogDTO {
     private String filename;
 
     @JsonProperty("line_number")
-    private int line_number;
+    private Integer line_number;
 
 
     @JsonProperty("method_name")

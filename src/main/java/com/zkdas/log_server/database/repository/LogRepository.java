@@ -33,7 +33,77 @@ public interface LogRepository extends JpaRepository<LogEntity, Long> {
             LIMIT :limit
             """, nativeQuery = true)
     List<LogEntity> find_logs_by_program_id(
-            @Param("program_id") int program_id,
+            @Param("program_id") long program_id,
+            @Param("offset") long offset,
+            @Param("limit") long limit
+    );
+
+    @Query(value = """
+            SELECT logs.* FROM logs
+            WHERE program_id = :program_id AND logger_name LIKE :mask
+            ORDER BY logs.timestamp DESC
+            OFFSET :offset
+            LIMIT :limit
+            """, nativeQuery = true)
+    List<LogEntity> find_logs_by_program_id_and_logger_mask(
+            @Param("program_id") long program_id,
+            @Param("mask") String mask,
+            @Param("offset") long offset,
+            @Param("limit") long limit
+    );
+
+    @Query(value = """
+            SELECT logs.* FROM logs
+            WHERE program_id = :program_id AND message LIKE :mask
+            ORDER BY logs.timestamp DESC
+            OFFSET :offset
+            LIMIT :limit
+            """, nativeQuery = true)
+    List<LogEntity> find_logs_by_program_id_and_message_mask(
+            @Param("program_id") long program_id,
+            @Param("mask") String mask,
+            @Param("offset") long offset,
+            @Param("limit") long limit
+    );
+
+    @Query(value = """
+            SELECT logs.* FROM logs
+            WHERE program_id = :program_id AND filename LIKE :mask
+            ORDER BY logs.timestamp DESC
+            OFFSET :offset
+            LIMIT :limit
+            """, nativeQuery = true)
+    List<LogEntity> find_logs_by_program_id_and_filename_mask(
+            @Param("program_id") long program_id,
+            @Param("mask") String mask,
+            @Param("offset") long offset,
+            @Param("limit") long limit
+    );
+
+    @Query(value = """
+            SELECT logs.* FROM logs
+            WHERE program_id = :program_id AND method_name LIKE :mask
+            ORDER BY logs.timestamp DESC
+            OFFSET :offset
+            LIMIT :limit
+            """, nativeQuery = true)
+    List<LogEntity> find_logs_by_program_id_and_method_name_mask(
+            @Param("program_id") long program_id,
+            @Param("mask") String mask,
+            @Param("offset") long offset,
+            @Param("limit") long limit
+    );
+
+    @Query(value = """
+            SELECT logs.* FROM logs
+            WHERE program_id = :program_id AND json_params LIKE :mask
+            ORDER BY logs.timestamp DESC
+            OFFSET :offset
+            LIMIT :limit
+            """, nativeQuery = true)
+    List<LogEntity> find_logs_by_program_id_and_json_param_mask(
+            @Param("program_id") long program_id,
+            @Param("mask") String mask,
             @Param("offset") long offset,
             @Param("limit") long limit
     );
@@ -60,4 +130,6 @@ public interface LogRepository extends JpaRepository<LogEntity, Long> {
             OFFSET :offset;
             """, nativeQuery = true)
     List<LogEntity> find_error_loggers(long program_id, int min_error_count,  int interval_hovers, long offset, long limit);
+
+
 }
