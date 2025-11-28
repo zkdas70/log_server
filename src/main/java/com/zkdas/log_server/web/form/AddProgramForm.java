@@ -1,6 +1,6 @@
 package com.zkdas.log_server.web.form;
 
-import com.zkdas.log_server.validators.valid_username.ValidUsername;
+import com.zkdas.log_server.validators.program_name_validator.ValidProgramName;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +9,6 @@ public class AddProgramForm {
     @NotEmpty(message = "Введите имя программы")
     @Getter
     @Setter
-    @ValidUsername // не совсем имя, но паттерн подходит
+    @ValidProgramName
     private String program_name;
 }
