@@ -152,9 +152,14 @@ const data_provider = new MapDataProvider(api_client, global_state_map, 'id')
  */
 const row_renderer = (clone, log) => {
     // Временная заглушка для корректного отображения даты
-    const log_date = log.date || new Date().toISOString();
-
-    clone.querySelector('.log-timestamp').textContent = log_date;
+    clone.querySelector('.log-timestamp').textContent = new Date(log.timestamp ).toLocaleString("ru-RU", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
 
     const level_badge = clone.querySelector('.log-level-badge');
     const level = (log.level || 'INFO').toUpperCase();
@@ -162,7 +167,8 @@ const row_renderer = (clone, log) => {
 
     level_badge.textContent = log.level;
     // Добавление класса bg-* и rounded-pill для стилизации бейджа
-    level_badge.classList.add(level_class, 'rounded-pill');
+    level_class.split(' ').forEach(c => level_badge.classList.add(c));
+    level_badge.classList.add('rounded-pill');
 
     clone.querySelector('.log-logger-name').textContent = log.logger_name;
 
