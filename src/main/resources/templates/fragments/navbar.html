@@ -22,7 +22,7 @@
                 <th:block th:switch="${#authorization.expression('isAuthenticated()')}">
                     <th:block th:case="true">
                         <li class="nav-item">
-                            <a class="nav-link" href="user/profile"><span sec:authentication="name"></span></a>
+                            <a class="nav-link" href="/user/profile"><span sec:authentication="name"></span></a>
                         </li>
                         <li class="nav-item d-flex align-items-center me-3">
                             <a th:href="@{/user/profile}" class="d-flex align-items-center">

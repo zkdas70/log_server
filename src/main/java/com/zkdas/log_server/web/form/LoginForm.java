@@ -10,7 +10,7 @@ import lombok.Setter;
  * <p>
  * Используется для валидации входных данных пользователя при авторизации.
  */
-public class LoginForm {
+public class LoginForm extends BaseAuthenticationForm{
 
     /**
      * Имя пользователя (логин).
@@ -21,13 +21,4 @@ public class LoginForm {
     @Getter @Setter
     @ValidUsername
     private String username;
-
-    /**
-     * Пароль пользователя.
-     * <p>
-     * Обязательное поле. Валидируется аннотацией {@link NotEmpty}.
-     */
-    @NotEmpty(message = "Введите пароль")
-    @Getter @Setter
-    private String password;
 }

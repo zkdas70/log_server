@@ -112,7 +112,7 @@ class UserController {
         }
 
         try {
-            this._USER_DETAILS_SERVICE.update_user_password_or_nick(user.user_entity().id(), form.old_password(),RawUserDtoMapper.from_form(form));
+            this._USER_DETAILS_SERVICE.update_user_password_or_nick(user.user_entity().id(), form.password(),RawUserDtoMapper.from_form(form));
         } catch (BadRequestException e) {
             model.addAttribute("old_password_error", "Неверный пароль");
             return "forms/change_password_form";
