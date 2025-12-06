@@ -96,7 +96,7 @@ public class SecurityConfig {
 //                                "/images/**", // все изображения
                                 "/log-api/**"
                         ).permitAll()
-                        .requestMatchers("/admin/**").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/templates/admin/**").hasAuthority("ROLE_ADMIN")
                         // Все остальные запросы требуют аутентификации
                         .anyRequest().authenticated()
                 )

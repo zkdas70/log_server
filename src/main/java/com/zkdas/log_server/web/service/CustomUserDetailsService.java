@@ -1,6 +1,7 @@
 package com.zkdas.log_server.web.service;
 
 import com.zkdas.log_server.database.entity.PermissionType;
+import com.zkdas.log_server.database.entity.user.AdminLevel;
 import com.zkdas.log_server.database.entity.user.CustomUserDetails;
 import com.zkdas.log_server.database.entity.user.RawUserDto;
 import com.zkdas.log_server.database.entity.user.UserEntity;
@@ -61,13 +62,15 @@ public class CustomUserDetailsService implements UserDetailsService {
         UserEntity user = this._USER_REPOSITORY.find_by_username(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
 
-        CustomUserDetails user_details = new CustomUserDetails(user);
-
-        if (this._ADMIN_REPOSITORY.is_admin(user.id())){
-            user_details.add_role("ADMIN");
-        }
-
-        return user_details;
+        return this._ADMIN_REPOSITORY.is_admin(user.id())
+                .map(admin -> {
+                    if (admin.is_root()) {
+                        return new CustomUserDetails(user, AdminLevel.ROOT);
+                    } else {
+                        return new CustomUserDetails(user, AdminLevel.ADMIN);
+                    }
+                })
+                .orElse(new CustomUserDetails(user));
     }
 
 

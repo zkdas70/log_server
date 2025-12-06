@@ -25,7 +25,7 @@ public class AdminEntity {
     @NotNull
     @ColumnDefault("false")
     @Column(name = "is_root", nullable = false)
-    private Boolean isRoot = false;
+    private Boolean is_root = false;
 
     @NotNull
     @OneToOne(fetch = FetchType.LAZY, optional = false)
@@ -40,6 +40,6 @@ public class AdminEntity {
 
     @ColumnDefault("CURRENT_TIMESTAMP")
     @Column(name = "assigned_date")
-    private OffsetDateTime assignedDate;
+    private OffsetDateTime assigned_date;
 
 }
